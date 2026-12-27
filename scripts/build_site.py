@@ -13,8 +13,8 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SITE_ORIGIN = "https://govdata.eyeeh.ca"
 API_ORIGIN = "https://govdata-api.eyeeh.ca"
-SCRIPT_VERSION = "5"
-CSS_VERSION = "5"
+SCRIPT_VERSION = "7"
+CSS_VERSION = "7"
 
 BRAND_SVG = (
     '<svg class="brand-mark" width="44" height="28" viewBox="0 0 44 28" aria-hidden="true" focusable="false">'
@@ -67,10 +67,11 @@ def _canonical_json(obj: Any) -> str:
 def _render_header(active_nav: str, *, include_controls: bool = True) -> str:
     nav_items = [
         ("home", "/", "Home", "Accueil"),
+        ("parliament", "/parliament/", "Parliament", "Parlement"),
+        ("immigration", "/immigration/", "Immigration", "Immigration"),
         ("insights", "/insights/", "Insights", "Analyses"),
         ("explore", "/explore/", "Explore", "Explorer"),
         ("jurisdictions", "/jurisdictions/", "Jurisdictions", "Juridictions"),
-        ("compare", "/compare/", "Compare", "Comparer"),
         ("portals", "/portals/", "Portals", "Portails"),
         ("api", "/api/", "API", "API"),
         ("about", "/about/", "About", "À propos"),
@@ -487,8 +488,11 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
     pulse_strip = (
         '<section id="pulse-section" class="section-block" aria-labelledby="pulse-heading">'
         f'<div class="section-header-row"><h2 id="pulse-heading">{_bi("Live Canadian Economic & Civic Pulse", "Pouls économique et civique du Canada (en direct)")}</h2>'
-        f'<a class="btn btn-primary btn-small" href="/insights/">{_bi("Live Briefings (/insights/)", "Analyses en direct (/insights/)")}</a>'
-        f'<a class="btn btn-secondary btn-small" href="/api/">{_bi("API & Verification", "API et vérification")}</a></div>'
+        f'<div class="banner-actions">'
+        f'<a class="btn btn-primary btn-small" href="/parliament/">{_bi("Parliament (343 MPs)", "Parlement (343 députés)")}</a>'
+        f'<a class="btn btn-primary btn-small" href="/immigration/">{_bi("Immigration & LMIA", "Immigration et EIMT")}</a>'
+        f'<a class="btn btn-secondary btn-small" href="/insights/">{_bi("Live Briefings (/insights/)", "Analyses (/insights/)")}</a>'
+        f'<a class="btn btn-secondary btn-small" href="/api/">{_bi("API Docs", "API")}</a></div></div>'
         '<div id="pulse-strip" class="pulse-strip">'
         '<a class="pulse-card" href="/explore/?dataset=ca-boc-valet-rates">'
         f'<span class="kpi-label">{_bi("BoC Policy Rate", "Taux directeur BdC")}</span>'
@@ -527,8 +531,8 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         '<div class="banner-body">'
         '<span class="status-glyph" aria-hidden="true">&#9670;</span>'
         "<div>"
-        f'{_bi("Wave 3 — Row-Level Mirrors, /insights/ Briefings & Full 14-Jurisdiction Coverage", "Vague 3 — Données ligne par ligne, /insights/ et 14 juridictions", tag="p", cls="banner-title")}'
-        f'{_bi("Mirrored JSON/CSV datasets and SHA-256 provenance manifests are served from govdata-api.eyeeh.ca with zero Cloudflare Workers and zero tracking cookies.", "Les jeux JSON/CSV et manifestes SHA-256 sont servis depuis govdata-api.eyeeh.ca sans Worker Cloudflare ni témoin de suivi.", tag="p", cls="banner-detail")}'
+        f'{_bi("Wave 5 — Parliament & 343-MP Dossiers, Immigration/LMIA Hub, Live 2026 Recalls & Global Search", "Vague 5 — Parlement et 343 députés, immigration/EIMT, rappels 2026 et recherche globale", tag="p", cls="banner-title")}'
+        f'{_bi("Mirrored JSON/CSV datasets, entity dossiers, audit flags, and SHA-256 provenance manifests are served from govdata-api.eyeeh.ca with zero Cloudflare Workers and zero tracking cookies.", "Les jeux JSON/CSV, dossiers d\u2019entités, alertes d\u2019audit et manifestes SHA-256 sont servis depuis govdata-api.eyeeh.ca sans Worker Cloudflare ni témoin de suivi.", tag="p", cls="banner-detail")}'
         "</div></div></section>"
         '<section class="hero">'
         f'{_bi("Open Canadian Government Data", "Données ouvertes des gouvernements canadiens", tag="h1", cls="page-heading")}'
@@ -560,6 +564,7 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         f'<button type="submit" class="btn btn-primary">{_bi("Explore", "Explorer")}</button>'
         "</form>"
         '<div id="home-live-count" class="hint-line" aria-live="polite"></div>'
+        '<div id="global-search-results" class="global-search-results" hidden aria-live="polite"></div>'
         "</section>"
         '<section id="cartogram-section" class="section-block" aria-labelledby="cartogram-heading">'
         '<div class="section-header-row">'
@@ -832,6 +837,10 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         '</tr></thead><tbody>'
         f'<tr><td><a href="{API_ORIGIN}/v1/catalog/index.json" rel="noopener noreferrer"><code>/v1/catalog/index.json</code></a></td><td>JSON</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Master catalog of all mirrored datasets, record counts, licences, and SHA-256 hashes.", "Catalogue principal de tous les jeux copiés, comptes, licences et condensats SHA-256.")}</td></tr>'
         f'<tr><td><a href="{API_ORIGIN}/v1/catalog/federated-portals.json" rel="noopener noreferrer"><code>/v1/catalog/federated-portals.json</code></a></td><td>JSON</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Live sampled catalog snapshots across federated federal, provincial, and municipal portals.", "Échantillons en direct des portails fédéraux, provinciaux et municipaux fédérés.")}</td></tr>'
+        f'<tr><td><a href="{API_ORIGIN}/v1/catalog/parliament-dossiers.json" rel="noopener noreferrer"><code>/v1/catalog/parliament-dossiers.json</code></a></td><td>JSON</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Joined sitting MPs, quarterly expenses, caucus/province seat rollups, recent bills, and recorded votes.", "Députés en exercice, dépenses trimestrielles, répartition des sièges, projets de loi et votes.")}</td></tr>'
+        f'<tr><td><a href="{API_ORIGIN}/v1/catalog/immigration-summary.json" rel="noopener noreferrer"><code>/v1/catalog/immigration-summary.json</code></a></td><td>JSON</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Annual IRCC PR, study permit, IMP work permit, asylum trends, and latest ESDC positive LMIA rollups.", "Tendances annuelles IRCC (RP, études, travail PMI, asile) et employeurs EIMT positive d\u2019EDSC.")}</td></tr>'
+        f'<tr><td><a href="{API_ORIGIN}/v1/catalog/search-index.json" rel="noopener noreferrer"><code>/v1/catalog/search-index.json</code></a></td><td>JSON</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Compact client-side global search index covering datasets, MPs, ridings, bills, LMIA employers, recipients, and charities.", "Index global léger couvrant jeux, députés, circonscriptions, projets de loi, EIMT, bénéficiaires et organismes.")}</td></tr>'
+        f'<tr><td><a href="{API_ORIGIN}/v1/catalog/audit-flags.json" rel="noopener noreferrer"><code>/v1/catalog/audit-flags.json</code></a></td><td>JSON</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Automated change ledger, MP spending outliers vs. median, top government-funded charities, and freshness checks.", "Journal des changements, écarts de dépenses des députés, organismes financés et vérifications de fraîcheur.")}</td></tr>'
         f'<tr><td><code>/v1/datasets/&lt;id&gt;/manifest.json</code></td><td>JSON</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Provenance manifest: upstream URL, ETag, open licence, EN/FR attribution, and SHA-256 artifacts.", "Manifeste de provenance : URL source, ETag, licence ouverte, attribution EN/FR et empreintes SHA-256.")}</td></tr>'
         f'<tr><td><code>/v1/datasets/&lt;id&gt;/latest.json</code></td><td>JSON</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Normalized records array paired with column schema metadata.", "Tableau d\u2019enregistrements normalisés avec le schéma des colonnes.")}</td></tr>'
         f'<tr><td><code>/v1/datasets/&lt;id&gt;/latest.csv</code></td><td>CSV (UTF-8 LF)</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Direct spreadsheet and DuckDB/Pandas-ready CSV extract.", "Extraction CSV prête pour tableurs, DuckDB et Pandas.")}</td></tr>'
@@ -915,6 +924,17 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         '<div class="chip-grid">'
         '<a class="portal-chip" href="/explore/?dataset=ca-proactive-contracts"><span class="badge badge-jur">CA</span> Federal Contracts</a>'
         '<a class="portal-chip" href="/explore/?dataset=ca-proactive-grants"><span class="badge badge-jur">CA</span> Federal Grants</a>'
+        '<a class="portal-chip" href="/explore/?dataset=ca-hoc-members"><span class="badge badge-jur">CA</span> Sitting MPs</a>'
+        '<a class="portal-chip" href="/explore/?dataset=ca-hoc-votes"><span class="badge badge-jur">CA</span> Recorded Votes</a>'
+        '<a class="portal-chip" href="/explore/?dataset=ca-hoc-mp-expenses"><span class="badge badge-jur">CA</span> MP Expenses</a>'
+        '<a class="portal-chip" href="/explore/?dataset=ca-ircc-pr-province"><span class="badge badge-jur">CA</span> IRCC PR by Province</a>'
+        '<a class="portal-chip" href="/explore/?dataset=ca-ircc-study-permits"><span class="badge badge-jur">CA</span> Study Permits</a>'
+        '<a class="portal-chip" href="/explore/?dataset=ca-ircc-work-permits"><span class="badge badge-jur">CA</span> Work Permits (IMP)</a>'
+        '<a class="portal-chip" href="/explore/?dataset=ca-ircc-asylum-claims"><span class="badge badge-jur">CA</span> Asylum Claims</a>'
+        '<a class="portal-chip" href="/explore/?dataset=ca-esdc-lmia-positive"><span class="badge badge-jur">CA</span> ESDC LMIA Positive</a>'
+        '<a class="portal-chip" href="/explore/?dataset=ca-cra-charities-financial"><span class="badge badge-jur">CA</span> CRA T3010 Financials</a>'
+        '<a class="portal-chip" href="/explore/?dataset=ab-grant-payments"><span class="badge badge-jur">AB</span> Alberta Grants</a>'
+        '<a class="portal-chip" href="/explore/?dataset=bc-public-accounts"><span class="badge badge-jur">BC</span> BC Public Accounts</a>'
         '<a class="portal-chip" href="/explore/?dataset=ca-osfi-frfi"><span class="badge badge-jur">CA</span> OSFI Banks &amp; Insurers</a>'
         '<a class="portal-chip" href="/explore/?dataset=ca-boc-rpaa-psp"><span class="badge badge-jur">CA</span> BoC RPAA PSPs</a>'
         '<a class="portal-chip" href="/explore/?dataset=ca-cra-charities"><span class="badge badge-jur">CA</span> CRA Charities</a>'
@@ -927,13 +947,190 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         '<a class="portal-chip" href="/explore/?dataset=mb-winnipeg-311-wait-times"><span class="badge badge-jur">MB</span> Winnipeg 311</a>'
         '</div>'
         '</section>'
+        '<section id="insight-audit" class="card section-block" aria-labelledby="ins-audit-h">'
+        f'<div class="section-header-row"><h2 id="ins-audit-h">{_bi("5. Automated Audit Flags, Spending Outliers & Change Ledger", "5. Alertes d\u2019audit automatisées, écarts de dépenses et journal des changements")}</h2>'
+        f'<a class="btn btn-secondary btn-small" href="{API_ORIGIN}/v1/catalog/audit-flags.json" rel="noopener noreferrer">audit-flags.json</a></div>'
+        '<p id="ins-audit-summary" class="hint-line">Loading automated audit checks...</p>'
+        '<div class="two-col-grid">'
+        '<div>'
+        f'<h3>{_bi("MP Quarterly Spend Above 2x National Median", "Dépenses trimestrielles > 2x la médiane nationale")}</h3>'
+        '<ul id="ins-audit-outliers" class="clean-list"></ul>'
+        '</div>'
+        '<div>'
+        f'<h3>{_bi("Top Government-Funded Charities (T3010 Sample)", "Principaux organismes financés par les gouvernements (T3010)")}</h3>'
+        '<ul id="ins-audit-charities" class="clean-list"></ul>'
+        '</div>'
+        '</div>'
+        f'<h3>{_bi("Freshness & Dataset Change Checks", "Vérifications de fraîcheur et changements")}</h3>'
+        '<ul id="ins-audit-freshness" class="clean-list"></ul>'
+        '</section>'
     )
     out["insights/index.html"] = _render_page(
         title="Live Civic & Economic Briefings | EyeEh GovData",
-        description="Live browser-rendered Canadian monetary policy, yield curve, inflation, parliamentary bills, recalls, and AQHI briefings.",
+        description="Live browser-rendered Canadian monetary policy, yield curve, inflation, parliamentary bills, recalls, AQHI, and automated audit briefings.",
         canonical_path="/insights/",
         active_nav="insights",
         body_html=insights_body,
+    )
+
+    # New: Parliament & 343-MP Dossiers (/parliament/)
+    parliament_body = (
+        f'<h1>{_bi("Parliament of Canada — Sitting MPs, Expenses & Votes", "Parlement du Canada — Députés, dépenses et votes")}</h1>'
+        f'<p class="hero-lead">{_bi("Official House of Commons sitting Members of Parliament joined with latest quarterly office expenditures (salaries, travel, hospitality, contracts), party seat breakdown, and recorded votes — zero logins, zero paywalls.", "Députés en exercice de la Chambre des communes jumelés au dernier rapport trimestriel de dépenses (salaires, déplacements, accueil, contrats), répartition des sièges et votes officiels — sans compte ni mur payant.")}</p>'
+        '<div class="pulse-strip">'
+        f'<div class="pulse-card"><span class="kpi-label">{_bi("Sitting MPs", "Députés en exercice")}</span><span id="parl-kpi-mps" class="pulse-value">—</span><span class="pulse-sub">ourcommons.ca</span></div>'
+        f'<div class="pulse-card"><span class="kpi-label">{_bi("Quarterly MP Spend", "Dépenses trimestrielles")}</span><span id="parl-kpi-spend" class="pulse-value">—</span><span id="parl-kpi-period" class="pulse-sub">CAD total</span></div>'
+        f'<div class="pulse-card"><span class="kpi-label">{_bi("National Median MP", "Médiane par député")}</span><span id="parl-kpi-median" class="pulse-value">—</span><span class="pulse-sub">Salaries + Travel + Ops</span></div>'
+        f'<div class="pulse-card"><span class="kpi-label">{_bi("Active Bills", "Projets de loi actifs")}</span><span id="parl-kpi-bills" class="pulse-value">—</span><span class="pulse-sub">LEGISinfo</span></div>'
+        f'<div class="pulse-card"><span class="kpi-label">{_bi("Recorded Votes", "Votes enregistrés")}</span><span id="parl-kpi-votes" class="pulse-value">—</span><span class="pulse-sub">House of Commons</span></div>'
+        '</div>'
+        '<section class="card section-block" aria-labelledby="parl-party-h">'
+        f'<div class="section-header-row"><h2 id="parl-party-h">{_bi("Party Seat Breakdown & Average Quarterly Spend", "Répartition des sièges par parti et dépense moyenne")}</h2>'
+        f'<a class="btn btn-secondary btn-small" href="{API_ORIGIN}/v1/catalog/parliament-dossiers.json" rel="noopener noreferrer">parliament-dossiers.json</a></div>'
+        '<div id="parl-party-chart"></div>'
+        '</section>'
+        '<section id="mp-dossier" class="card dossier-panel section-block" hidden aria-live="polite">'
+        '<div class="viewer-header">'
+        '<div>'
+        '<div id="mp-dossier-badges" class="badge-row"></div>'
+        '<h2 id="mp-dossier-name">MP Dossier</h2>'
+        '<p id="mp-dossier-sub" class="card-desc"></p>'
+        '</div>'
+        f'<button type="button" id="mp-dossier-close" class="btn btn-secondary btn-small" data-en="Close dossier" data-fr="Fermer">Close dossier</button>'
+        '</div>'
+        '<div id="mp-dossier-kpis" class="kpi-strip"></div>'
+        '<p id="mp-dossier-note" class="hint-line"></p>'
+        '<div class="banner-actions">'
+        '<a class="btn btn-secondary btn-small" href="https://www.ourcommons.ca/Members/en" rel="noopener noreferrer" data-en="House of Commons Profile" data-fr="Chambre des communes">House of Commons Profile</a>'
+        '<a class="btn btn-secondary btn-small" href="/explore/?dataset=ca-hoc-mp-expenses" data-en="Raw Expense Table" data-fr="Table des dépenses">Raw Expense Table</a>'
+        '</div>'
+        '</section>'
+        '<section class="card section-block" aria-labelledby="mp-dir-h">'
+        f'<h2 id="mp-dir-h">{_bi("Sitting MP & Constituency Directory", "Répertoire des députés et circonscriptions")}</h2>'
+        '<form id="mp-filter-form" class="filter-bar">'
+        '<div class="field-group">'
+        f'<label for="mp-q">{_bi("Search MP or Riding", "Rechercher député ou circonscription")}</label>'
+        '<input id="mp-q" type="search" placeholder="Name, riding, province...">'
+        '</div>'
+        '<div class="field-group">'
+        f'<label for="mp-party">{_bi("Party", "Parti")}</label>'
+        '<select id="mp-party"><option value="" data-en="All parties" data-fr="Tous les partis">All parties</option></select>'
+        '</div>'
+        '<div class="field-group">'
+        f'<label for="mp-prov">{_bi("Province / Territory", "Province / Territoire")}</label>'
+        '<select id="mp-prov"><option value="" data-en="All provinces" data-fr="Toutes les provinces">All provinces</option></select>'
+        '</div>'
+        '<div class="field-group">'
+        f'<label for="mp-sort">{_bi("Sort by", "Trier par")}</label>'
+        '<select id="mp-sort">'
+        '<option value="total_desc" data-en="Total spend (high → low)" data-fr="Dépense totale (décroissant)">Total spend (high → low)</option>'
+        '<option value="travel_desc" data-en="Travel spend (high → low)" data-fr="Déplacements (décroissant)">Travel spend (high → low)</option>'
+        '<option value="contracts_desc" data-en="Contracts spend (high → low)" data-fr="Contrats (décroissant)">Contracts spend (high → low)</option>'
+        '<option value="name_asc" data-en="Name (A → Z)" data-fr="Nom (A → Z)">Name (A → Z)</option>'
+        '</select>'
+        '</div>'
+        f'<button type="button" id="mp-reset" class="btn btn-secondary">{_bi("Reset", "Réinitialiser")}</button>'
+        '</form>'
+        '<p id="mp-status" class="hint-line" aria-live="polite">Loading sitting MPs...</p>'
+        '<div class="table-wrap"><table id="mp-table" class="data-table"><thead><tr>'
+        f'<th scope="col">{_bi("Member", "Député(e)")}</th>'
+        f'<th scope="col">{_bi("Constituency", "Circonscription")}</th>'
+        f'<th scope="col">{_bi("Province", "Province")}</th>'
+        f'<th scope="col">{_bi("Party", "Parti")}</th>'
+        f'<th scope="col">{_bi("Salaries", "Salaires")}</th>'
+        f'<th scope="col">{_bi("Travel", "Déplacements")}</th>'
+        f'<th scope="col">{_bi("Total (CAD)", "Total ($ CA)")}</th>'
+        '</tr></thead><tbody id="mp-tbody"></tbody></table></div>'
+        '</section>'
+        '<section class="card section-block" aria-labelledby="votes-h">'
+        f'<div class="section-header-row"><h2 id="votes-h">{_bi("Recent Recorded Votes (House of Commons)", "Votes récents par appel nominal")}</h2>'
+        f'<a class="btn btn-secondary btn-small" href="/explore/?dataset=ca-hoc-votes">{_bi("Inspect all votes", "Voir tous les votes")}</a></div>'
+        '<div class="table-wrap"><table id="votes-table" class="data-table"><thead><tr>'
+        f'<th scope="col">{_bi("Vote #", "Vote #")}</th>'
+        f'<th scope="col">{_bi("Date", "Date")}</th>'
+        f'<th scope="col">{_bi("Bill", "Projet")}</th>'
+        f'<th scope="col">{_bi("Result", "Résultat")}</th>'
+        f'<th scope="col">{_bi("Yeas / Nays", "Pour / Contre")}</th>'
+        f'<th scope="col">{_bi("Subject", "Objet")}</th>'
+        '</tr></thead><tbody id="votes-tbody"></tbody></table></div>'
+        '</section>'
+    )
+    out["parliament/index.html"] = _render_page(
+        title="Parliament of Canada — MPs, Expenses & Votes | EyeEh GovData",
+        description="Explore sitting Members of Parliament, quarterly office expenses, party seat breakdown, and recorded House of Commons votes.",
+        canonical_path="/parliament/",
+        active_nav="parliament",
+        body_html=parliament_body,
+    )
+
+    # New: Immigration & Foreign Workers Hub (/immigration/)
+    immigration_body = (
+        f'<h1>{_bi("Canadian Immigration, Permits & LMIA Explorer", "Immigration, permis et EIMT au Canada")}</h1>'
+        f'<p class="hero-lead">{_bi("Annual rollups directly from official IRCC Open Government cubes (Permanent Residents, Study Permits, IMP Work Permits, Asylum Claimants) paired with the latest quarterly ESDC Positive LMIA employer disclosures — street addresses omitted for privacy.", "Regroupements annuels issus directement des cubes officiels d\u2019IRCC (résidents permanents, permis d\u2019études, permis de travail PMI, demandeurs d\u2019asile) jumelés à la dernière publication trimestrielle d\u2019EDSC sur les EIMT positives.")}</p>'
+        '<div class="pulse-strip">'
+        f'<div class="pulse-card"><span class="kpi-label">{_bi("Permanent Residents", "Résidents permanents")}</span><span id="imm-kpi-pr" class="pulse-value">—</span><span id="imm-kpi-pr-yr" class="pulse-sub">IRCC</span></div>'
+        f'<div class="pulse-card"><span class="kpi-label">{_bi("Study Permits", "Permis d\u2019études")}</span><span id="imm-kpi-study" class="pulse-value">—</span><span id="imm-kpi-study-yr" class="pulse-sub">IRCC</span></div>'
+        f'<div class="pulse-card"><span class="kpi-label">{_bi("Work Permits (IMP)", "Permis de travail (PMI)")}</span><span id="imm-kpi-work" class="pulse-value">—</span><span id="imm-kpi-work-yr" class="pulse-sub">IRCC</span></div>'
+        f'<div class="pulse-card"><span class="kpi-label">{_bi("Asylum Claimants", "Demandeurs d\u2019asile")}</span><span id="imm-kpi-asylum" class="pulse-value">—</span><span id="imm-kpi-asylum-yr" class="pulse-sub">IRCC</span></div>'
+        f'<div class="pulse-card"><span class="kpi-label">{_bi("Top LMIA Positions", "Postes EIMT (top)")}</span><span id="imm-kpi-lmia" class="pulse-value">—</span><span id="imm-kpi-lmia-sub" class="pulse-sub">ESDC TFWP</span></div>'
+        '</div>'
+        '<section class="card section-block" aria-labelledby="imm-trend-h">'
+        f'<div class="section-header-row"><h2 id="imm-trend-h">{_bi("Multi-Year Trends (2015–Latest)", "Tendances pluriannuelles (2015 à aujourd\u2019hui)")}</h2>'
+        f'<a class="btn btn-secondary btn-small" href="{API_ORIGIN}/v1/catalog/immigration-summary.json" rel="noopener noreferrer">immigration-summary.json</a></div>'
+        '<div id="imm-trend-chart"></div>'
+        '<p class="hint-line">'
+        f'{_bi("Note: IRCC open CSV cubes apply random rounding to multiples of 5 for privacy; annual sums are indicative aggregates.", "Note : les cubes CSV ouverts d\u2019IRCC appliquent un arrondissement aléatoire aux multiples de 5.")}'
+        '</p>'
+        '</section>'
+        '<section class="section-block two-col-grid">'
+        '<div class="card">'
+        f'<h2>{_bi("Top PR Countries of Citizenship", "Principaux pays de citoyenneté (RP)")}</h2>'
+        '<div id="imm-countries-chart"></div>'
+        '</div>'
+        '<div class="card">'
+        f'<h2>{_bi("Permanent Residents by Province", "Résidents permanents par province")}</h2>'
+        '<div id="imm-prov-chart"></div>'
+        '</div>'
+        '</section>'
+        '<section class="card section-block">'
+        f'<h2>{_bi("Asylum Claimants by Claim Office Type", "Demandeurs d\u2019asile par type de bureau")}</h2>'
+        '<div id="imm-asylum-chips" class="chip-grid"></div>'
+        '</section>'
+        '<section class="card section-block" aria-labelledby="lmia-h">'
+        f'<div class="section-header-row"><h2 id="lmia-h">{_bi("ESDC Positive LMIA Employers (Latest Quarter)", "Employeurs PTET avec EIMT positive (dernier trimestre)")}</h2>'
+        f'<a class="btn btn-secondary btn-small" href="/explore/?dataset=ca-esdc-lmia-positive">{_bi("Inspect full extract", "Voir l\u2019extrait complet")}</a></div>'
+        '<form id="lmia-filter-form" class="filter-bar">'
+        '<div class="field-group">'
+        f'<label for="lmia-q">{_bi("Search Employer or Occupation", "Rechercher employeur ou profession")}</label>'
+        '<input id="lmia-q" type="search" placeholder="Employer, NOC occupation...">'
+        '</div>'
+        '<div class="field-group">'
+        f'<label for="lmia-prov">{_bi("Province / Territory", "Province / Territoire")}</label>'
+        '<select id="lmia-prov"><option value="" data-en="All provinces" data-fr="Toutes les provinces">All provinces</option></select>'
+        '</div>'
+        '<div class="field-group">'
+        f'<label for="lmia-stream">{_bi("Program Stream", "Volet du programme")}</label>'
+        '<select id="lmia-stream"><option value="" data-en="All streams" data-fr="Tous les volets">All streams</option></select>'
+        '</div>'
+        f'<button type="button" id="lmia-reset" class="btn btn-secondary">{_bi("Reset", "Réinitialiser")}</button>'
+        '</form>'
+        '<p id="lmia-status" class="hint-line" aria-live="polite">Loading LMIA employer disclosures...</p>'
+        '<div class="table-wrap"><table id="lmia-table" class="data-table"><thead><tr>'
+        f'<th scope="col">{_bi("Province", "Province")}</th>'
+        f'<th scope="col">{_bi("Stream", "Volet")}</th>'
+        f'<th scope="col">{_bi("Employer", "Employeur")}</th>'
+        f'<th scope="col">{_bi("Occupation (NOC)", "Profession (CNP)")}</th>'
+        f'<th scope="col">{_bi("LMIAs", "EIMT")}</th>'
+        f'<th scope="col">{_bi("Positions", "Postes")}</th>'
+        '</tr></thead><tbody id="lmia-tbody"></tbody></table></div>'
+        '</section>'
+    )
+    out["immigration/index.html"] = _render_page(
+        title="Immigration, Permits & LMIA Explorer | EyeEh GovData",
+        description="Official IRCC permanent resident, study permit, work permit, and asylum trends paired with ESDC positive LMIA employer disclosures.",
+        canonical_path="/immigration/",
+        active_nav="immigration",
+        body_html=immigration_body,
     )
 
     # Explore page (/explore/)
@@ -1206,6 +1403,12 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         f"- Atom Feed: {API_ORIGIN}/feeds/updates.xml\n"
         f"- Dataset Explorer: {SITE_ORIGIN}/explore/\n"
         f"- Live Briefings: {SITE_ORIGIN}/insights/\n"
+        f"- Parliament (343 MPs, Expenses & Votes): {SITE_ORIGIN}/parliament/\n"
+        f"- Immigration, Permits & LMIA: {SITE_ORIGIN}/immigration/\n"
+        f"- Parliament Dossiers JSON: {API_ORIGIN}/v1/catalog/parliament-dossiers.json\n"
+        f"- Immigration Summary JSON: {API_ORIGIN}/v1/catalog/immigration-summary.json\n"
+        f"- Global Search Index JSON: {API_ORIGIN}/v1/catalog/search-index.json\n"
+        f"- Automated Audit Flags JSON: {API_ORIGIN}/v1/catalog/audit-flags.json\n"
         f"- Cross-Canada Comparison: {SITE_ORIGIN}/compare/\n"
         f"- API & SHA-256 Guide: {SITE_ORIGIN}/api/\n"
         f"- Official Portals Directory: {SITE_ORIGIN}/portals/\n"
@@ -1248,6 +1451,10 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         "/explore/*\n  ! Cache-Control\n"
         f"  Cache-Control: {cache_mut}\n\n"
         "/insights/*\n  ! Cache-Control\n"
+        f"  Cache-Control: {cache_mut}\n\n"
+        "/parliament/*\n  ! Cache-Control\n"
+        f"  Cache-Control: {cache_mut}\n\n"
+        "/immigration/*\n  ! Cache-Control\n"
         f"  Cache-Control: {cache_mut}\n\n"
         "/portals/*\n  ! Cache-Control\n"
         f"  Cache-Control: {cache_mut}\n\n"

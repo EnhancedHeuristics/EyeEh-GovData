@@ -8,6 +8,7 @@
   var SVG_NS = "http://www.w3.org/2000/svg";
   var langListeners = [];
   var catalogPromise = null;
+  var searchIndexPromise = null;
 
   function readPref(key, fallback) {
     try {
@@ -528,11 +529,14 @@
           svg.appendChild(leg);
         }
 
+        var fmtAxisVal = function (v) {
+          return Math.abs(v) >= 1000 ? Math.round(v).toLocaleString("en-CA") : v.toFixed(3);
+        };
         var tMin = document.createElementNS(SVG_NS, "text");
         tMin.setAttribute("x", String(pad));
         tMin.setAttribute("y", String(h - 6));
         tMin.setAttribute("class", "chart-label");
-        tMin.textContent = (records[0][dateField] || "") + " · min " + globalMin.toFixed(3);
+        tMin.textContent = (records[0][dateField] || "") + " · min " + fmtAxisVal(globalMin);
         svg.appendChild(tMin);
 
         var tMax = document.createElementNS(SVG_NS, "text");
@@ -540,7 +544,7 @@
         tMax.setAttribute("y", String(h - 6));
         tMax.setAttribute("text-anchor", "end");
         tMax.setAttribute("class", "chart-label");
-        tMax.textContent = (records[records.length - 1][dateField] || "") + " · max " + globalMax.toFixed(3);
+        tMax.textContent = (records[records.length - 1][dateField] || "") + " · max " + fmtAxisVal(globalMax);
         svg.appendChild(tMax);
 
         chartTitle.textContent = seriesList.map(function (x) { return x.name; }).join(" · ");
@@ -998,6 +1002,559 @@
     update();
   }
 
+  function renderSvgBarChart(host, pairs, labelMaxLen) {
+    if (!host) return;
+    clearNode(host);
+    if (!pairs || !pairs.length) {
+      var empty = document.createElement("p");
+      empty.className = "hint-line";
+      empty.textContent = "No chart data available yet.";
+      host.appendChild(empty);
+      return;
+    }
+    var maxVal = 0;
+    for (var i = 0; i < pairs.length; i += 1) {
+      if (pairs[i].value > maxVal) maxVal = pairs[i].value;
+    }
+    if (maxVal <= 0) maxVal = 1;
+    var w = 680;
+    var rowH = 24;
+    var h = pairs.length * rowH + 10;
+    var svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+    svg.setAttribute("class", "chart-svg");
+    svg.setAttribute("role", "img");
+    var cap = labelMaxLen || 32;
+    for (var idx = 0; idx < pairs.length; idx += 1) {
+      var p = pairs[idx];
+      var y = idx * rowH + 6;
+      var barW = Math.max(4, (p.value / maxVal) * 220);
+      var lbl = document.createElementNS(SVG_NS, "text");
+      lbl.setAttribute("x", "4");
+      lbl.setAttribute("y", String(y + 13));
+      lbl.setAttribute("class", "chart-label");
+      lbl.textContent = String(p.label || "").slice(0, cap);
+      svg.appendChild(lbl);
+      var rect = document.createElementNS(SVG_NS, "rect");
+      rect.setAttribute("x", "225");
+      rect.setAttribute("y", String(y + 2));
+      rect.setAttribute("width", barW.toFixed(1));
+      rect.setAttribute("height", "14");
+      rect.setAttribute("rx", "3");
+      rect.setAttribute("class", "chart-bar");
+      svg.appendChild(rect);
+      var valTxt = document.createElementNS(SVG_NS, "text");
+      valTxt.setAttribute("x", String(233 + barW));
+      valTxt.setAttribute("y", String(y + 13));
+      valTxt.setAttribute("class", "chart-label");
+      valTxt.textContent = p.display || String(p.value);
+      svg.appendChild(valTxt);
+    }
+    host.appendChild(svg);
+  }
+
+  function formatCad(val) {
+    if (val === null || val === undefined || isNaN(Number(val))) return "—";
+    return "$" + Math.round(Number(val)).toLocaleString("en-CA");
+  }
+
+  function initGlobalSearch() {
+    var input = document.getElementById("home-q");
+    var resultsBox = document.getElementById("global-search-results");
+    if (!input || !resultsBox) return;
+
+    var timer = null;
+    function loadIndex() {
+      if (!searchIndexPromise) {
+        searchIndexPromise = window
+          .fetch(API_ORIGIN + "/v1/catalog/search-index.json", { method: "GET" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; });
+      }
+      return searchIndexPromise;
+    }
+
+    var kindLabels = {
+      dataset: ["Dataset", "Jeu"],
+      mp: ["MP / Riding", "Député / Circ."],
+      bill: ["Bill", "Projet de loi"],
+      lmia_employer: ["LMIA Employer", "Employeur EIMT"],
+      recipient: ["Recipient", "Bénéficiaire"],
+      charity: ["Charity", "Organisme"]
+    };
+
+    function runSearch() {
+      var q = (input.value || "").trim().toLowerCase();
+      if (q.length < 2) {
+        resultsBox.hidden = true;
+        clearNode(resultsBox);
+        return;
+      }
+      loadIndex().then(function (data) {
+        if (!data || !Array.isArray(data.items)) return;
+        var matches = [];
+        for (var i = 0; i < data.items.length; i += 1) {
+          var it = data.items[i];
+          var hay = ((it.title || "") + " " + (it.subtitle || "") + " " + (it.jur || "")).toLowerCase();
+          if (hay.indexOf(q) !== -1) {
+            matches.push(it);
+            if (matches.length >= 12) break;
+          }
+        }
+        clearNode(resultsBox);
+        var header = document.createElement("p");
+        header.className = "hint-line";
+        var isFr = currentLang() === "fr";
+        header.textContent = matches.length
+          ? (isFr ? matches.length + " résultat(s) instantané(s) parmi " + data.count + " entrées indexées :" : "Showing " + matches.length + " instant match(es) across " + data.count + " indexed entities:")
+          : (isFr ? "Aucun résultat instantané pour « " + q + " »." : "No instant matches for \"" + q + "\".");
+        resultsBox.appendChild(header);
+        if (matches.length) {
+          var list = document.createElement("ul");
+          list.className = "global-search-list";
+          for (var m = 0; m < matches.length; m += 1) {
+            var item = matches[m];
+            var li = document.createElement("li");
+            var a = document.createElement("a");
+            a.className = "global-search-item";
+            var href = String(item.href || "/explore/");
+            a.href = href.charAt(0) === "/" ? href : "/explore/";
+            var badge = document.createElement("span");
+            badge.className = "badge badge-tier";
+            var pair = kindLabels[item.kind] || [item.kind || "Item", item.kind || "Élément"];
+            badge.textContent = isFr ? pair[1] : pair[0];
+            var textWrap = document.createElement("span");
+            textWrap.className = "global-search-text";
+            var strong = document.createElement("strong");
+            strong.textContent = item.title || "";
+            var sub = document.createElement("span");
+            sub.className = "cell-sub";
+            sub.textContent = item.subtitle || "";
+            textWrap.appendChild(strong);
+            textWrap.appendChild(sub);
+            a.appendChild(badge);
+            a.appendChild(textWrap);
+            li.appendChild(a);
+            list.appendChild(li);
+          }
+          resultsBox.appendChild(list);
+        }
+        resultsBox.hidden = false;
+      });
+    }
+
+    input.addEventListener("input", function () {
+      if (timer) window.clearTimeout(timer);
+      timer = window.setTimeout(runSearch, 150);
+    });
+    langListeners.push(runSearch);
+  }
+
+  function hydrateParliament() {
+    var tbody = document.getElementById("mp-tbody");
+    if (!tbody) return;
+
+    var qInput = document.getElementById("mp-q");
+    var partySel = document.getElementById("mp-party");
+    var provSel = document.getElementById("mp-prov");
+    var sortSel = document.getElementById("mp-sort");
+    var resetBtn = document.getElementById("mp-reset");
+    var statusEl = document.getElementById("mp-status");
+    var dossierPanel = document.getElementById("mp-dossier");
+    var dossierClose = document.getElementById("mp-dossier-close");
+
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("q") && qInput) qInput.value = params.get("q");
+
+    var allMembers = [];
+    var partyAvg = {};
+    var nationalMedian = 0;
+
+    function openDossier(mp) {
+      if (!dossierPanel || !mp) return;
+      var badges = document.getElementById("mp-dossier-badges");
+      var nm = document.getElementById("mp-dossier-name");
+      var sub = document.getElementById("mp-dossier-sub");
+      var kpis = document.getElementById("mp-dossier-kpis");
+      var note = document.getElementById("mp-dossier-note");
+      if (badges) {
+        clearNode(badges);
+        var bp = document.createElement("span");
+        bp.className = "badge badge-tier";
+        bp.textContent = mp.party || "Independent";
+        var bpr = document.createElement("span");
+        bpr.className = "badge badge-jur";
+        bpr.textContent = mp.province || "";
+        badges.appendChild(bp);
+        badges.appendChild(bpr);
+        if (mp.period) {
+          var bpe = document.createElement("span");
+          bpe.className = "badge badge-live";
+          bpe.textContent = mp.period;
+          badges.appendChild(bpe);
+        }
+      }
+      if (nm) nm.textContent = mp.name || "MP";
+      if (sub) sub.textContent = (mp.constituency || "") + " · Term start: " + (mp.start_date || "—");
+      if (kpis) {
+        clearNode(kpis);
+        var cards = [
+          ["Salaries", formatCad(mp.salaries_cad)],
+          ["Travel", formatCad(mp.travel_cad)],
+          ["Hospitality", formatCad(mp.hospitality_cad)],
+          ["Contracts", formatCad(mp.contracts_cad)],
+          ["Total Spend", formatCad(mp.total_cad)],
+        ];
+        for (var i = 0; i < cards.length; i += 1) {
+          var c = document.createElement("div");
+          c.className = "kpi-card";
+          var lbl = document.createElement("span");
+          lbl.className = "kpi-label";
+          lbl.textContent = cards[i][0];
+          var val = document.createElement("span");
+          val.className = "kpi-value kpi-value-sm";
+          val.textContent = cards[i][1];
+          c.appendChild(lbl);
+          c.appendChild(val);
+          kpis.appendChild(c);
+        }
+      }
+      if (note) {
+        var vsMed = mp.vs_national_median_pct;
+        var caucus = partyAvg[mp.party];
+        var parts = [];
+        if (vsMed !== null && vsMed !== undefined) {
+          parts.push((vsMed >= 0 ? "+" : "") + vsMed + "% vs. national median (" + formatCad(nationalMedian) + ")");
+        }
+        if (caucus) parts.push("Caucus average: " + formatCad(caucus));
+        note.textContent = parts.join(" · ") || "No quarterly expense row published for this seat yet.";
+      }
+      dossierPanel.hidden = false;
+      dossierPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderMembers() {
+      var q = (qInput ? qInput.value : "").trim().toLowerCase();
+      var party = partySel ? partySel.value : "";
+      var prov = provSel ? provSel.value : "";
+      var sortKey = sortSel ? sortSel.value : "total_desc";
+      var filtered = allMembers.filter(function (m) {
+        if (party && m.party !== party) return false;
+        if (prov && m.province !== prov) return false;
+        if (q) {
+          var hay = ((m.name || "") + " " + (m.constituency || "") + " " + (m.province || "") + " " + (m.party || "")).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+      filtered.sort(function (a, b) {
+        if (sortKey === "name_asc") return String(a.name || "").localeCompare(String(b.name || ""));
+        if (sortKey === "travel_desc") return (Number(b.travel_cad) || -1) - (Number(a.travel_cad) || -1);
+        if (sortKey === "contracts_desc") return (Number(b.contracts_cad) || -1) - (Number(a.contracts_cad) || -1);
+        return (Number(b.total_cad) || -1) - (Number(a.total_cad) || -1);
+      });
+      clearNode(tbody);
+      for (var i = 0; i < filtered.length; i += 1) {
+        (function (mp) {
+          var tr = document.createElement("tr");
+          tr.className = "clickable-row";
+          tr.tabIndex = 0;
+          var vals = [
+            mp.name || "—",
+            mp.constituency || "—",
+            mp.province || "—",
+            mp.party || "—",
+            formatCad(mp.salaries_cad),
+            formatCad(mp.travel_cad),
+            formatCad(mp.total_cad),
+          ];
+          for (var c = 0; c < vals.length; c += 1) {
+            var td = document.createElement("td");
+            td.textContent = vals[c];
+            tr.appendChild(td);
+          }
+          tr.addEventListener("click", function () { openDossier(mp); });
+          tr.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
+              openDossier(mp);
+            }
+          });
+          tbody.appendChild(tr);
+        })(filtered[i]);
+      }
+      if (statusEl) {
+        var isFr = currentLang() === "fr";
+        statusEl.textContent = isFr
+          ? filtered.length + " sur " + allMembers.length + " députés affichés. Cliquez sur une ligne pour ouvrir le dossier."
+          : "Showing " + filtered.length + " of " + allMembers.length + " sitting MPs. Click any row to open the dossier.";
+      }
+    }
+
+    if (dossierClose) dossierClose.addEventListener("click", function () { dossierPanel.hidden = true; });
+    var controls = [qInput, partySel, provSel, sortSel];
+    for (var i = 0; i < controls.length; i += 1) {
+      if (controls[i]) { controls[i].addEventListener("input", renderMembers); controls[i].addEventListener("change", renderMembers); }
+    }
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        if (qInput) qInput.value = "";
+        if (partySel) partySel.value = "";
+        if (provSel) provSel.value = "";
+        if (sortSel) sortSel.value = "total_desc";
+        renderMembers();
+      });
+    }
+    var form = document.getElementById("mp-filter-form");
+    if (form) form.addEventListener("submit", function (ev) { ev.preventDefault(); renderMembers(); });
+
+    window.fetch(API_ORIGIN + "/v1/catalog/parliament-dossiers.json", { method: "GET" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data) return;
+        var sum = data.summary || {};
+        nationalMedian = Number(sum.median_mp_spend_cad || 0);
+        var setTxt = function (id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; };
+        setTxt("parl-kpi-mps", String(sum.total_mps || "—"));
+        setTxt("parl-kpi-spend", sum.total_quarterly_spend_cad ? "$" + (Number(sum.total_quarterly_spend_cad) / 1e6).toFixed(1) + "M" : "—");
+        setTxt("parl-kpi-period", sum.expense_period ? sum.expense_period + " CAD total" : "CAD total");
+        setTxt("parl-kpi-median", sum.median_mp_spend_cad ? formatCad(sum.median_mp_spend_cad) : "—");
+        setTxt("parl-kpi-bills", String(sum.active_bills_count || "—"));
+        setTxt("parl-kpi-votes", String(sum.recorded_votes_count || "—"));
+
+        var partySeats = data.party_seats || [];
+        var partyPairs = [];
+        for (var p = 0; p < partySeats.length; p += 1) {
+          partyAvg[partySeats[p].party] = partySeats[p].avg_spend_cad;
+          var seatCount = Number(partySeats[p].seats || 0);
+          partyPairs.push({
+            label: partySeats[p].party,
+            value: seatCount,
+            display: seatCount + (seatCount === 1 ? " seat" : " seats") + " · avg " + formatCad(partySeats[p].avg_spend_cad),
+          });
+          if (partySel) {
+            var opt = document.createElement("option");
+            opt.value = partySeats[p].party;
+            opt.textContent = partySeats[p].party + " (" + partySeats[p].seats + ")";
+            partySel.appendChild(opt);
+          }
+        }
+        renderSvgBarChart(document.getElementById("parl-party-chart"), partyPairs, 28);
+
+        var provSeats = data.province_seats || [];
+        if (provSel) {
+          var sortedProvs = provSeats.map(function (x) { return x.province; }).sort();
+          for (var pr = 0; pr < sortedProvs.length; pr += 1) {
+            var popt = document.createElement("option");
+            popt.value = sortedProvs[pr];
+            popt.textContent = sortedProvs[pr];
+            provSel.appendChild(popt);
+          }
+        }
+
+        allMembers = Array.isArray(data.members) ? data.members : [];
+        langListeners.push(renderMembers);
+        renderMembers();
+
+        var vbody = document.getElementById("votes-tbody");
+        if (vbody && Array.isArray(data.recent_votes)) {
+          clearNode(vbody);
+          for (var v = 0; v < data.recent_votes.length; v += 1) {
+            var vt = data.recent_votes[v];
+            var vtr = document.createElement("tr");
+            var vvals = [
+              String(vt.vote_number || "—"),
+              String(vt.date || "—"),
+              String(vt.bill_number || "—"),
+              String(vt.vote_result || "—"),
+              String(vt.yeas !== null && vt.yeas !== undefined ? vt.yeas : "—") + " / " + String(vt.nays !== null && vt.nays !== undefined ? vt.nays : "—"),
+              String(vt.subject || "—"),
+            ];
+            for (var vc = 0; vc < vvals.length; vc += 1) {
+              var vtd = document.createElement("td");
+              vtd.textContent = vvals[vc];
+              vtr.appendChild(vtd);
+            }
+            vbody.appendChild(vtr);
+          }
+        }
+      })
+      .catch(function () {
+        if (statusEl) statusEl.textContent = "Parliament dossiers endpoint is temporarily unavailable.";
+      });
+  }
+
+  function hydrateImmigration() {
+    var lmiaBody = document.getElementById("lmia-tbody");
+    if (!lmiaBody) return;
+
+    var qInput = document.getElementById("lmia-q");
+    var provSel = document.getElementById("lmia-prov");
+    var streamSel = document.getElementById("lmia-stream");
+    var resetBtn = document.getElementById("lmia-reset");
+    var statusEl = document.getElementById("lmia-status");
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("q") && qInput) qInput.value = params.get("q");
+
+    var lmiaRows = [];
+    function renderLmia() {
+      var q = (qInput ? qInput.value : "").trim().toLowerCase();
+      var prov = provSel ? provSel.value : "";
+      var strm = streamSel ? streamSel.value : "";
+      var filtered = lmiaRows.filter(function (r) {
+        if (prov && r.province !== prov) return false;
+        if (strm && r.program_stream !== strm) return false;
+        if (q) {
+          var hay = ((r.employer || "") + " " + (r.occupation || "") + " " + (r.province || "") + " " + (r.program_stream || "")).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+      clearNode(lmiaBody);
+      for (var i = 0; i < filtered.length; i += 1) {
+        var r = filtered[i];
+        var tr = document.createElement("tr");
+        var vals = [
+          r.province || "—",
+          r.program_stream || "—",
+          r.employer || "—",
+          r.occupation || "—",
+          String(r.approved_lmias !== null && r.approved_lmias !== undefined ? r.approved_lmias : "—"),
+          String(r.approved_positions !== null && r.approved_positions !== undefined ? r.approved_positions : "—"),
+        ];
+        for (var c = 0; c < vals.length; c += 1) {
+          var td = document.createElement("td");
+          td.textContent = vals[c];
+          tr.appendChild(td);
+        }
+        lmiaBody.appendChild(tr);
+      }
+      if (statusEl) {
+        var isFr = currentLang() === "fr";
+        statusEl.textContent = isFr
+          ? filtered.length + " sur " + lmiaRows.length + " employeurs EIMT affichés."
+          : "Showing " + filtered.length + " of " + lmiaRows.length + " top LMIA employer disclosures.";
+      }
+    }
+
+    var controls = [qInput, provSel, streamSel];
+    for (var i = 0; i < controls.length; i += 1) {
+      if (controls[i]) { controls[i].addEventListener("input", renderLmia); controls[i].addEventListener("change", renderLmia); }
+    }
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        if (qInput) qInput.value = "";
+        if (provSel) provSel.value = "";
+        if (streamSel) streamSel.value = "";
+        renderLmia();
+      });
+    }
+    var form = document.getElementById("lmia-filter-form");
+    if (form) form.addEventListener("submit", function (ev) { ev.preventDefault(); renderLmia(); });
+
+    window.fetch(API_ORIGIN + "/v1/catalog/immigration-summary.json", { method: "GET" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data) return;
+        var ly = data.latest_year || {};
+        var setTxt = function (id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; };
+        setTxt("imm-kpi-pr", ly.pr_total ? Number(ly.pr_total).toLocaleString("en-CA") : "—");
+        setTxt("imm-kpi-pr-yr", ly.pr_year ? "Year " + ly.pr_year + " (IRCC)" : "IRCC");
+        setTxt("imm-kpi-study", ly.study_permits_total ? Number(ly.study_permits_total).toLocaleString("en-CA") : "—");
+        setTxt("imm-kpi-study-yr", ly.study_year ? "Year " + ly.study_year + " (IRCC)" : "IRCC");
+        setTxt("imm-kpi-work", ly.work_permits_total ? Number(ly.work_permits_total).toLocaleString("en-CA") : "—");
+        setTxt("imm-kpi-work-yr", ly.work_year ? "Year " + ly.work_year + " (IRCC)" : "IRCC");
+        setTxt("imm-kpi-asylum", ly.asylum_claims_total ? Number(ly.asylum_claims_total).toLocaleString("en-CA") : "—");
+        setTxt("imm-kpi-asylum-yr", ly.asylum_year ? "Year " + ly.asylum_year + " (IRCC)" : "IRCC");
+        setTxt("imm-kpi-lmia", ly.lmia_approved_positions_sum ? Number(ly.lmia_approved_positions_sum).toLocaleString("en-CA") : "—");
+        setTxt("imm-kpi-lmia-sub", ly.lmia_top_employers_count ? ly.lmia_top_employers_count + " top rows" : "ESDC TFWP");
+
+        var series = Array.isArray(data.annual_series) ? data.annual_series : [];
+        var trendHost = document.getElementById("imm-trend-chart");
+        if (trendHost && series.length >= 2) {
+          var chartRows = series.map(function (s) {
+            return {
+              date: String(s.year),
+              pr: s.pr_total,
+              study: s.study_permits_total,
+              work_imp: s.work_permits_total,
+              asylum: s.asylum_claims_total,
+            };
+          });
+          var chartFields = [
+            { name: "date", type: "string" },
+            { name: "pr", type: "number" },
+            { name: "study", type: "number" },
+            { name: "work_imp", type: "number" },
+            { name: "asylum", type: "number" },
+          ];
+          renderChart(trendHost.parentElement, trendHost, document.getElementById("imm-trend-h"), chartRows, chartFields, "");
+        }
+
+        renderSvgBarChart(
+          document.getElementById("imm-countries-chart"),
+          (data.top_pr_countries || []).slice(0, 12).map(function (x) {
+            return { label: x.label, value: x.total, display: Number(x.total).toLocaleString("en-CA") };
+          }),
+          30
+        );
+        renderSvgBarChart(
+          document.getElementById("imm-prov-chart"),
+          (data.pr_by_province || []).slice(0, 12).map(function (x) {
+            return { label: x.label, value: x.total, display: Number(x.total).toLocaleString("en-CA") };
+          }),
+          30
+        );
+
+        var asylumGrid = document.getElementById("imm-asylum-chips");
+        if (asylumGrid && Array.isArray(data.asylum_by_office)) {
+          clearNode(asylumGrid);
+          for (var a = 0; a < data.asylum_by_office.length; a += 1) {
+            var item = data.asylum_by_office[a];
+            var chip = document.createElement("span");
+            chip.className = "portal-chip";
+            var b = document.createElement("span");
+            b.className = "badge badge-jur";
+            b.textContent = Number(item.total || 0).toLocaleString("en-CA");
+            var sp = document.createElement("span");
+            sp.textContent = " " + item.label;
+            chip.appendChild(b);
+            chip.appendChild(sp);
+            asylumGrid.appendChild(chip);
+          }
+        }
+
+        lmiaRows = Array.isArray(data.top_lmia_employers) ? data.top_lmia_employers : [];
+        var provs = {};
+        var streams = {};
+        for (var j = 0; j < lmiaRows.length; j += 1) {
+          if (lmiaRows[j].province) provs[lmiaRows[j].province] = true;
+          if (lmiaRows[j].program_stream) streams[lmiaRows[j].program_stream] = true;
+        }
+        if (provSel) {
+          Object.keys(provs).sort().forEach(function (pk) {
+            var o = document.createElement("option");
+            o.value = pk;
+            o.textContent = pk;
+            provSel.appendChild(o);
+          });
+        }
+        if (streamSel) {
+          Object.keys(streams).sort().forEach(function (sk) {
+            var o = document.createElement("option");
+            o.value = sk;
+            o.textContent = sk;
+            streamSel.appendChild(o);
+          });
+        }
+        langListeners.push(renderLmia);
+        renderLmia();
+      })
+      .catch(function () {
+        if (statusEl) statusEl.textContent = "Immigration summary endpoint is temporarily unavailable.";
+      });
+  }
+
   function hydrateInsights() {
     if (!document.getElementById("insight-macro")) return;
 
@@ -1105,7 +1662,9 @@
       var list = document.getElementById("ins-recalls-list");
       if (!list || !d || !Array.isArray(d.records)) return;
       clearNode(list);
-      var slice = d.records.slice(0, 8);
+      var slice = d.records.slice().sort(function (a, b) {
+        return String(b.published || "").localeCompare(String(a.published || ""));
+      }).slice(0, 8);
       for (var i = 0; i < slice.length; i += 1) {
         var r = slice[i];
         var li = document.createElement("li");
@@ -1153,12 +1712,76 @@
         grid.appendChild(chip);
       }
     });
+
+    window.fetch(API_ORIGIN + "/v1/catalog/audit-flags.json", { method: "GET" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return;
+        var sumEl = document.getElementById("ins-audit-summary");
+        var s = d.summary || {};
+        if (sumEl) {
+          sumEl.textContent =
+            "Detected " + (s.changes_detected || 0) + " dataset changes, " +
+            (s.mp_spending_outliers || 0) + " MP spending outliers (>2x median), " +
+            (s.high_gov_charities || 0) + " top government-funded charities, and " +
+            (s.freshness_flags || 0) + " freshness checks.";
+        }
+        var outList = document.getElementById("ins-audit-outliers");
+        if (outList) {
+          clearNode(outList);
+          var outs = Array.isArray(d.mp_outliers) ? d.mp_outliers.slice(0, 8) : [];
+          if (!outs.length) {
+            var emptyO = document.createElement("li");
+            emptyO.textContent = "No sitting MPs exceeded 2x the national median in the latest quarter.";
+            outList.appendChild(emptyO);
+          } else {
+            for (var i = 0; i < outs.length; i += 1) {
+              var o = outs[i];
+              var li = document.createElement("li");
+              var a = document.createElement("a");
+              a.href = "/parliament/?q=" + encodeURIComponent(o.constituency || o.name || "");
+              a.textContent = o.name + " (" + o.constituency + ")";
+              li.appendChild(a);
+              li.appendChild(document.createTextNode(" — " + formatCad(o.total_cad) + " (+" + o.vs_median_pct + "% vs. median)"));
+              outList.appendChild(li);
+            }
+          }
+        }
+        var chList = document.getElementById("ins-audit-charities");
+        if (chList) {
+          clearNode(chList);
+          var chs = Array.isArray(d.high_gov_charities) ? d.high_gov_charities.slice(0, 8) : [];
+          for (var j = 0; j < chs.length; j += 1) {
+            var ch = chs[j];
+            var cli = document.createElement("li");
+            cli.textContent = "BN " + ch.bn + " — " + formatCad(ch.total_gov_cad) + " gov (" + ch.gov_share_pct + "% of " + formatCad(ch.total_rev_cad) + " rev)";
+            chList.appendChild(cli);
+          }
+        }
+        var frList = document.getElementById("ins-audit-freshness");
+        if (frList) {
+          clearNode(frList);
+          var frs = Array.isArray(d.freshness_flags) ? d.freshness_flags.slice(0, 10) : [];
+          for (var k = 0; k < frs.length; k += 1) {
+            var fl = frs[k];
+            var fli = document.createElement("li");
+            var fb = document.createElement("span");
+            fb.className = fl.status === "ok" ? "badge badge-live" : "badge badge-aqhi-mod";
+            fb.textContent = fl.status;
+            fli.appendChild(fb);
+            fli.appendChild(document.createTextNode(" " + fl.dataset_id + " — " + fl.detail));
+            frList.appendChild(fli);
+          }
+        }
+      })
+      .catch(function () { /* ignore offline */ });
   }
 
   applyTheme(readPref(THEME_KEY, "system"));
   applyLang(readPref(LANG_KEY, "en"));
   bindSwitches();
   bindCopyButtons();
+  initGlobalSearch();
   initExploreFilters();
   initTableFilters("portal-filter-form", "portals-table", "portal-status", "portal-q", "portal-tier", "portal-jur", "data-jur", "portal-reset", "portals", "portails");
   initTableFilters("compare-filter-form", "compare-table", "compare-status", "compare-q", "compare-tier", "compare-protocol", "data-protocol", "compare-reset", "jurisdictions", "juridictions");
@@ -1166,5 +1789,7 @@
   hydrateLiveCatalog();
   hydratePulse();
   hydrateFederatedPortals();
+  hydrateParliament();
+  hydrateImmigration();
   hydrateInsights();
 })();

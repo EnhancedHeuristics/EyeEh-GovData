@@ -36,6 +36,7 @@ REQUIRED_ROOT_FILES = (
     "scripts/lib/__init__.py",
     "scripts/lib/fetch_quarantine.py",
     "scripts/lib/harvesters.py",
+    "scripts/lib/intelligence.py",
     "scripts/lib/normalize.py",
     "scripts/lib/r2_publish.py",
     "scripts/sync_datasets.py",

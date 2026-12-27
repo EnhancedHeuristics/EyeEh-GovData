@@ -8,6 +8,12 @@
 - Atom Feed: https://govdata-api.eyeeh.ca/feeds/updates.xml
 - Dataset Explorer: https://govdata.eyeeh.ca/explore/
 - Live Briefings: https://govdata.eyeeh.ca/insights/
+- Parliament (343 MPs, Expenses & Votes): https://govdata.eyeeh.ca/parliament/
+- Immigration, Permits & LMIA: https://govdata.eyeeh.ca/immigration/
+- Parliament Dossiers JSON: https://govdata-api.eyeeh.ca/v1/catalog/parliament-dossiers.json
+- Immigration Summary JSON: https://govdata-api.eyeeh.ca/v1/catalog/immigration-summary.json
+- Global Search Index JSON: https://govdata-api.eyeeh.ca/v1/catalog/search-index.json
+- Automated Audit Flags JSON: https://govdata-api.eyeeh.ca/v1/catalog/audit-flags.json
 - Cross-Canada Comparison: https://govdata.eyeeh.ca/compare/
 - API & SHA-256 Guide: https://govdata.eyeeh.ca/api/
 - Official Portals Directory: https://govdata.eyeeh.ca/portals/

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "52 curated Tier-1 mirrored dataset specifications (row-level official tables + cross-Canada catalog indexes) covering all 6 domains, 14 jurisdictions (CA + BC-NU), and 8 major cities.",
+  "description": "64 curated Tier-1 mirrored dataset specifications (35 row-level official tables + 29 cross-Canada catalog indexes) covering all 6 domains, 14 jurisdictions (CA + BC-NU), and 8 major cities.",
   "datasets": [
     {
       "dataset_id": "ca-proactive-contracts",
@@ -416,19 +416,32 @@
       "portal_id": "ca-recalls",
       "license_id": "OGL-Canada-2.0",
       "cadence": "daily",
-      "harvester": "recalls_feed",
+      "harvester": "direct_csv",
       "max_records": 200,
-      "max_bytes": 5242880,
-      "upstream_url": "https://healthycanadians.gc.ca/recall-alert-rappel-avis/api/recent/en",
+      "max_bytes": 20971520,
+      "upstream_url": "https://recalls-rappels.canada.ca/sites/default/files/opendata-donneesouvertes/HCRSAMOpenData.csv",
       "portal_page_url": "https://recalls-rappels.canada.ca/en",
       "allowed_hosts": [
-        "healthycanadians.gc.ca",
         "recalls-rappels.canada.ca"
       ],
+      "filter_not_equal": {
+        "Archived": "1"
+      },
+      "rename_fields": {
+        "Title": "title",
+        "Last updated": "published",
+        "Category": "category",
+        "Organization": "organization",
+        "Product": "product",
+        "Issue": "issue",
+        "URL": "url"
+      },
+      "sort_by": "published",
+      "sort_desc": true,
       "title_en": "Canada Recalls & Safety Alerts Feed",
       "title_fr": "Flux des rappels et avis de sécurité du Canada",
-      "summary_en": "Daily normalized advisories covering food, health products, consumer items, and vehicle recalls.",
-      "summary_fr": "Avis quotidiens normalisés couvrant les aliments, produits de santé, biens de consommation et véhicules.",
+      "summary_en": "Daily normalized advisories from the live official Recalls & Safety Alerts CSV covering food, health products, consumer items, and vehicles.",
+      "summary_fr": "Avis quotidiens normalisés issus du CSV officiel des rappels et avis de sécurité (aliments, santé, consommation et véhicules).",
       "status": "active",
       "data_kind": "row_level"
     },
@@ -1305,6 +1318,405 @@
       "title_fr": "Temps d'attente du 311 à Winnipeg",
       "summary_en": "Operational civic service-level metrics showing City of Winnipeg 311 contact-centre wait times via Socrata.",
       "summary_fr": "Indicateurs de niveau de service montrant les temps d'attente du centre 311 de Winnipeg.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "ca-hoc-members",
+      "domain": "legislation",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-ourcommons",
+      "license_id": "SI-97-5-Federal-Law",
+      "cadence": "weekly",
+      "harvester": "direct_csv",
+      "data_kind": "row_level",
+      "max_records": 400,
+      "max_bytes": 5242880,
+      "upstream_url": "https://www.ourcommons.ca/Members/en/search/csv",
+      "portal_page_url": "https://www.ourcommons.ca/Members/en/search",
+      "allowed_hosts": [
+        "www.ourcommons.ca"
+      ],
+      "rename_fields": {
+        "Person ID": "person_id",
+        "First Name": "first_name",
+        "Last Name": "last_name",
+        "Constituency": "constituency",
+        "Province / Territory": "province",
+        "Political Affiliation": "party",
+        "Start Date": "start_date"
+      },
+      "sort_by": "last_name",
+      "sort_desc": false,
+      "title_en": "House of Commons — Sitting Members of Parliament",
+      "title_fr": "Chambre des communes — Députés en exercice",
+      "summary_en": "Official CSV roster of sitting Canadian Members of Parliament, constituencies, provinces/territories, political affiliations, and term start dates.",
+      "summary_fr": "Liste CSV officielle des députés fédéraux en exercice, circonscriptions, provinces/territoires, affiliations politiques et dates de début de mandat.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "ca-hoc-votes",
+      "domain": "legislation",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-ourcommons",
+      "license_id": "SI-97-5-Federal-Law",
+      "cadence": "daily",
+      "harvester": "direct_csv",
+      "data_kind": "row_level",
+      "max_records": 350,
+      "max_bytes": 5242880,
+      "upstream_url": "https://www.ourcommons.ca/Members/en/votes/csv",
+      "portal_page_url": "https://www.ourcommons.ca/Members/en/votes",
+      "allowed_hosts": [
+        "www.ourcommons.ca"
+      ],
+      "rename_fields": {
+        "Parliament": "parliament",
+        "Session": "session",
+        "Date": "date",
+        "Vote Number": "vote_number",
+        "Bill Number": "bill_number",
+        "Vote Result": "vote_result",
+        "Yeas": "yeas",
+        "Nays": "nays",
+        "Paired": "paired",
+        "Vote Subject": "subject"
+      },
+      "numeric_fields": [
+        "vote_number",
+        "yeas",
+        "nays",
+        "paired"
+      ],
+      "sort_by": "date",
+      "sort_desc": true,
+      "title_en": "House of Commons — Recorded Votes",
+      "title_fr": "Chambre des communes — Votes par appel nominal",
+      "summary_en": "Official recorded votes in the House of Commons with bill numbers, vote results, yeas, nays, paired counts, and vote subjects.",
+      "summary_fr": "Votes officiels par appel nominal à la Chambre des communes avec numéros de projets de loi, résultats, pour, contre, pairés et objets.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "ca-hoc-mp-expenses",
+      "domain": "spending",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-ourcommons",
+      "license_id": "SI-97-5-Federal-Law",
+      "cadence": "weekly",
+      "harvester": "hoc_mp_expenses",
+      "data_kind": "row_level",
+      "max_records": 400,
+      "max_bytes": 5242880,
+      "upstream_url": "https://www.ourcommons.ca/ProactiveDisclosure/en/members",
+      "portal_page_url": "https://www.ourcommons.ca/ProactiveDisclosure/en/members",
+      "allowed_hosts": [
+        "www.ourcommons.ca"
+      ],
+      "title_en": "House of Commons — MP Quarterly Expenses",
+      "title_fr": "Chambre des communes — Dépenses trimestrielles des députés",
+      "summary_en": "Latest published quarterly Members' Expenditures Report covering office salaries, travel, hospitality, contracts, and total CAD spend per MP.",
+      "summary_fr": "Dernier rapport trimestriel des dépenses des députés : salaires de bureau, déplacements, accueil, contrats et total en $ CA.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "ca-ircc-pr-province",
+      "domain": "economy-stats",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-ircc-opendata",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "monthly",
+      "harvester": "ircc_tsv_rollup",
+      "data_kind": "row_level",
+      "max_records": 350,
+      "max_bytes": 10485760,
+      "upstream_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/ODP-PR-PT_IMMCAT.csv",
+      "portal_page_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/",
+      "allowed_hosts": [
+        "www.ircc.canada.ca"
+      ],
+      "group_by": [
+        ["EN_YEAR", "year"],
+        ["EN_PROVINCE_TERRITORY", "province"],
+        ["EN_IMMIGRATION_CATEGORY-MAIN_CATEGORY", "category"]
+      ],
+      "value_col": "TOTAL",
+      "top_n_per_year": 35,
+      "title_en": "IRCC Permanent Residents by Province & Category",
+      "title_fr": "IRCC — Résidents permanents par province et catégorie",
+      "summary_en": "Annual rollup of official IRCC permanent resident admissions grouped by province/territory and main immigration category.",
+      "summary_fr": "Regroupement annuel des admissions officielles de résidents permanents d'IRCC par province/territoire et catégorie principale.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "ca-ircc-pr-citizenship",
+      "domain": "economy-stats",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-ircc-opendata",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "monthly",
+      "harvester": "ircc_tsv_rollup",
+      "data_kind": "row_level",
+      "max_records": 300,
+      "max_bytes": 5242880,
+      "upstream_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/ODP-PR-Citz.csv",
+      "portal_page_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/",
+      "allowed_hosts": [
+        "www.ircc.canada.ca"
+      ],
+      "group_by": [
+        ["EN_YEAR", "year"],
+        ["EN_COUNTRY_OF_CITIZENSHIP", "country"]
+      ],
+      "value_col": "TOTAL",
+      "top_n_per_year": 25,
+      "title_en": "IRCC Permanent Residents by Country of Citizenship",
+      "title_fr": "IRCC — Résidents permanents par pays de citoyenneté",
+      "summary_en": "Annual rollup of top countries of citizenship for official IRCC permanent resident admissions (rounded source cube).",
+      "summary_fr": "Regroupement annuel des principaux pays de citoyenneté des résidents permanents d'IRCC (cube source arrondi).",
+      "status": "active"
+    },
+    {
+      "dataset_id": "ca-ircc-study-permits",
+      "domain": "economy-stats",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-ircc-opendata",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "monthly",
+      "harvester": "ircc_tsv_rollup",
+      "data_kind": "row_level",
+      "max_records": 300,
+      "max_bytes": 5242880,
+      "upstream_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/ODP-TR-Study-IS_CITZ.csv",
+      "portal_page_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/",
+      "allowed_hosts": [
+        "www.ircc.canada.ca"
+      ],
+      "group_by": [
+        ["EN_YEAR", "year"],
+        ["EN_COUNTRY_OF_CITIZENSHIP", "country"]
+      ],
+      "value_col": "TOTAL",
+      "top_n_per_year": 25,
+      "title_en": "IRCC Study Permit Holders by Citizenship",
+      "title_fr": "IRCC — Titulaires de permis d'études par citoyenneté",
+      "summary_en": "Annual rollup of international study permit holders grouped by top country of citizenship from official IRCC open data.",
+      "summary_fr": "Regroupement annuel des titulaires de permis d'études internationaux par principaux pays de citoyenneté (données ouvertes IRCC).",
+      "status": "active"
+    },
+    {
+      "dataset_id": "ca-ircc-work-permits",
+      "domain": "economy-stats",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-ircc-opendata",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "monthly",
+      "harvester": "ircc_tsv_rollup",
+      "data_kind": "row_level",
+      "max_records": 350,
+      "max_bytes": 26214400,
+      "upstream_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/ODP-TR-Work-IMP-PT_program.csv",
+      "portal_page_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/",
+      "allowed_hosts": [
+        "www.ircc.canada.ca"
+      ],
+      "group_by": [
+        ["EN_YEAR", "year"],
+        ["EN_PROVINCE_TERRITORY", "province"],
+        ["EN_PROGRAM_LEVEL_2", "program"]
+      ],
+      "value_col": "TOTAL",
+      "top_n_per_year": 30,
+      "title_en": "IRCC Work Permit Holders (IMP) by Province & Program",
+      "title_fr": "IRCC — Titulaires de permis de travail (PMI) par province et programme",
+      "summary_en": "Annual rollup of International Mobility Program (IMP) work permit holders grouped by province/territory and program level.",
+      "summary_fr": "Regroupement annuel des titulaires de permis de travail du Programme de mobilité internationale (PMI) par province et programme.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "ca-ircc-asylum-claims",
+      "domain": "economy-stats",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-ircc-opendata",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "monthly",
+      "harvester": "ircc_tsv_rollup",
+      "data_kind": "row_level",
+      "max_records": 350,
+      "max_bytes": 5242880,
+      "upstream_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/ODP-Asylum-PT_OfficeType.csv",
+      "portal_page_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/",
+      "allowed_hosts": [
+        "www.ircc.canada.ca"
+      ],
+      "group_by": [
+        ["EN_YEAR", "year"],
+        ["EN_PROVINCE_TERRITORY", "province"],
+        ["EN_CLAIM_OFFICE_TYPE", "office_type"]
+      ],
+      "value_col": "TOTAL",
+      "top_n_per_year": 35,
+      "title_en": "IRCC Asylum Claimants by Province & Office Type",
+      "title_fr": "IRCC — Demandeurs d'asile par province et type de bureau",
+      "summary_en": "Annual rollup of official IRCC asylum claimant counts grouped by province/territory and claim office type (Airport, Border, Inland).",
+      "summary_fr": "Regroupement annuel des demandeurs d'asile d'IRCC par province/territoire et type de bureau (aéroport, frontière, intérieur).",
+      "status": "active"
+    },
+    {
+      "dataset_id": "ca-esdc-lmia-positive",
+      "domain": "economy-stats",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-open-canada",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "monthly",
+      "harvester": "ckan_xlsx_latest",
+      "data_kind": "row_level",
+      "max_records": 250,
+      "max_bytes": 10485760,
+      "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=title:%22Temporary+Foreign+Worker+Program+(TFWP):+Positive+Labour+Market+Impact%22&rows=1",
+      "portal_page_url": "https://open.canada.ca/en/open-data",
+      "allowed_hosts": [
+        "open.canada.ca",
+        "opencanada.blob.core.windows.net"
+      ],
+      "header_contains": "Approved Positions",
+      "rename_fields": {
+        "Province/Territory": "province",
+        "Program Stream": "program_stream",
+        "Employer": "employer",
+        "Occupation": "occupation",
+        "Incorporate Status": "incorporate_status",
+        "Approved LMIAs": "approved_lmias",
+        "Approved Positions": "approved_positions"
+      },
+      "numeric_fields": [
+        "approved_lmias",
+        "approved_positions"
+      ],
+      "sort_by": "approved_positions",
+      "sort_desc": true,
+      "title_en": "ESDC TFWP Positive LMIA Employers (Latest Quarter)",
+      "title_fr": "EDSC — Employeurs PTET avec EIMT positive (dernier trimestre)",
+      "summary_en": "Latest quarterly ESDC positive Labour Market Impact Assessment (LMIA) employer disclosures ranked by approved positions (street addresses omitted).",
+      "summary_fr": "Dernière publication trimestrielle d'EDSC des employeurs ayant reçu une EIMT positive, classés par postes approuvés (adresses civiques omises).",
+      "status": "active"
+    },
+    {
+      "dataset_id": "ca-cra-charities-financial",
+      "domain": "registries",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-open-canada",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "monthly",
+      "harvester": "ckan_datastore",
+      "data_kind": "row_level",
+      "max_records": 250,
+      "fetch_limit": 1000,
+      "max_bytes": 10485760,
+      "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=title:%222025+List+of+charities%22&rows=1",
+      "portal_page_url": "https://open.canada.ca/en/open-data",
+      "allowed_hosts": [
+        "open.canada.ca"
+      ],
+      "resource_match": "Financial data",
+      "rename_fields": {
+        "BN": "bn",
+        "FPE": "fiscal_period_end",
+        "4540": "fed_gov_cad",
+        "4550": "prov_gov_cad",
+        "4560": "muni_gov_cad",
+        "4570": "total_gov_cad",
+        "4700": "total_rev_cad",
+        "5100": "total_exp_cad"
+      },
+      "numeric_fields": [
+        "fed_gov_cad",
+        "prov_gov_cad",
+        "muni_gov_cad",
+        "total_gov_cad",
+        "total_rev_cad",
+        "total_exp_cad"
+      ],
+      "require_any_numeric": [
+        "total_rev_cad",
+        "total_gov_cad",
+        "total_exp_cad"
+      ],
+      "sort_by": "total_rev_cad",
+      "sort_desc": true,
+      "title_en": "CRA Registered Charities — T3010 Financial Lines",
+      "title_fr": "ARC — Organismes de bienfaisance enregistrés (données financières T3010)",
+      "summary_en": "CRA T3010 financial filings highlighting federal (4540), provincial (4550), municipal (4560), and total government revenue alongside expenditures.",
+      "summary_fr": "Déclarations financières T3010 de l'ARC présentant les revenus gouvernementaux fédéraux (4540), provinciaux (4550), municipaux (4560) et les dépenses.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "ab-grant-payments",
+      "domain": "spending",
+      "tier": "provincial",
+      "jurisdiction": "AB",
+      "portal_id": "ab-open-gov",
+      "license_id": "OGL-Alberta-2.1",
+      "cadence": "weekly",
+      "harvester": "direct_csv",
+      "data_kind": "row_level",
+      "max_records": 250,
+      "max_bytes": 26214400,
+      "upstream_url": "https://grants.dataservices.alberta.ca/GrantsDataService.svc/file.exportcsv",
+      "portal_page_url": "https://open.alberta.ca/opendata",
+      "allowed_hosts": [
+        "grants.dataservices.alberta.ca",
+        "open.alberta.ca"
+      ],
+      "rename_fields": {
+        "Ministry": "ministry",
+        "Recipient": "recipient",
+        "Program": "program",
+        "Amount": "amount_cad",
+        "PaymentDate": "payment_date",
+        "DisplayFiscalYear": "fiscal_year"
+      },
+      "numeric_fields": [
+        "amount_cad"
+      ],
+      "sort_by": "amount_cad",
+      "sort_desc": true,
+      "title_en": "Alberta Grant Payments Disclosure (Top Awards)",
+      "title_fr": "Divulgation des subventions de l'Alberta (montants principaux)",
+      "summary_en": "Current fiscal year Government of Alberta grant payment disclosures ranked by CAD payment amount.",
+      "summary_fr": "Divulgation des subventions du gouvernement de l'Alberta pour l'exercice en cours, classées par montant en $ CA.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "bc-public-accounts",
+      "domain": "spending",
+      "tier": "provincial",
+      "jurisdiction": "BC",
+      "portal_id": "bc-data-catalogue",
+      "license_id": "OGL-BC-2.0",
+      "cadence": "monthly",
+      "harvester": "ckan_datastore",
+      "data_kind": "row_level",
+      "max_records": 200,
+      "max_bytes": 10485760,
+      "upstream_url": "https://catalogue.data.gov.bc.ca/api/3/action/package_search?q=title:%22BTA+Transaction+-+Account+Expenditures%22&rows=1",
+      "portal_page_url": "https://catalogue.data.gov.bc.ca/",
+      "allowed_hosts": [
+        "catalogue.data.gov.bc.ca"
+      ],
+      "pick_resource": "last",
+      "title_en": "BC Public Accounts — BTA Account Expenditures",
+      "title_fr": "Comptes publics de la CB — Dépenses par compte BTA",
+      "summary_en": "Latest British Columbia BTA transaction account expenditure extract published through the BC Data Catalogue datastore.",
+      "summary_fr": "Dernier extrait des dépenses par compte BTA de la Colombie-Britannique publié dans le catalogue de données CB.",
       "status": "active"
     }
   ]

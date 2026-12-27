@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Official Canadian open-data portal registry across federal (6), provincial/territorial (13), and major regional/municipal (8) portals.",
+  "description": "Official Canadian open-data portal registry across federal (9), provincial/territorial (13), and major regional/municipal (8) portals.",
   "portals": [
     {
       "portal_id": "ca-open-canada",
@@ -104,6 +104,36 @@
       "portal_url": "https://api.weather.gc.ca/",
       "api_base_url": "https://api.weather.gc.ca/collections",
       "allowed_hosts": ["api.weather.gc.ca"],
+      "license_id": "OGL-Canada-2.0",
+      "languages": ["en", "fr"]
+    },
+    {
+      "portal_id": "ca-ourcommons",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "name_en": "House of Commons of Canada Open Data",
+      "name_fr": "Données ouvertes de la Chambre des communes du Canada",
+      "authority_en": "House of Commons of Canada",
+      "authority_fr": "Chambre des communes du Canada",
+      "protocol": "csv_tables",
+      "portal_url": "https://www.ourcommons.ca/Members/en",
+      "api_base_url": "https://www.ourcommons.ca/Members/en/search/csv",
+      "allowed_hosts": ["www.ourcommons.ca"],
+      "license_id": "SI-97-5-Federal-Law",
+      "languages": ["en", "fr"]
+    },
+    {
+      "portal_id": "ca-ircc-opendata",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "name_en": "IRCC Open Government Immigration Data",
+      "name_fr": "Données ouvertes en immigration d'IRCC",
+      "authority_en": "Immigration, Refugees and Citizenship Canada",
+      "authority_fr": "Immigration, Réfugiés et Citoyenneté Canada",
+      "protocol": "csv_tables",
+      "portal_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/",
+      "api_base_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/ODP-Asylum-PT_OfficeType.csv",
+      "allowed_hosts": ["www.ircc.canada.ca"],
       "license_id": "OGL-Canada-2.0",
       "languages": ["en", "fr"]
     },

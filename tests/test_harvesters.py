@@ -4,6 +4,7 @@ from email.message import Message
 import io
 import json
 import unittest
+import zipfile
 
 from scripts.lib.harvesters import harvest_dataset, records_to_csv_bytes
 
@@ -198,6 +199,131 @@ class HarvestersTests(unittest.TestCase):
         dcat = {"dataset": [{"title": "Ottawa Roads", "publisher": {"name": "City of Ottawa"}, "modified": "2026-12-05", "license": "OGL", "landingPage": "https://open.ottawa.ca/roads", "distribution": [{}]}]}
         r_dcat = harvest_dataset(_spec("dcat_catalog", "https://open.ottawa.ca/dcat.json", "open.ottawa.ca"), opener=_FakeOpener([json.dumps(dcat).encode("utf-8")]))  # type: ignore[arg-type]
         self.assertEqual(r_dcat.records[0]["distributions"], 1)
+
+    def test_wave5_harvesters(self) -> None:
+        # 1. direct_csv with filter_not_equal, rename_fields, numeric_fields, sort
+        raw_csv = (
+            "Title,Last updated,Archived,Amount,URL\n"
+            "Old,2022-01-01,1,10,https://recalls-rappels.canada.ca/old\n"
+            "Item A,2026-12-10,0,\"$1,200.50\",https://recalls-rappels.canada.ca/a\n"
+            "Item B,2026-12-20,0,500,https://recalls-rappels.canada.ca/b\n"
+        ).encode("utf-8")
+        r_csv = harvest_dataset(
+            _spec(
+                "direct_csv",
+                "https://recalls-rappels.canada.ca/HCRSAMOpenData.csv",
+                "recalls-rappels.canada.ca",
+                filter_not_equal={"Archived": "1"},
+                rename_fields={"Title": "title", "Last updated": "published", "Amount": "amount", "URL": "url"},
+                numeric_fields=["amount"],
+                sort_by="published",
+                sort_desc=True,
+            ),
+            opener=_FakeOpener([raw_csv]),  # type: ignore[arg-type]
+        )
+        self.assertEqual(len(r_csv.records), 2)
+        self.assertEqual(r_csv.records[0]["title"], "Item B")
+        self.assertEqual(r_csv.records[1]["amount"], 1200.5)
+
+        # 2. hoc_mp_expenses dynamic quarter/CSV link discovery
+        idx_html = b'<a href="/ProactiveDisclosure/en/members/2026/1?summaryId=abc-123">Q1</a><a href="/ProactiveDisclosure/en/members/2026/2?summaryId=def-456">Q2</a>'
+        q_html = b'<a href="/ProactiveDisclosure/en/members/fed-789/csv">CSV</a>'
+        exp_csv = b'Name,Constituency,Caucus,Salaries,Travel,Hospitality,Contracts\n"Doe,  Jane",Test Riding,Liberal,1000,200,50,25\n'
+        r_exp = harvest_dataset(
+            _spec("hoc_mp_expenses", "https://www.ourcommons.ca/ProactiveDisclosure/en/members", "www.ourcommons.ca"),
+            opener=_FakeOpener([idx_html, q_html, exp_csv]),  # type: ignore[arg-type]
+        )
+        self.assertEqual(r_exp.records[0]["name"], "Jane Doe")
+        self.assertEqual(r_exp.records[0]["period"], "FY2026-Q2")
+        self.assertEqual(r_exp.records[0]["total_cad"], 1275.0)
+
+        # 3. ircc_tsv_rollup aggregating tab-delimited cube with "--" suppression
+        tsv = (
+            "EN_YEAR\tEN_PROVINCE_TERRITORY\tTOTAL\n"
+            "2025\tOntario\t100\n"
+            "2025\tOntario\t50\n"
+            "2025\tYukon\t--\n"
+            "2024\tQuebec\t80\n"
+        ).encode("utf-8")
+        r_ircc = harvest_dataset(
+            _spec(
+                "ircc_tsv_rollup",
+                "https://www.ircc.canada.ca/data.csv",
+                "www.ircc.canada.ca",
+                group_by=[["EN_YEAR", "year"], ["EN_PROVINCE_TERRITORY", "province"]],
+                value_col="TOTAL",
+                top_n_per_year=10,
+            ),
+            opener=_FakeOpener([tsv]),  # type: ignore[arg-type]
+        )
+        self.assertEqual(r_ircc.records[0], {"year": 2025, "province": "Ontario", "total": 150})
+        self.assertEqual(r_ircc.records[1], {"year": 2024, "province": "Quebec", "total": 80})
+
+        # 4. ckan_xlsx_latest with sparse columns & sharedStrings
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as zf:
+            zf.writestr(
+                "xl/sharedStrings.xml",
+                '<?xml version="1.0" encoding="UTF-8"?>'
+                '<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+                '<si><t>Report Title</t></si>'
+                '<si><t>Employer</t></si>'
+                '<si><t>Occupation</t></si>'
+                '<si><t>Approved Positions</t></si>'
+                '<si><t>North Bakery</t></si>'
+                '<si><t>63202-Bakers</t></si>'
+                '</sst>',
+            )
+            zf.writestr(
+                "xl/worksheets/sheet1.xml",
+                '<?xml version="1.0" encoding="UTF-8"?>'
+                '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+                '<sheetData>'
+                '<row r="1"><c r="A1" t="s"><v>0</v></c></row>'
+                '<row r="2"><c r="A2" t="s"><v>1</v></c><c r="C2" t="s"><v>2</v></c><c r="D2" t="s"><v>3</v></c></row>'
+                '<row r="3"><c r="A3" t="s"><v>4</v></c><c r="C3" t="s"><v>5</v></c><c r="D3"><v>7</v></c></row>'
+                '</sheetData></worksheet>',
+            )
+        search = {"result": {"results": [{"resources": [
+            {"format": "XLSX", "language": ["en"], "url": "/data/old.xlsx"},
+            {"format": "XLSX", "language": ["en"], "url": "/data/new_en.xlsx"},
+            {"format": "XLSX", "language": ["fr"], "url": "/data/new_fr.xlsx"},
+        ]}]}}
+        r_xlsx = harvest_dataset(
+            _spec(
+                "ckan_xlsx_latest",
+                "https://open.canada.ca/data/api/3/action/package_search?q=lmia",
+                "open.canada.ca",
+                header_contains="Approved Positions",
+                rename_fields={"Employer": "employer", "Occupation": "occupation", "Approved Positions": "approved_positions"},
+                numeric_fields=["approved_positions"],
+            ),
+            opener=_FakeOpener([json.dumps(search).encode("utf-8"), buf.getvalue()]),  # type: ignore[arg-type]
+        )
+        self.assertEqual(r_xlsx.records[0], {"employer": "North Bakery", "occupation": "63202-Bakers", "approved_positions": 7})
+
+        # 5. ckan_datastore pick_resource=last & require_any_numeric
+        ds_pkg = {"result": {"resources": [
+            {"id": "old", "name": "FY1", "datastore_active": True, "url": "https://open.canada.ca/1"},
+            {"id": "new", "name": "FY2", "datastore_active": True, "url": "https://open.canada.ca/2"},
+        ]}}
+        ds_rows = {"result": {"records": [
+            {"BN": "111", "4700": None},
+            {"BN": "222", "4700": "50000"},
+        ]}}
+        r_ds2 = harvest_dataset(
+            _spec(
+                "ckan_datastore",
+                "https://open.canada.ca/data/api/3/action/package_search?q=x",
+                pick_resource="last",
+                rename_fields={"BN": "bn", "4700": "total_rev_cad"},
+                numeric_fields=["total_rev_cad"],
+                require_any_numeric=["total_rev_cad"],
+            ),
+            opener=_FakeOpener([json.dumps(ds_pkg).encode("utf-8"), json.dumps(ds_rows).encode("utf-8")]),  # type: ignore[arg-type]
+        )
+        self.assertEqual(len(r_ds2.records), 1)
+        self.assertEqual(r_ds2.records[0]["bn"], "222")
 
 
 if __name__ == "__main__":

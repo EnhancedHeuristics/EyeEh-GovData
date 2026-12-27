@@ -35,6 +35,8 @@ def build_probes(
 ) -> list[Probe]:
     return [
         Probe("govdata_home", f"{site}/", 200, "html_csp"),
+        Probe("govdata_parliament", f"{site}/parliament/", 200, "html_csp"),
+        Probe("govdata_immigration", f"{site}/immigration/", 200, "html_csp"),
         Probe("govdata_insights", f"{site}/insights/", 200, "html_csp"),
         Probe("govdata_explore", f"{site}/explore/", 200, "html_csp"),
         Probe("govdata_compare", f"{site}/compare/", 200, "html_csp"),
@@ -48,6 +50,10 @@ def build_probes(
         Probe("govdata_jur_nu", f"{site}/jurisdictions/nu/", 200, "html_csp"),
         Probe("api_catalog_index", f"{api}/v1/catalog/index.json", 200, "api_json"),
         Probe("api_federated_portals", f"{api}/v1/catalog/federated-portals.json", 200, "status_only"),
+        Probe("api_parliament_dossiers", f"{api}/v1/catalog/parliament-dossiers.json", 200, "status_only"),
+        Probe("api_immigration_summary", f"{api}/v1/catalog/immigration-summary.json", 200, "status_only"),
+        Probe("api_search_index", f"{api}/v1/catalog/search-index.json", 200, "status_only"),
+        Probe("api_audit_flags", f"{api}/v1/catalog/audit-flags.json", 200, "status_only"),
         Probe("api_updates_atom", f"{api}/feeds/updates.xml", 200, "atom_xml"),
         Probe("api_waf_block_unlisted", f"{api}/unlisted-random-probe.json", 403, "status_only"),
         Probe("eyeeh_regression_home", f"{eyeeh}/", 200, "status_only"),

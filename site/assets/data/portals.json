@@ -114,6 +114,38 @@
       ]
     },
     {
+      "portal_id": "ca-ourcommons",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "name_en": "House of Commons of Canada Open Data",
+      "name_fr": "Données ouvertes de la Chambre des communes du Canada",
+      "authority_en": "House of Commons of Canada",
+      "authority_fr": "Chambre des communes du Canada",
+      "protocol": "csv_tables",
+      "portal_url": "https://www.ourcommons.ca/Members/en",
+      "license_id": "SI-97-5-Federal-Law",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "ca-ircc-opendata",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "name_en": "IRCC Open Government Immigration Data",
+      "name_fr": "Données ouvertes en immigration d'IRCC",
+      "authority_en": "Immigration, Refugees and Citizenship Canada",
+      "authority_fr": "Immigration, Réfugiés et Citoyenneté Canada",
+      "protocol": "csv_tables",
+      "portal_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/",
+      "license_id": "OGL-Canada-2.0",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
       "portal_id": "bc-data-catalogue",
       "tier": "provincial",
       "jurisdiction": "BC",

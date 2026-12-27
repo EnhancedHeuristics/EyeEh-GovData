@@ -1103,3 +1103,65 @@ h3 {
     grid-column: auto;
   }
 }
+
+/* Wave 5: Global Instant Search, MP Dossiers & Clickable Rows */
+.global-search-results {
+  margin-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.65rem;
+}
+
+.global-search-list {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.5rem;
+}
+
+.global-search-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  text-decoration: none;
+  color: var(--fg);
+}
+
+.global-search-item:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.global-search-item .badge {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.global-search-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.global-search-text strong {
+  font-size: 0.86rem;
+  overflow-wrap: anywhere;
+}
+
+.clickable-row {
+  cursor: pointer;
+}
+
+.clickable-row:hover,
+.clickable-row:focus-visible {
+  background: var(--accent-soft);
+}
+
+.dossier-panel {
+  border-left: 4px solid var(--accent);
+}

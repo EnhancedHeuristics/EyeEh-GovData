@@ -4,10 +4,16 @@
   "hard_limit_bytes": 9126805504,
   "objects": {
     "feeds/updates.xml": {
-      "bytes": 26905,
+      "bytes": 33241,
       "content_type": "application/atom+xml; charset=utf-8",
-      "sha256": "46b7185443f4ffaff93b618c90c60d452e7a2f529ddce520ffc07bd15aab3b6d",
-      "updated_at": "2026-12-27T21:14:16Z"
+      "sha256": "043fa0e380cbd93668c7952634f81e3696b193847dec1015235d6f41dc0ec123",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/catalog/audit-flags.json": {
+      "bytes": 3085,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "9f280112997c08852af4dbc26bc46f2a6aa5d92c1cf81f09884238e1498617ed",
+      "updated_at": "2026-12-27T21:48:53Z"
     },
     "v1/catalog/federated-portals.json": {
       "bytes": 71831,
@@ -15,11 +21,29 @@
       "sha256": "fc1e1640eef08021eb23443e84933eb1c206592c2fe14e9212b52497f6ee711e",
       "updated_at": "2026-12-27T20:50:58Z"
     },
-    "v1/catalog/index.json": {
-      "bytes": 58693,
+    "v1/catalog/immigration-summary.json": {
+      "bytes": 26637,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "abab87f740ac1f09222fe5dabdfa70c70d1a1c96d97c9b2ee5fd77441cf59ba2",
-      "updated_at": "2026-12-27T21:14:16Z"
+      "sha256": "229863841ef6e76a9169273eeca0c00b7bddb9ca494f00321a53f7881d66f47d",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/catalog/index.json": {
+      "bytes": 72678,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "9a728799d74ef3767da74fd5cae7e841e5808aa4df4ae10479566b60ccc24f2d",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/catalog/parliament-dossiers.json": {
+      "bytes": 129917,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "2528d0139551e78a2e348713187d78db156fc7df2bbcf9925898d2b8db02e40e",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/catalog/search-index.json": {
+      "bytes": 147684,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "797db6359e8bb458f253706a81b5389984c24ca4f3f45f280200584f6e4c27a2",
+      "updated_at": "2026-12-27T21:48:53Z"
     },
     "v1/datasets/ab-calgary-building-permits/latest.csv": {
       "bytes": 12641,
@@ -44,6 +68,30 @@
       "content_type": "application/json; charset=utf-8",
       "sha256": "c67e58e361faafb71c1c24c10e3234f4264d225ee763fc03bdf82b146edd0133",
       "updated_at": "2026-12-27T21:02:16Z"
+    },
+    "v1/datasets/ab-grant-payments/latest.csv": {
+      "bytes": 30125,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "39dc27a117a4e962d83018f3d693bc06bf3174a6ba8f9522d6fcd1ed37a1fd89",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ab-grant-payments/latest.json": {
+      "bytes": 52274,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "25e51a9e9dccbfca4364ff03eec6de01e03a18eb3c5d2eb6f480cc4f29ef3d4e",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ab-grant-payments/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "9b5863f206c265380e0dafa53257f846fbc9377ba166f829dedd096e2493c0dd",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ab-grant-payments/manifest.json": {
+      "bytes": 1712,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "0da115111396cf12ad24c24e3b8926f968f18565d67bda9bbc8ce8a44a801ab2",
+      "updated_at": "2026-12-27T21:48:53Z"
     },
     "v1/datasets/ab-grants-spending/latest.csv": {
       "bytes": 14208,
@@ -116,6 +164,30 @@
       "content_type": "application/json; charset=utf-8",
       "sha256": "1c2889336bded032997ae2e6507071a83250e282b9c32cf690794e58165c579f",
       "updated_at": "2026-12-27T21:02:16Z"
+    },
+    "v1/datasets/bc-public-accounts/latest.csv": {
+      "bytes": 14654,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "e51a3f099ba1e75ec3a8e4e1f14891b9f3157e6b3d3da5bc97d4054ecf02e756",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/bc-public-accounts/latest.json": {
+      "bytes": 28350,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "e06d605760a10cb8f13dd76050497fbef0531cb89ef3da55dfe8dd232a46746c",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/bc-public-accounts/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "66d830374cdc0e0d0ec84d3917184d494dd8b65221f76d8c609766518ad4a4b5",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/bc-public-accounts/manifest.json": {
+      "bytes": 1873,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "821d4cb86a42fb79a4d0b5611e4854391deac3c733797150aa0884e1188d0600",
+      "updated_at": "2026-12-27T21:48:53Z"
     },
     "v1/datasets/bc-spending-catalogue/latest.csv": {
       "bytes": 10335,
@@ -333,6 +405,30 @@
       "sha256": "c23399d2812c4bb5f314517145b2b591a0d9344669638b9754b12bc1675ee4ae",
       "updated_at": "2026-12-27T21:02:16Z"
     },
+    "v1/datasets/ca-cra-charities-financial/latest.csv": {
+      "bytes": 13983,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "e13851f8329f9fd7d6604e1aff0a2eee63763f79a8b3dbb495707e7d7f2208ad",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-cra-charities-financial/latest.json": {
+      "bytes": 47447,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "ae80f0dfcf24cb9bedd60759884ddd3d960f305129ce2fc1a0265e2f0bad9c70",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-cra-charities-financial/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "3da85b20d2bd977331298521f29b5168c828d1dd0e72fa8aaae0c3fd97d68e1e",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-cra-charities-financial/manifest.json": {
+      "bytes": 2025,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "7356f46ce73ccc5fb37cfa40dffddccd30ffb66ea5c4516dbf6d3614c0f377a1",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
     "v1/datasets/ca-cra-charities/latest.csv": {
       "bytes": 18463,
       "content_type": "text/csv; charset=utf-8",
@@ -477,6 +573,30 @@
       "sha256": "557ef8661696e3fd76e06583c3b68c20869a89716e5c066d0e0b6f7eaf9b3c96",
       "updated_at": "2026-12-27T21:02:16Z"
     },
+    "v1/datasets/ca-esdc-lmia-positive/latest.csv": {
+      "bytes": 25566,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "7be37661cad58189237364513089fac5986908b31506acd00c6638dffbd74775",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-esdc-lmia-positive/latest.json": {
+      "bytes": 56602,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "3d43ddff3a5a4b1a9222d1153acd4580f669f9f68565691d3e6b35988a4e788f",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-esdc-lmia-positive/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "f5a8c2c4c714a0a512d0b7144ba9e67b7f87f15e23cf2982983bf17da24e468e",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-esdc-lmia-positive/manifest.json": {
+      "bytes": 2054,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "b6aebe973295ee37ab8371c538662dd769aad13f5a988393e6b175d98a9d3ad1",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
     "v1/datasets/ca-gazette-catalog/latest.csv": {
       "bytes": 11977,
       "content_type": "text/csv; charset=utf-8",
@@ -500,6 +620,198 @@
       "content_type": "application/json; charset=utf-8",
       "sha256": "b4cf76e957470bc2ad01f82a13d4ab0f4e4afd3da9ff21216847aead8472615c",
       "updated_at": "2026-12-27T21:02:16Z"
+    },
+    "v1/datasets/ca-hoc-members/latest.csv": {
+      "bytes": 25521,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "83e6536af235d9d85d4133415009577df50714b95dd8bbe61b02959100ae76e0",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-hoc-members/latest.json": {
+      "bytes": 60040,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "45d1578c3cf707dc1f8ad693a3f5dd1b906327fa1fba05e6f076afef2ad625a1",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-hoc-members/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "2dda64c94d2d48445a2591dd9e7addb0fdf6358da590d70f42555dab8e64be19",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-hoc-members/manifest.json": {
+      "bytes": 2003,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "0b075425c64257fe8a198c9e0b35bc708181f21934725e67bf688dec875c9e47",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-hoc-mp-expenses/latest.csv": {
+      "bytes": 37071,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "eb498b136dbd1bfac6762c7fdd7b2dd8aed722aedf5b07742f5300f422ed795a",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-hoc-mp-expenses/latest.json": {
+      "bytes": 82712,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "61c1429aaffe6c3fe07b2a2919192fbbfda0811efd5c8677d1dc0f17b36ceef9",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-hoc-mp-expenses/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "5f2839b51c0127d5b9dcd72f46af4f01c7fdf103d28664838ac972eceafe66a9",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-hoc-mp-expenses/manifest.json": {
+      "bytes": 2091,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "531c4bda5ccbc6afd3f905460eefd4903d7c7fb9ae4551f86f6c24364b88c020",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-hoc-votes/latest.csv": {
+      "bytes": 36795,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "b232843488728511ce3b4eaa345fc863e9aeefe55f55b5526759ec5fd96678a2",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-hoc-votes/latest.json": {
+      "bytes": 66807,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "c7d7a00a9fd9429748a356403ad5d8dc16b70afdd4ee210228c8d365684ae281",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-hoc-votes/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "8e7fec349871f8082d073a677afe266dbd5fc46f087632c2f8f00f36366e463f",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-hoc-votes/manifest.json": {
+      "bytes": 2041,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "ba7e872f217dd67df8fb4fc32e3dc737e6da64d7b892d98cc7105847a16b6d73",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-ircc-asylum-claims/latest.csv": {
+      "bytes": 6888,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "a9ab313d4e81b389f8257b576663f2866cc580090726bd128651e9e6b02d8a2c",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-ircc-asylum-claims/latest.json": {
+      "bytes": 18403,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "27cd318f6c75310235e1fee5f2482c52471e9308f7c87ed50d09fb59ec8b4efd",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-ircc-asylum-claims/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "bd83b32a438317add2338ea60da3a48c3dcbbf3db78d1886d771e067ebfdf73f",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-ircc-asylum-claims/manifest.json": {
+      "bytes": 1835,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "26755f9948d7c909990f3412a11ae75ee224ceee7c7862a563d5d420bc2dba45",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-ircc-pr-citizenship/latest.csv": {
+      "bytes": 6946,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "414861427fb3aed5b3dc012d30f9ba95df7176eefaaa5336f5e37f6cc34c6cf0",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-ircc-pr-citizenship/latest.json": {
+      "bytes": 15779,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "e698e7436685730573d18ab45f80e7242fe4f4ec566a253609ad58695941d34c",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-ircc-pr-citizenship/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "dfc658e50683a65a03376e98a05877e44c432797c84a788f0eaad479a116cc5d",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-ircc-pr-citizenship/manifest.json": {
+      "bytes": 1752,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "61a0da269aacc6d8d2cd6c39d5b70f20d0b78f29ac9198fa57481c0c92bade29",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-ircc-pr-province/latest.csv": {
+      "bytes": 15962,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "12d16e0536a1a49523d8b7e680cf620ea8245b4d54c197be563279df1d85818a",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-ircc-pr-province/latest.json": {
+      "bytes": 31255,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "86879b44ea77430bda3a278b117affa67eb43269237a635f484b5596602c050b",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-ircc-pr-province/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "68cb46b9c63c24419de56d8e1ffc86bfa6243331ed6b38263f703b2f57812244",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-ircc-pr-province/manifest.json": {
+      "bytes": 1807,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "4cada55f16066a63bc4bdc1817601a4a34cd5b9d5f2df222c63c1adea60e78d8",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-ircc-study-permits/latest.csv": {
+      "bytes": 6610,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "1df469375439e1afb75d664c2a514349cceb92093d96b408248064fa1e2838ce",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-ircc-study-permits/latest.json": {
+      "bytes": 15456,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "fdca0cebe35651190a7a7e72c50a9f91798b48887ce4e93bae4727c3950cb71a",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-ircc-study-permits/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "9039445406f2bc837fd905f295597d2fe605b94a39e97ef840a36732c8535e37",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-ircc-study-permits/manifest.json": {
+      "bytes": 1771,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "3712bb3b6e7cf54f7f6d91f4f0d40abe78eeb7503856cd1578df6e958198b05c",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-ircc-work-permits/latest.csv": {
+      "bytes": 14242,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "52e5c500afbbe89492e8ac2642ef6d2e08e5d8f33b3e668117ae7d3db6b9866d",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-ircc-work-permits/latest.json": {
+      "bytes": 29186,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "432ade3e6846a3ecc86d57e554ed84a2984d29a68967bce3023d1bd737bd32c5",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-ircc-work-permits/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "43d09b9864eb224a613b6e5c6494cccc10a2e30c2c7c5e1d95ed14ac57f8736d",
+      "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-ircc-work-permits/manifest.json": {
+      "bytes": 1840,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "3ac212ddc4c24b1542b8ac542b648c82888068dd79fde3361b7b4dbbe4764040",
+      "updated_at": "2026-12-27T21:48:53Z"
     },
     "v1/datasets/ca-ised-broadband/latest.csv": {
       "bytes": 10494,
@@ -646,28 +958,28 @@
       "updated_at": "2026-12-27T21:02:16Z"
     },
     "v1/datasets/ca-recalls-safety/latest.csv": {
-      "bytes": 2128,
+      "bytes": 51263,
       "content_type": "text/csv; charset=utf-8",
-      "sha256": "b7ea7b23f934cca0bd561ee3678c2af31e185db994508c450ecdb54eaf353bc2",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "1e011c05c589a940d1a56a5a454d5ccee5114b79c22bb3b4cb1080362bd7e826",
+      "updated_at": "2026-12-27T21:48:53Z"
     },
     "v1/datasets/ca-recalls-safety/latest.json": {
-      "bytes": 3274,
+      "bytes": 68733,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "a61ecb986ec55d5d0bd65d2f9abf7662e3576fcb1daf6b2e2b539bb1c4cb5b8c",
-      "updated_at": "2026-12-27T21:02:16Z"
+      "sha256": "6edb1aa725c2d3ee0f53b52b838fd008a2209edef23c8d46e9f0d314b4d775b6",
+      "updated_at": "2026-12-27T21:48:53Z"
     },
     "v1/datasets/ca-recalls-safety/latest.sha256": {
       "bytes": 155,
       "content_type": "text/plain; charset=utf-8",
-      "sha256": "b5dadb97f227d1ae1f40ffa963db4980e34fb1817199e33b91838f0013dd09e2",
-      "updated_at": "2026-12-27T21:02:16Z"
+      "sha256": "83db92df34e93d105b3482988be13f1597e51020870cb244d6650e6a34694b45",
+      "updated_at": "2026-12-27T21:48:53Z"
     },
     "v1/datasets/ca-recalls-safety/manifest.json": {
-      "bytes": 1694,
+      "bytes": 1910,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "ba1bdde0500277df7bbc2fb48e1e7a0abf148988e5708600bacadf8c3b0621f1",
-      "updated_at": "2026-12-27T21:02:16Z"
+      "sha256": "b7fe312810752a2f8571c91dc8872e4970ecb207e6b3b21ead2f5ad7db84dcf3",
+      "updated_at": "2026-12-27T21:48:53Z"
     },
     "v1/datasets/ca-statcan-cpi/latest.csv": {
       "bytes": 1393,
@@ -1272,6 +1584,6 @@
   },
   "schema_version": 1,
   "soft_limit_bytes": 8589934592,
-  "total_bytes": 1861897,
-  "updated_at": "2026-12-27T21:14:16Z"
+  "total_bytes": 3067689,
+  "updated_at": "2026-12-27T21:48:53Z"
 }

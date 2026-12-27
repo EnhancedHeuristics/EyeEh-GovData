@@ -13,6 +13,7 @@ from typing import Any, Callable
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+import zipfile
 
 from scripts.lib.fetch_quarantine import (
     QuarantineError,
@@ -28,6 +29,10 @@ ALLOWED_HARVESTERS = frozenset(
         "ckan_package_show",
         "ckan_datastore",
         "ckan_json_resource",
+        "ckan_xlsx_latest",
+        "direct_csv",
+        "hoc_mp_expenses",
+        "ircc_tsv_rollup",
         "boc_rpaa",
         "boc_valet",
         "bc_orgbook",
@@ -934,12 +939,31 @@ def _harvest_ckan_datastore(
         if rid:
             break
     chosen_id = rid or fallback_rid
+    if dataset.get("pick_resource") == "last":
+        last_id = ""
+        for pkg in pkgs:
+            if not isinstance(pkg, dict):
+                continue
+            for r in pkg.get("resources") or []:
+                if not isinstance(r, dict) or not r.get("datastore_active"):
+                    continue
+                cand_id = str(r.get("id") or "").strip()
+                if not cand_id:
+                    continue
+                hay = f"{r.get('name') or ''} {r.get('url') or ''}".lower()
+                if exclude and exclude in hay:
+                    continue
+                if not needle or needle in hay:
+                    last_id = cand_id
+        if last_id:
+            chosen_id = last_id
     if not chosen_id:
         raise RuntimeError("No datastore_active resource found in CKAN response")
 
     base = str(dataset["upstream_url"]).split("/api/3/action/", 1)[0]
     limit = int(dataset.get("max_records", 150))
-    ds_url = f"{base}/api/3/action/datastore_search?resource_id={urllib.parse.quote(chosen_id)}&limit={limit}"
+    fetch_limit = int(dataset.get("fetch_limit", limit))
+    ds_url = f"{base}/api/3/action/datastore_search?resource_id={urllib.parse.quote(chosen_id)}&limit={fetch_limit}"
     validate_public_https_url(ds_url, allowed_hosts=dataset["allowed_hosts"], label="datastore_url")
     ds_payload, etag, last_mod = _fetch_json(
         ds_url,
@@ -948,10 +972,16 @@ def _harvest_ckan_datastore(
         opener=opener,
     )
     raw_rows = ((ds_payload or {}).get("result") or {}).get("records") or []
-    records, fields = _infer_and_normalize_rows(
-        raw_rows[:limit],
-        keep_fields=dataset.get("keep_fields"),
-    )
+    if any(
+        dataset.get(k)
+        for k in ("rename_fields", "numeric_fields", "filter_not_equal", "require_any_numeric", "sort_by")
+    ):
+        records, fields = _apply_row_transforms(raw_rows[:fetch_limit], dataset)
+    else:
+        records, fields = _infer_and_normalize_rows(
+            raw_rows[:limit],
+            keep_fields=dataset.get("keep_fields"),
+        )
     return HarvestResult(records=records, fields=fields, upstream_etag=etag, upstream_last_modified=last_mod)
 
 
@@ -1069,6 +1099,513 @@ def _harvest_socrata_rows(
     return HarvestResult(records=records, fields=fields, upstream_etag=etag, upstream_last_modified=last_mod)
 
 
+def _parse_number(raw: Any) -> int | float | None:
+    """Parse CAD/numeric strings cleanly; return None for blank/suppressed tokens."""
+    if raw is None or isinstance(raw, bool):
+        return None
+    if isinstance(raw, (int, float)):
+        val = float(raw)
+        return int(val) if val.is_integer() else round(val, 2)
+    text = str(raw).strip().replace("$", "").replace(",", "").replace(" ", "")
+    if not text or text in ("--", "-", "N/A", "n/a", "null", "None", "."):
+        return None
+    try:
+        val = float(text)
+    except ValueError:
+        return None
+    return int(val) if val.is_integer() else round(val, 2)
+
+
+def _normalize_cell_text(val: Any, col_name: str) -> str:
+    text = strip_html(str(val).strip(), max_len=200)
+    if col_name == "url":
+        return _safe_url_str(text)
+    # Trim verbose timestamps from House of Commons CSV date fields while preserving YYYY-MM-DD
+    if col_name in ("start_date", "date", "published", "payment_date", "fiscal_period_end"):
+        m_iso = re.match(r"^(\d{4}-\d{2}-\d{2})", text)
+        if m_iso:
+            return m_iso.group(1)
+        m_mdy = re.match(r"^(\d{1,2})/(\d{1,2})/(\d{4})", text)
+        if m_mdy:
+            return f"{int(m_mdy.group(3)):04d}-{int(m_mdy.group(1)):02d}-{int(m_mdy.group(2)):02d}"
+    return text
+
+
+def _apply_row_transforms(
+    raw_rows: list[dict[str, Any]],
+    dataset: dict[str, Any],
+) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
+    """Apply filter_not_equal, rename_fields, numeric_fields, require_any_numeric, sort, and cap."""
+    filter_ne: dict[str, str] = {
+        str(k): str(v).strip() for k, v in (dataset.get("filter_not_equal") or {}).items()
+    }
+    rename_map: dict[str, str] = {
+        str(k): str(v) for k, v in (dataset.get("rename_fields") or {}).items()
+    }
+    numeric_set = {str(x) for x in (dataset.get("numeric_fields") or [])}
+    req_any_num = [str(x) for x in (dataset.get("require_any_numeric") or [])]
+    keep_fields = [str(x) for x in (dataset.get("keep_fields") or [])]
+
+    # Build source->target ordered columns
+    if rename_map:
+        col_pairs = list(rename_map.items())
+    elif keep_fields:
+        col_pairs = [(k, k) for k in keep_fields]
+    elif raw_rows:
+        col_pairs = []
+        skip = {"_id", "rank", "geom", "geometry", "location", "the_geom", "applicant", "applicantaddress", "address"}
+        for k, v in raw_rows[0].items():
+            if str(k).strip().lower() in skip or isinstance(v, (dict, list)):
+                continue
+            col_pairs.append((str(k), str(k)))
+            if len(col_pairs) >= 10:
+                break
+    else:
+        return [], []
+
+    out_cols = [dst for _, dst in col_pairs]
+    records: list[dict[str, Any]] = []
+    numeric_hits: dict[str, int] = {c: 0 for c in out_cols}
+    non_empty_hits: dict[str, int] = {c: 0 for c in out_cols}
+
+    for row in raw_rows:
+        if not isinstance(row, dict):
+            continue
+        row_lookup = {str(k).strip(): v for k, v in row.items() if k is not None}
+        if filter_ne:
+            skip_row = False
+            for fk, forbidden_val in filter_ne.items():
+                if str(row_lookup.get(fk, "") or "").strip() == forbidden_val:
+                    skip_row = True
+                    break
+            if skip_row:
+                continue
+
+        clean: dict[str, Any] = {}
+        for src, dst in col_pairs:
+            raw_val = row_lookup.get(src.strip())
+            if dst in numeric_set:
+                parsed = _parse_number(raw_val)
+                clean[dst] = parsed
+                if parsed is not None:
+                    numeric_hits[dst] += 1
+                    non_empty_hits[dst] += 1
+            elif raw_val is None or str(raw_val).strip() == "":
+                clean[dst] = None
+            elif isinstance(raw_val, bool):
+                clean[dst] = "yes" if raw_val else "no"
+                non_empty_hits[dst] += 1
+            elif isinstance(raw_val, (int, float)):
+                clean[dst] = int(raw_val) if float(raw_val).is_integer() else round(float(raw_val), 2)
+                numeric_hits[dst] += 1
+                non_empty_hits[dst] += 1
+            else:
+                text = _normalize_cell_text(raw_val, dst)
+                clean[dst] = text if text != "" else None
+                if clean[dst] is not None:
+                    non_empty_hits[dst] += 1
+
+        if req_any_num and not any(clean.get(k) is not None for k in req_any_num):
+            continue
+        if any(v not in (None, "") for v in clean.values()):
+            records.append(clean)
+
+    sort_by = str(dataset.get("sort_by") or "")
+    if sort_by and sort_by in out_cols:
+        desc = bool(dataset.get("sort_desc", False))
+
+        def _sort_key(r: dict[str, Any]) -> tuple[int, Any]:
+            val = r.get(sort_by)
+            if val is None or val == "":
+                return (1, "")
+            if isinstance(val, (int, float)):
+                return (0, -val if desc else val)
+            return (0, str(val).lower())
+
+        if sort_by in numeric_set or (non_empty_hits[sort_by] > 0 and numeric_hits[sort_by] == non_empty_hits[sort_by]):
+            records.sort(key=_sort_key)
+        else:
+            present = [r for r in records if r.get(sort_by) not in (None, "")]
+            missing = [r for r in records if r.get(sort_by) in (None, "")]
+            present.sort(key=lambda r: str(r.get(sort_by) or "").lower(), reverse=desc)
+            records = present + missing
+
+    limit = int(dataset.get("max_records", 250))
+    records = records[:limit]
+
+    fields = [
+        {
+            "name": col,
+            "type": (
+                "number"
+                if col in numeric_set or (non_empty_hits[col] > 0 and numeric_hits[col] == non_empty_hits[col])
+                else "string"
+            ),
+        }
+        for col in out_cols
+    ]
+    return records, fields
+
+
+def _harvest_direct_csv(
+    dataset: dict[str, Any],
+    opener: urllib.request.OpenerDirector | None = None,
+) -> HarvestResult:
+    res = fetch_bytes_quarantined(
+        dataset["upstream_url"],
+        dataset["allowed_hosts"],
+        max_bytes=int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    if res.status != 200:
+        raise RuntimeError(f"HTTP {res.status} fetching CSV {dataset['upstream_url']}")
+    text = res.body.decode("utf-8-sig", errors="replace")
+    delim = str(dataset.get("delimiter") or ",")
+    reader = csv.DictReader(io.StringIO(text), delimiter=delim)
+    raw_rows = [row for row in reader if isinstance(row, dict)]
+    records, fields = _apply_row_transforms(raw_rows, dataset)
+    return HarvestResult(
+        records=records,
+        fields=fields,
+        upstream_etag=res.etag,
+        upstream_last_modified=res.last_modified,
+    )
+
+
+def _harvest_hoc_mp_expenses(
+    dataset: dict[str, Any],
+    opener: urllib.request.OpenerDirector | None = None,
+) -> HarvestResult:
+    index_url = str(dataset["upstream_url"])
+    idx_res = fetch_bytes_quarantined(
+        index_url,
+        dataset["allowed_hosts"],
+        max_bytes=int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    if idx_res.status != 200:
+        raise RuntimeError(f"HTTP {idx_res.status} fetching HoC expenses index")
+    idx_html = idx_res.body.decode("utf-8", errors="replace")
+    period_matches = re.findall(
+        r"/ProactiveDisclosure/en/members/(\d{4})/(\d)\?summaryId=[0-9a-fA-F-]+",
+        idx_html,
+        re.IGNORECASE,
+    )
+    if not period_matches:
+        raise RuntimeError("No quarterly disclosure links found on HoC members page")
+    uniq_periods = sorted(
+        {(int(y), int(q)) for y, q in period_matches},
+        reverse=True,
+    )
+    # Match full href per period
+    href_by_period: dict[tuple[int, int], str] = {}
+    for m in re.finditer(
+        r'(/ProactiveDisclosure/en/members/(\d{4})/(\d)\?summaryId=[0-9a-fA-F-]+)',
+        idx_html,
+        re.IGNORECASE,
+    ):
+        key = (int(m.group(2)), int(m.group(3)))
+        if key not in href_by_period:
+            href_by_period[key] = m.group(1)
+
+    chosen_csv_url = ""
+    chosen_period = ""
+    for year, quarter in uniq_periods[:3]:
+        q_url = urllib.parse.urljoin(index_url, href_by_period[(year, quarter)])
+        validate_public_https_url(q_url, allowed_hosts=dataset["allowed_hosts"], label="hoc_quarter_url")
+        q_res = fetch_bytes_quarantined(
+            q_url,
+            dataset["allowed_hosts"],
+            max_bytes=int(dataset["max_bytes"]),
+            opener=opener,
+        )
+        if q_res.status != 200:
+            continue
+        q_html = q_res.body.decode("utf-8", errors="replace")
+        m_csv = re.search(
+            r"/ProactiveDisclosure/en/members/[0-9a-fA-F-]+/csv",
+            q_html,
+            re.IGNORECASE,
+        )
+        if m_csv:
+            chosen_csv_url = urllib.parse.urljoin(index_url, m_csv.group(0))
+            chosen_period = f"FY{year}-Q{quarter}"
+            break
+    if not chosen_csv_url:
+        raise RuntimeError("No CSV download link found in latest HoC expense quarters")
+
+    validate_public_https_url(chosen_csv_url, allowed_hosts=dataset["allowed_hosts"], label="hoc_csv_url")
+    csv_res = fetch_bytes_quarantined(
+        chosen_csv_url,
+        dataset["allowed_hosts"],
+        max_bytes=int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    if csv_res.status != 200:
+        raise RuntimeError(f"HTTP {csv_res.status} fetching HoC CSV {chosen_csv_url}")
+    text = csv_res.body.decode("utf-8-sig", errors="replace")
+    reader = csv.DictReader(io.StringIO(text))
+    records: list[dict[str, Any]] = []
+    for row in reader:
+        if not isinstance(row, dict):
+            continue
+        row_lk = {str(k).strip(): v for k, v in row.items() if k is not None}
+        raw_name = strip_html(str(row_lk.get("Name") or "").strip(), max_len=120)
+        if not raw_name:
+            continue
+        if "," in raw_name:
+            last_p, first_p = raw_name.split(",", 1)
+            norm_name = f"{' '.join(first_p.split())} {' '.join(last_p.split())}".strip()
+        else:
+            norm_name = " ".join(raw_name.split())
+        sal = float(_parse_number(row_lk.get("Salaries")) or 0.0)
+        trv = float(_parse_number(row_lk.get("Travel")) or 0.0)
+        hos = float(_parse_number(row_lk.get("Hospitality")) or 0.0)
+        con = float(_parse_number(row_lk.get("Contracts")) or 0.0)
+        tot = round(sal + trv + hos + con, 2)
+        records.append(
+            {
+                "name": norm_name,
+                "constituency": strip_html(str(row_lk.get("Constituency") or "").strip(), max_len=120),
+                "party": strip_html(str(row_lk.get("Caucus") or "").strip(), max_len=64),
+                "period": chosen_period,
+                "salaries_cad": round(sal, 2),
+                "travel_cad": round(trv, 2),
+                "hospitality_cad": round(hos, 2),
+                "contracts_cad": round(con, 2),
+                "total_cad": tot,
+            }
+        )
+    records.sort(key=lambda r: float(r.get("total_cad") or 0.0), reverse=True)
+    limit = int(dataset.get("max_records", 400))
+    records = records[:limit]
+    fields = [
+        {"name": "name", "type": "string"},
+        {"name": "constituency", "type": "string"},
+        {"name": "party", "type": "string"},
+        {"name": "period", "type": "string"},
+        {"name": "salaries_cad", "type": "number"},
+        {"name": "travel_cad", "type": "number"},
+        {"name": "hospitality_cad", "type": "number"},
+        {"name": "contracts_cad", "type": "number"},
+        {"name": "total_cad", "type": "number"},
+    ]
+    return HarvestResult(
+        records=records,
+        fields=fields,
+        upstream_etag=csv_res.etag,
+        upstream_last_modified=csv_res.last_modified,
+        note=f"Period {chosen_period}",
+    )
+
+
+def _harvest_ircc_tsv_rollup(
+    dataset: dict[str, Any],
+    opener: urllib.request.OpenerDirector | None = None,
+) -> HarvestResult:
+    res = fetch_bytes_quarantined(
+        dataset["upstream_url"],
+        dataset["allowed_hosts"],
+        max_bytes=int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    if res.status != 200:
+        raise RuntimeError(f"HTTP {res.status} fetching IRCC TSV {dataset['upstream_url']}")
+    text = res.body.decode("utf-8-sig", errors="replace")
+    reader = csv.DictReader(io.StringIO(text), delimiter="\t")
+    raw_headers = [h for h in (reader.fieldnames or []) if h is not None]
+    header_lc = {h.strip().lower(): h for h in raw_headers}
+
+    group_spec: list[list[str]] = dataset.get("group_by") or [["EN_YEAR", "year"]]
+    resolved_groups: list[tuple[str, str]] = []
+    for src, dst in group_spec:
+        matched = header_lc.get(src.strip().lower())
+        if matched is None:
+            for h_low, h_orig in header_lc.items():
+                if src.strip().lower() in h_low:
+                    matched = h_orig
+                    break
+        if matched is None:
+            raise RuntimeError(f"IRCC TSV missing expected column {src!r} (found {raw_headers[:6]})")
+        resolved_groups.append((matched, dst))
+
+    val_col_want = str(dataset.get("value_col") or "TOTAL").strip().lower()
+    val_col = header_lc.get(val_col_want) or (raw_headers[-1] if raw_headers else "")
+    if not val_col:
+        raise RuntimeError("IRCC TSV missing value column")
+
+    totals: dict[tuple[str, ...], int] = {}
+    for row in reader:
+        if not isinstance(row, dict):
+            continue
+        num = _parse_number(row.get(val_col))
+        if num is None:
+            continue
+        key = tuple(strip_html(str(row.get(src) or "").strip(), max_len=120) or "Unspecified" for src, _ in resolved_groups)
+        totals[key] = totals.get(key, 0) + int(round(float(num)))
+
+    dst_names = [dst for _, dst in resolved_groups]
+    has_year = "year" in dst_names
+    year_idx = dst_names.index("year") if has_year else -1
+
+    grouped_by_year: dict[str, list[dict[str, Any]]] = {}
+    for key_tuple, total_val in totals.items():
+        rec: dict[str, Any] = {}
+        for (_, dst), kval in zip(resolved_groups, key_tuple):
+            if dst == "year" and kval.isdigit():
+                rec[dst] = int(kval)
+            else:
+                rec[dst] = kval
+        rec["total"] = total_val
+        yr_key = str(key_tuple[year_idx]) if has_year else "all"
+        grouped_by_year.setdefault(yr_key, []).append(rec)
+
+    top_n = int(dataset.get("top_n_per_year", 35))
+    records: list[dict[str, Any]] = []
+    for yr_key in sorted(grouped_by_year.keys(), reverse=True):
+        bucket = grouped_by_year[yr_key]
+        bucket.sort(key=lambda r: int(r["total"]), reverse=True)
+        records.extend(bucket[:top_n])
+
+    limit = int(dataset.get("max_records", 350))
+    records = records[:limit]
+    fields = [
+        {"name": dst, "type": "number" if dst == "year" else "string"} for dst in dst_names
+    ] + [{"name": "total", "type": "number"}]
+    return HarvestResult(
+        records=records,
+        fields=fields,
+        upstream_etag=res.etag,
+        upstream_last_modified=res.last_modified,
+    )
+
+
+def _xlsx_col_index(cell_ref: str) -> int:
+    letters = "".join(ch for ch in cell_ref if ch.isalpha()).upper()
+    if not letters:
+        return 0
+    idx = 0
+    for ch in letters:
+        idx = idx * 26 + (ord(ch) - ord("A") + 1)
+    return idx - 1
+
+
+def _harvest_ckan_xlsx_latest(
+    dataset: dict[str, Any],
+    opener: urllib.request.OpenerDirector | None = None,
+) -> HarvestResult:
+    payload, _, _ = _fetch_json(
+        dataset["upstream_url"],
+        dataset["allowed_hosts"],
+        int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    results = ((payload or {}).get("result") or {}).get("results") or []
+    candidates: list[str] = []
+    for pkg in results:
+        if not isinstance(pkg, dict):
+            continue
+        for r in pkg.get("resources") or []:
+            if not isinstance(r, dict):
+                continue
+            if str(r.get("format") or "").strip().upper() != "XLSX":
+                continue
+            langs = [str(x).lower() for x in (r.get("language") or [])]
+            cand_url = str(r.get("url") or "").strip()
+            name_low = str(r.get("name") or "").lower()
+            if not cand_url:
+                continue
+            is_en = ("en" in langs) if langs else (("_fr" not in cand_url.lower()) and ("francais" not in name_low))
+            if is_en:
+                candidates.append(cand_url)
+    if not candidates:
+        raise RuntimeError("No matching English XLSX resource found in CKAN response")
+
+    xlsx_url = urllib.parse.urljoin("https://open.canada.ca", candidates[-1])
+    validate_public_https_url(xlsx_url, allowed_hosts=dataset["allowed_hosts"], label="xlsx_resource_url")
+    res = fetch_bytes_quarantined(
+        xlsx_url,
+        dataset["allowed_hosts"],
+        max_bytes=int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    if res.status != 200:
+        raise RuntimeError(f"HTTP {res.status} fetching XLSX {xlsx_url}")
+
+    with zipfile.ZipFile(io.BytesIO(res.body)) as zf:
+        shared_strings: list[str] = []
+        if "xl/sharedStrings.xml" in zf.namelist():
+            ss_root = _parse_xml_safe(zf.read("xl/sharedStrings.xml"))
+            for si in ss_root:
+                shared_strings.append("".join(si.itertext()))
+        sheet_names = sorted(n for n in zf.namelist() if n.startswith("xl/worksheets/sheet") and n.endswith(".xml"))
+        if not sheet_names:
+            raise RuntimeError("XLSX workbook contains no worksheets")
+        sheet_root = _parse_xml_safe(zf.read(sheet_names[0]))
+
+    ns = {"s": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+    matrix: list[list[str]] = []
+    for row_el in sheet_root.findall(".//s:sheetData/s:row", ns):
+        row_map: dict[int, str] = {}
+        max_col = -1
+        for c_el in row_el.findall("s:c", ns):
+            ref = c_el.attrib.get("r") or ""
+            c_idx = _xlsx_col_index(ref) if ref else (max_col + 1)
+            ctype = c_el.attrib.get("t") or ""
+            val_text = ""
+            if ctype == "inlineStr":
+                is_el = c_el.find("s:is", ns)
+                if is_el is not None:
+                    val_text = "".join(is_el.itertext())
+            else:
+                v_el = c_el.find("s:v", ns)
+                if v_el is not None and v_el.text is not None:
+                    if ctype == "s":
+                        try:
+                            val_text = shared_strings[int(v_el.text)]
+                        except (ValueError, IndexError):
+                            val_text = ""
+                    else:
+                        val_text = v_el.text
+            row_map[c_idx] = val_text
+            if c_idx > max_col:
+                max_col = c_idx
+        if max_col >= 0:
+            matrix.append([row_map.get(i, "") for i in range(max_col + 1)])
+
+    needle = str(dataset.get("header_contains") or "").strip().lower()
+    header_idx = 0
+    if needle:
+        found = -1
+        for i, r in enumerate(matrix[:25]):
+            if any(needle in cell.strip().lower() for cell in r):
+                found = i
+                break
+        if found < 0:
+            raise RuntimeError(f"XLSX header row containing {needle!r} not found")
+        header_idx = found
+
+    headers = [h.strip() for h in matrix[header_idx]]
+    raw_rows: list[dict[str, Any]] = []
+    for r in matrix[header_idx + 1 :]:
+        if not any(cell.strip() for cell in r):
+            continue
+        row_dict: dict[str, Any] = {}
+        for i, h in enumerate(headers):
+            if h:
+                row_dict[h] = r[i] if i < len(r) else ""
+        raw_rows.append(row_dict)
+
+    records, fields = _apply_row_transforms(raw_rows, dataset)
+    return HarvestResult(
+        records=records,
+        fields=fields,
+        upstream_etag=res.etag,
+        upstream_last_modified=res.last_modified,
+        note=f"XLSX resource: {xlsx_url}",
+    )
+
+
 _HARVESTER_MAP: dict[
     str, Callable[[dict[str, Any], urllib.request.OpenerDirector | None], HarvestResult]
 ] = {
@@ -1077,6 +1614,10 @@ _HARVESTER_MAP: dict[
     "ckan_package_show": _harvest_ckan_package_show,
     "ckan_datastore": _harvest_ckan_datastore,
     "ckan_json_resource": _harvest_ckan_json_resource,
+    "ckan_xlsx_latest": _harvest_ckan_xlsx_latest,
+    "direct_csv": _harvest_direct_csv,
+    "hoc_mp_expenses": _harvest_hoc_mp_expenses,
+    "ircc_tsv_rollup": _harvest_ircc_tsv_rollup,
     "boc_rpaa": _harvest_boc_rpaa,
     "boc_valet": _harvest_boc_valet,
     "bc_orgbook": _harvest_bc_orgbook,

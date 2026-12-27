@@ -16,6 +16,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from scripts.lib.harvesters import harvest_dataset, records_to_csv_bytes
+from scripts.lib.intelligence import generate_intelligence_artifacts
 from scripts.lib.normalize import build_provenance_manifest, canonical_json_bytes, sha256_hex
 from scripts.lib.r2_publish import publish_directory
 
@@ -154,6 +155,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--best-effort", action="store_true", help="Continue on per-dataset fetch errors.")
     parser.add_argument("--publish-r2", action="store_true", help="Upload staged output to R2 with SHA-256 delta gating.")
     parser.add_argument("--publish-only", action="store_true", help="Skip harvesting and publish existing --out-dir.")
+    parser.add_argument("--rebuild-intelligence", action="store_true", help="Rebuild catalog/intelligence JSONs from existing staged datasets.")
     parser.add_argument("--dry-run", action="store_true", help="Do not perform actual R2 PUT uploads.")
     args = parser.parse_args(argv)
 
@@ -172,7 +174,10 @@ def main(argv: list[str] | None = None) -> int:
     failures = 0
     succeeded = 0
 
-    if not args.publish_only:
+    prev_catalog_path = out_dir / "v1" / "catalog" / "index.json"
+    prev_catalog = _load_json(prev_catalog_path) if prev_catalog_path.is_file() else None
+
+    if not args.publish_only and not args.rebuild_intelligence:
         selected = [
             ds
             for ds in datasets_cfg
@@ -246,8 +251,14 @@ def main(argv: list[str] | None = None) -> int:
                 if not args.best_effort:
                     return 1
 
-        _write_catalog_and_feed(out_dir, datasets_cfg, licenses_by_id, now_iso)
+        catalog_items = _write_catalog_and_feed(out_dir, datasets_cfg, licenses_by_id, now_iso)
+        intel_sizes = generate_intelligence_artifacts(out_dir, catalog_items, now_iso, prev_catalog=prev_catalog)
         print(f"sync_datasets summary: succeeded={succeeded} failed={failures}")
+        print("intelligence artifacts: " + ", ".join(f"{k}={v}B" for k, v in intel_sizes.items()))
+    elif args.rebuild_intelligence:
+        catalog_items = _write_catalog_and_feed(out_dir, datasets_cfg, licenses_by_id, now_iso)
+        intel_sizes = generate_intelligence_artifacts(out_dir, catalog_items, now_iso, prev_catalog=prev_catalog)
+        print("intelligence rebuilt: " + ", ".join(f"{k}={v}B" for k, v in intel_sizes.items()))
 
     if args.publish_r2:
         edge_cfg = _load_json(REPO_ROOT / "config" / "edge-plan.json")

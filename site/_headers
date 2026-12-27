@@ -42,6 +42,14 @@
   ! Cache-Control
   Cache-Control: public, max-age=300, stale-while-revalidate=3600, stale-if-error=86400
 
+/parliament/*
+  ! Cache-Control
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600, stale-if-error=86400
+
+/immigration/*
+  ! Cache-Control
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600, stale-if-error=86400
+
 /portals/*
   ! Cache-Control
   Cache-Control: public, max-age=300, stale-while-revalidate=3600, stale-if-error=86400
