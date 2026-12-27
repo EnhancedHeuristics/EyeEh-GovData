@@ -320,6 +320,8 @@ def verify_repo(repo_root: Path) -> str:
             raise AssertionError(f"Inline style= attribute found in site/{rel}")
         if INLINE_EVENT_ATTR_RE.search(text):
             raise AssertionError(f"Inline event handler attribute found in site/{rel}")
+        if "&amp;amp;" in text:
+            raise AssertionError(f"Double-escaped &amp;amp; found in site/{rel}")
         if rel in NO_SCRIPT_HTML:
             if "<script" in text.lower():
                 raise AssertionError(f"Forbidden <script> in site/{rel}")

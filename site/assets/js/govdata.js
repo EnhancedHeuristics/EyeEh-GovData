@@ -6,6 +6,8 @@
   var LANG_KEY = "eyeeh_govdata_lang";
   var THEME_KEY = "eyeeh_govdata_theme";
   var SVG_NS = "http://www.w3.org/2000/svg";
+  var langListeners = [];
+  var catalogPromise = null;
 
   function readPref(key, fallback) {
     try {
@@ -63,6 +65,9 @@
     }
 
     writePref(LANG_KEY, safeLang);
+    for (var l = 0; l < langListeners.length; l += 1) {
+      langListeners[l]();
+    }
   }
 
   function applyTheme(theme) {
@@ -120,14 +125,20 @@
     }
   }
 
+  function fetchCatalogIndex() {
+    if (!catalogPromise) {
+      catalogPromise = window
+        .fetch(API_ORIGIN + "/v1/catalog/index.json", { method: "GET" })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .catch(function () { return null; });
+    }
+    return catalogPromise;
+  }
+
   function hydrateLiveCatalog() {
     if (typeof window.fetch !== "function") return;
     var probeStatus = document.getElementById("api-probe-status");
-    window
-      .fetch(API_ORIGIN + "/v1/catalog/index.json", { method: "GET" })
-      .then(function (res) {
-        return res.ok ? res.json() : null;
-      })
+    fetchCatalogIndex()
       .then(function (data) {
         if (!data || !Array.isArray(data.datasets)) return;
         var liveCount = 0;
@@ -934,6 +945,7 @@
       });
     }
     form.addEventListener("submit", function (ev) { ev.preventDefault(); update(); });
+    langListeners.push(update);
     update();
   }
 
@@ -982,6 +994,7 @@
       });
     }
     form.addEventListener("submit", function (ev) { ev.preventDefault(); update(); });
+    langListeners.push(update);
     update();
   }
 

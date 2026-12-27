@@ -6,8 +6,8 @@
     "feeds/updates.xml": {
       "bytes": 26905,
       "content_type": "application/atom+xml; charset=utf-8",
-      "sha256": "126ff8855e856f524b4f8cbc3a84bf925948482947329ab592b14b494ccd467b",
-      "updated_at": "2026-12-27T21:02:16Z"
+      "sha256": "46b7185443f4ffaff93b618c90c60d452e7a2f529ddce520ffc07bd15aab3b6d",
+      "updated_at": "2026-12-27T21:14:16Z"
     },
     "v1/catalog/federated-portals.json": {
       "bytes": 71831,
@@ -18,8 +18,8 @@
     "v1/catalog/index.json": {
       "bytes": 58693,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "c9d76765d0e95eeebb91efceb7ceaf14fdd3f07744d2ba5ef170faabc03babd5",
-      "updated_at": "2026-12-27T21:02:16Z"
+      "sha256": "abab87f740ac1f09222fe5dabdfa70c70d1a1c96d97c9b2ee5fd77441cf59ba2",
+      "updated_at": "2026-12-27T21:14:16Z"
     },
     "v1/datasets/ab-calgary-building-permits/latest.csv": {
       "bytes": 12641,
@@ -574,28 +574,28 @@
       "updated_at": "2026-12-27T21:02:16Z"
     },
     "v1/datasets/ca-parl-bills/latest.csv": {
-      "bytes": 14153,
+      "bytes": 26877,
       "content_type": "text/csv; charset=utf-8",
-      "sha256": "5c7dbc12680be7a9122a560ff202e179e7f5c38e0ef7f9ecaa769c8ccbc817d5",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "3d8f1b7b9c0c7cdd14a5aa61898ecb101d2189e89ad1309710dd6ab2c4f9dd3d",
+      "updated_at": "2026-12-27T21:14:16Z"
     },
     "v1/datasets/ca-parl-bills/latest.json": {
-      "bytes": 34472,
+      "bytes": 49333,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "126a9e0bce0141a3814639c3e131d86f379f9c16f882f34e1292ba1bfde78dce",
-      "updated_at": "2026-12-27T21:02:16Z"
+      "sha256": "8fd2a6b576e46bb9f5596513791725dad5dc3c3a10474eb9f4864d670453cf56",
+      "updated_at": "2026-12-27T21:14:16Z"
     },
     "v1/datasets/ca-parl-bills/latest.sha256": {
       "bytes": 155,
       "content_type": "text/plain; charset=utf-8",
-      "sha256": "4847742fd42f4f0de5e087a925a97d8b45c10d2887770aaf6dbdbab2b3146e64",
-      "updated_at": "2026-12-27T21:02:16Z"
+      "sha256": "40791b5db10bc7a1b3e593fd4bd9c589fb8f09ba02987306c9c4555f9493c449",
+      "updated_at": "2026-12-27T21:14:16Z"
     },
     "v1/datasets/ca-parl-bills/manifest.json": {
-      "bytes": 1886,
+      "bytes": 1919,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "5de16cd3a72a49250d06682a448a056bcd165cd0599a3aa95f6e3764a4e71e94",
-      "updated_at": "2026-12-27T21:02:16Z"
+      "sha256": "44418430fee3d0e4efe392facdf9def97cd2ba1a5d36c7218c00184d613b17d7",
+      "updated_at": "2026-12-27T21:14:16Z"
     },
     "v1/datasets/ca-proactive-contracts/latest.csv": {
       "bytes": 25126,
@@ -1272,6 +1272,6 @@
   },
   "schema_version": 1,
   "soft_limit_bytes": 8589934592,
-  "total_bytes": 1834279,
-  "updated_at": "2026-12-27T21:02:16Z"
+  "total_bytes": 1861897,
+  "updated_at": "2026-12-27T21:14:16Z"
 }

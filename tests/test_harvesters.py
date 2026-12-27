@@ -151,9 +151,23 @@ class HarvestersTests(unittest.TestCase):
         self.assertEqual(r_socr.records[0]["permitnum"], "BP-1")
 
     def test_parl_legisinfo(self) -> None:
-        bills = [{"BillNumberFormatted": "C-1", "ShortTitleEn": "Sample Act", "CurrentStatusEn": "First Reading", "OriginatingChamberEn": "House of Commons", "SponsorPersonName": "Minister", "LatestActivityDateTime": "2026-12-15T12:00:00", "ParlSessionCode": "45-1"}]
+        bills = [{
+            "NumberCode": "C-1",
+            "LongTitleEn": "Sample Act",
+            "StatusNameEn": "First reading",
+            "LatestCompletedMajorStageNameEn": "First reading",
+            "OriginatingChamberNameEn": "House of Commons",
+            "SponsorPersonName": "Minister",
+            "LatestBillEventDateTime": "2026-12-15T12:00:00",
+            "ParliamentNumber": 45,
+            "SessionNumber": 1,
+        }]
         res = harvest_dataset(_spec("parl_legisinfo", "https://www.parl.ca/legisinfo/en/bills/json", "www.parl.ca"), opener=_FakeOpener([json.dumps(bills).encode("utf-8")]))  # type: ignore[arg-type]
         self.assertEqual(res.records[0]["bill_number"], "C-1")
+        self.assertEqual(res.records[0]["status"], "First reading")
+        self.assertEqual(res.records[0]["chamber"], "House of Commons")
+        self.assertEqual(res.records[0]["latest_activity"], "2026-12-15")
+        self.assertEqual(res.records[0]["session"], "45-1")
 
     def test_justice_xml_and_dtd_rejection(self) -> None:
         xml_ok = b'<ActsRegsList><Acts><Act><Title>Privacy Act</Title><UniqueId>P-21</UniqueId><CurrentToDate>2026-12-01</CurrentToDate><LinkToHTMLToC>https://laws-lois.justice.gc.ca/eng/acts/P-21/</LinkToHTMLToC></Act></Acts></ActsRegsList>'

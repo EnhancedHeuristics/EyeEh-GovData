@@ -801,7 +801,7 @@ h3 {
 
 .chart-svg {
   width: 100%;
-  max-width: 680px;
+  max-width: 100%;
   height: auto;
   display: block;
 }

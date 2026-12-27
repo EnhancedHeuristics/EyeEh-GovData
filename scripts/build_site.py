@@ -13,8 +13,8 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SITE_ORIGIN = "https://govdata.eyeeh.ca"
 API_ORIGIN = "https://govdata-api.eyeeh.ca"
-SCRIPT_VERSION = "4"
-CSS_VERSION = "4"
+SCRIPT_VERSION = "5"
+CSS_VERSION = "5"
 
 BRAND_SVG = (
     '<svg class="brand-mark" width="44" height="28" viewBox="0 0 44 28" aria-hidden="true" focusable="false">'
@@ -42,7 +42,7 @@ PROTOCOL_LABELS = {
     "opendatasoft": "OpenDataSoft v2.1",
     "rest_json": "REST JSON API",
     "xml_git": "XML / Official Index",
-    "csv_tables": "Official CSV Tables",
+    "csv_tables": "CSV Tables",
     "ogc_api": "OGC API — Features",
 }
 
@@ -139,11 +139,11 @@ def _render_footer() -> str:
         '<span aria-hidden="true">&middot;</span>'
         '<a href="/api/" data-en="Static API Docs" data-fr="Documentation API">Static API Docs</a>'
         '<span aria-hidden="true">&middot;</span>'
-        '<a href="/about/" data-en="Methodology &amp; Licences" data-fr="Méthodologie et licences">Methodology &amp; Licences</a>'
+        '<a href="/about/" data-en="Methodology & Licences" data-fr="Méthodologie et licences">Methodology &amp; Licences</a>'
         '<span aria-hidden="true">&middot;</span>'
         f'<a href="{API_ORIGIN}/v1/catalog/index.json" rel="noopener noreferrer">catalog/index.json</a>'
         '<span aria-hidden="true">&middot;</span>'
-        f'<a href="{API_ORIGIN}/feeds/updates.xml" rel="noopener noreferrer">Atom Feed</a>'
+        f'<a href="{API_ORIGIN}/feeds/updates.xml" rel="noopener noreferrer" data-en="Atom Feed" data-fr="Flux Atom">Atom Feed</a>'
         '<span aria-hidden="true">&middot;</span>'
         '<a href="mailto:security@titanhold.ca">security@titanhold.ca</a>'
         '<span aria-hidden="true">&middot;</span>'
@@ -151,7 +151,11 @@ def _render_footer() -> str:
         '<span aria-hidden="true">&middot;</span>'
         '<a href="https://github.com/TitanHold/EyeEh-GovData" rel="noopener noreferrer">GitHub</a>'
         '<span aria-hidden="true">&middot;</span>'
-        '<a href="https://github.com/TitanHold/EyeEh-GovData/blob/main/SECURITY.md" rel="noopener noreferrer">Security Policy</a>'
+        '<a href="https://eyeeh.ca/" rel="noopener noreferrer" data-en="EyeEh Status" data-fr="Statut EyeEh">EyeEh Status</a>'
+        '<span aria-hidden="true">&middot;</span>'
+        '<a href="https://eyeeh.ca/privacy/" rel="noopener noreferrer" data-en="Privacy Policy" data-fr="Confidentialité">Privacy Policy</a>'
+        '<span aria-hidden="true">&middot;</span>'
+        '<a href="https://github.com/TitanHold/EyeEh-GovData/blob/main/SECURITY.md" rel="noopener noreferrer" data-en="Security Policy" data-fr="Politique de sécurité">Security Policy</a>'
         '<span aria-hidden="true">&middot;</span>'
         '<span>Apache-2.0 &copy; 2026 Andrew Paolucci</span>'
         "</p>"
@@ -482,9 +486,9 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
 
     pulse_strip = (
         '<section id="pulse-section" class="section-block" aria-labelledby="pulse-heading">'
-        f'<div class="section-header-row"><h2 id="pulse-heading">{_bi("Live Canadian Economic &amp; Civic Pulse", "Pouls économique et civique du Canada (en direct)")}</h2>'
+        f'<div class="section-header-row"><h2 id="pulse-heading">{_bi("Live Canadian Economic & Civic Pulse", "Pouls économique et civique du Canada (en direct)")}</h2>'
         f'<a class="btn btn-primary btn-small" href="/insights/">{_bi("Live Briefings (/insights/)", "Analyses en direct (/insights/)")}</a>'
-        f'<a class="btn btn-secondary btn-small" href="/api/">{_bi("API &amp; Verification", "API et vérification")}</a></div>'
+        f'<a class="btn btn-secondary btn-small" href="/api/">{_bi("API & Verification", "API et vérification")}</a></div>'
         '<div id="pulse-strip" class="pulse-strip">'
         '<a class="pulse-card" href="/explore/?dataset=ca-boc-valet-rates">'
         f'<span class="kpi-label">{_bi("BoC Policy Rate", "Taux directeur BdC")}</span>'
@@ -523,7 +527,7 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         '<div class="banner-body">'
         '<span class="status-glyph" aria-hidden="true">&#9670;</span>'
         "<div>"
-        f'{_bi("Wave 3 — Row-Level Mirrors, /insights/ Briefings &amp; Full 14-Jurisdiction Coverage", "Vague 3 — Données ligne par ligne, /insights/ et 14 juridictions", tag="p", cls="banner-title")}'
+        f'{_bi("Wave 3 — Row-Level Mirrors, /insights/ Briefings & Full 14-Jurisdiction Coverage", "Vague 3 — Données ligne par ligne, /insights/ et 14 juridictions", tag="p", cls="banner-title")}'
         f'{_bi("Mirrored JSON/CSV datasets and SHA-256 provenance manifests are served from govdata-api.eyeeh.ca with zero Cloudflare Workers and zero tracking cookies.", "Les jeux JSON/CSV et manifestes SHA-256 sont servis depuis govdata-api.eyeeh.ca sans Worker Cloudflare ni témoin de suivi.", tag="p", cls="banner-detail")}'
         "</div></div></section>"
         '<section class="hero">'
@@ -539,7 +543,7 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         "</section>"
         f"{pulse_strip}"
         '<section id="search-section" class="card search-panel" aria-labelledby="search-heading">'
-        f'<h2 id="search-heading">{_bi("Quick Search Across Mirrored Datasets &amp; Official Portals", "Recherche rapide parmi les jeux copiés et portails officiels")}</h2>'
+        f'<h2 id="search-heading">{_bi("Quick Search Across Mirrored Datasets & Official Portals", "Recherche rapide parmi les jeux copiés et portails officiels")}</h2>'
         '<form id="home-search-form" class="filter-bar" action="/explore/" method="get">'
         '<div class="field-group">'
         f'<label for="home-q">{_bi("Keyword", "Mot-clé")}</label>'
@@ -610,7 +614,7 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
             f'<p class="hero-lead">{_bi(d["summary_en"], d["summary_fr"])}</p>'
             f'<div class="badge-row">{tier_pills}</div>'
             '<section class="card section-block">'
-            f'<h2>{_bi("Domain Guide &amp; Scope", "Guide du domaine et portée")}</h2>'
+            f'<h2>{_bi("Domain Guide & Scope", "Guide du domaine et portée")}</h2>'
             f'<p>{_bi(d.get("guide_en", ""), d.get("guide_fr", ""))}</p>'
             f'<h3>{_bi("Key Questions You Can Investigate", "Questions clés à explorer")}</h3>'
             f'<ul class="clean-list">{questions_html}</ul>'
@@ -683,7 +687,7 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
             f'<h1>{_bi(j["name_en"], j["name_fr"])}</h1>'
             f'<p class="hero-lead">{_bi(j.get("overview_en", ""), j.get("overview_fr", ""))}</p>'
             '<section class="card section-block">'
-            f'<h2>{_bi("Civic &amp; Open-Data Legal Profile", "Profil civique et cadre de données ouvertes")}</h2>'
+            f'<h2>{_bi("Civic & Open-Data Legal Profile", "Profil civique et cadre de données ouvertes")}</h2>'
             '<dl class="meta-grid profile-grid">'
             f'<div><dt>{_bi("Access / Privacy Statute", "Loi d\u2019accès et vie privée")}</dt><dd>{_bi(j.get("foi_statute_en", ""), j.get("foi_statute_fr", ""))}</dd></div>'
             f'<div><dt>{_bi("Open Licence", "Licence ouverte")}</dt><dd><a href="{_e(lic["url"])}" rel="noopener noreferrer">{_e(j["license_id"])}</a></dd></div>'
@@ -751,9 +755,9 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         f'<label for="compare-tier">{_bi("Tier", "Palier")}</label>'
         '<select id="compare-tier">'
         '<option value="" data-en="All tiers" data-fr="Tous les paliers">All tiers</option>'
-        '<option value="federal">Federal</option>'
-        '<option value="provincial">Provincial</option>'
-        '<option value="territorial">Territorial</option>'
+        '<option value="federal" data-en="Federal" data-fr="Fédéral">Federal</option>'
+        '<option value="provincial" data-en="Provincial" data-fr="Provincial">Provincial</option>'
+        '<option value="territorial" data-en="Territorial" data-fr="Territorial">Territorial</option>'
         "</select>"
         "</div>"
         '<div class="field-group">'
@@ -763,7 +767,7 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         '<option value="ckan_v3">CKAN v3</option>'
         '<option value="socrata_soda">Socrata SODA</option>'
         '<option value="arcgis_hub">ArcGIS Hub</option>'
-        '<option value="csv_tables">CSV Tables</option>'
+        '<option value="csv_tables" data-en="CSV Tables" data-fr="Tableaux CSV">CSV Tables</option>'
         "</select>"
         "</div>"
         f'<button type="button" id="compare-reset" class="btn btn-secondary">{_bi("Reset", "Réinitialiser")}</button>'
@@ -773,10 +777,10 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         '<section class="section-block">'
         '<div class="table-wrap"><table id="compare-table" class="data-table"><thead><tr>'
         f'<th scope="col">{_bi("Jurisdiction", "Juridiction")}</th>'
-        f'<th scope="col">{_bi("Primary Portal &amp; Protocol", "Portail principal et protocole")}</th>'
+        f'<th scope="col">{_bi("Primary Portal & Protocol", "Portail principal et protocole")}</th>'
         f'<th scope="col">{_bi("Licence", "Licence")}</th>'
         f'<th scope="col">{_bi("Access / Privacy Statute", "Loi d\u2019accès et vie privée")}</th>'
-        f'<th scope="col">{_bi("Legislature &amp; Laws", "Assemblée et lois")}</th>'
+        f'<th scope="col">{_bi("Legislature & Laws", "Assemblée et lois")}</th>'
         f'<th scope="col">{_bi("Statistical Agency", "Agence statistique")}</th>'
         f'<th scope="col">{_bi("P / D", "P / D")}</th>'
         f'</tr></thead><tbody>{"".join(compare_rows)}</tbody></table></div>'
@@ -816,7 +820,7 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         "# Get-FileHash .\\latest.json -Algorithm SHA256"
     )
     api_body = (
-        f'<h1>{_bi("Static Open-Data API &amp; Verification Guide", "API statique et guide de vérification SHA-256")}</h1>'
+        f'<h1>{_bi("Static Open-Data API & Verification Guide", "API statique et guide de vérification SHA-256")}</h1>'
         f'<p class="hero-lead">{_bi("Zero authentication, zero API keys, and zero Cloudflare Workers. Every mirrored dataset and metadata index is published statically on govdata-api.eyeeh.ca with CORS enabled for Canadian visitors.", "Sans authentification, sans clé API et sans Worker Cloudflare. Chaque jeu copié et index est publié statiquement sur govdata-api.eyeeh.ca avec CORS activé pour les visiteurs canadiens.")}</p>'
         '<section class="section-block">'
         f'<h2>{_bi("Endpoint Reference", "Référence des points d\u2019accès")}</h2>'
@@ -847,7 +851,7 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         '<p id="copy-feedback" class="hint-line" aria-live="polite"></p>'
         '</section>'
         '<section class="card section-block">'
-        f'<h2>{_bi("CORS, Caching &amp; Access Policy", "CORS, mise en cache et politique d\u2019accès")}</h2>'
+        f'<h2>{_bi("CORS, Caching & Access Policy", "CORS, mise en cache et politique d\u2019accès")}</h2>'
         '<ul class="clean-list">'
         f'<li>{_bi("Methods allowed: GET, HEAD, and OPTIONS (CORS Access-Control-Allow-Origin: *).", "Méthodes autorisées : GET, HEAD et OPTIONS (Access-Control-Allow-Origin: *).")}</li>'
         f'<li>{_bi("RFC 9111 Cache-Control uses stale-while-revalidate without s-maxage so stale snapshots stay resilient.", "Cache-Control RFC 9111 utilise stale-while-revalidate sans s-maxage.")}</li>'
@@ -865,10 +869,10 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
 
     # New: Live Briefings (/insights/)
     insights_body = (
-        f'<h1>{_bi("Live Canadian Civic &amp; Economic Briefings", "Analyses civiques et économiques du Canada (en direct)")}</h1>'
+        f'<h1>{_bi("Live Canadian Civic & Economic Briefings", "Analyses civiques et économiques du Canada (en direct)")}</h1>'
         f'<p class="hero-lead">{_bi("Synthesized directly in your browser from live row-level official datasets on govdata-api.eyeeh.ca — zero server-side tracking, zero Workers, zero fabrication.", "Synthétisées directement dans votre navigateur à partir des jeux officiels ligne par ligne sur govdata-api.eyeeh.ca — sans suivi, sans Worker.")}</p>'
         '<section id="insight-macro" class="card section-block" aria-labelledby="ins-macro-h">'
-        f'<div class="section-header-row"><h2 id="ins-macro-h">{_bi("1. Monetary Policy, Inflation &amp; GoC Yield Curve", "1. Politique monétaire, inflation et courbe des rendements")}</h2>'
+        f'<div class="section-header-row"><h2 id="ins-macro-h">{_bi("1. Monetary Policy, Inflation & GoC Yield Curve", "1. Politique monétaire, inflation et courbe des rendements")}</h2>'
         f'<a class="btn btn-secondary btn-small" href="/explore/?dataset=ca-boc-bond-yields">{_bi("Inspect yield table", "Voir les rendements")}</a></div>'
         '<div class="pulse-strip">'
         f'<a class="pulse-card" href="/explore/?dataset=ca-boc-valet-rates"><span class="kpi-label">{_bi("Policy Rate", "Taux directeur")}</span><span id="ins-rate" class="pulse-value">—</span><span id="ins-rate-d" class="pulse-sub">BoC V39079</span></a>'
@@ -893,7 +897,7 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         '</tr></thead><tbody id="ins-parl-tbody"></tbody></table></div>'
         '</section>'
         '<section id="insight-safety" class="card section-block" aria-labelledby="ins-safety-h">'
-        f'<div class="section-header-row"><h2 id="ins-safety-h">{_bi("3. Public Safety Recalls &amp; Real-Time Air Quality (AQHI)", "3. Rappels de sécurité et qualité de l\u2019air (CAS)")}</h2>'
+        f'<div class="section-header-row"><h2 id="ins-safety-h">{_bi("3. Public Safety Recalls & Real-Time Air Quality (AQHI)", "3. Rappels de sécurité et qualité de l\u2019air (CAS)")}</h2>'
         f'<a class="btn btn-secondary btn-small" href="/explore/?dataset=ca-eccc-aqhi-realtime">{_bi("Inspect AQHI rows", "Voir les données CAS")}</a></div>'
         '<div class="two-col-grid">'
         '<div>'
@@ -951,10 +955,10 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         f'<label for="explore-tier">{_bi("Tier", "Palier")}</label>'
         '<select id="explore-tier">'
         '<option value="" data-en="All tiers" data-fr="Tous les paliers">All tiers</option>'
-        '<option value="federal">Federal</option>'
-        '<option value="provincial">Provincial</option>'
-        '<option value="territorial">Territorial</option>'
-        '<option value="municipal">Municipal</option>'
+        '<option value="federal" data-en="Federal" data-fr="Fédéral">Federal</option>'
+        '<option value="provincial" data-en="Provincial" data-fr="Provincial">Provincial</option>'
+        '<option value="territorial" data-en="Territorial" data-fr="Territorial">Territorial</option>'
+        '<option value="municipal" data-en="Municipal" data-fr="Municipal">Municipal</option>'
         "</select>"
         "</div>"
         '<div class="field-group">'
@@ -973,9 +977,9 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         f'<label for="explore-cadence">{_bi("Cadence", "Cadence")}</label>'
         '<select id="explore-cadence">'
         '<option value="" data-en="Any cadence" data-fr="Toute cadence">Any cadence</option>'
-        '<option value="daily">Daily</option>'
-        '<option value="weekly">Weekly</option>'
-        '<option value="monthly">Monthly</option>'
+        '<option value="daily" data-en="Daily" data-fr="Quotidien">Daily</option>'
+        '<option value="weekly" data-en="Weekly" data-fr="Hebdomadaire">Weekly</option>'
+        '<option value="monthly" data-en="Monthly" data-fr="Mensuel">Monthly</option>'
         "</select>"
         "</div>"
         f'<button type="button" id="explore-reset" class="btn btn-secondary">{_bi("Reset", "Réinitialiser")}</button>'
@@ -997,7 +1001,7 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         '</tr></thead><tbody id="fed-exp-tbody"></tbody></table></div>'
         '</section>'
         '<section class="card section-block" aria-labelledby="provenance-heading">'
-        f'<h2 id="provenance-heading">{_bi("API Endpoint &amp; SHA-256 Provenance Contract", "Point d\u2019accès API et provenance SHA-256")}</h2>'
+        f'<h2 id="provenance-heading">{_bi("API Endpoint & SHA-256 Provenance Contract", "Point d\u2019accès API et provenance SHA-256")}</h2>'
         f'<p>{_bi("Every mirrored dataset publishes normalized JSON, CSV, and a machine-readable SHA-256 provenance manifest at", "Chaque jeu de données copié publie des fichiers JSON, CSV et un manifeste SHA-256 lisible par machine à")} <code>{API_ORIGIN}/v1/datasets/&lt;dataset_id&gt;/manifest.json</code>. '
         f'<a href="/api/">{_bi("Read API guide", "Lire le guide API")}</a> &middot; '
         f'<a href="{API_ORIGIN}/feeds/updates.xml" rel="noopener noreferrer">{_bi("Atom updates feed", "Flux Atom des mises à jour")}</a>.</p>'
@@ -1027,10 +1031,10 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         f'<label for="portal-tier">{_bi("Tier", "Palier")}</label>'
         '<select id="portal-tier">'
         '<option value="" data-en="All tiers" data-fr="Tous les paliers">All tiers</option>'
-        '<option value="federal">Federal</option>'
-        '<option value="provincial">Provincial</option>'
-        '<option value="territorial">Territorial</option>'
-        '<option value="municipal">Municipal</option>'
+        '<option value="federal" data-en="Federal" data-fr="Fédéral">Federal</option>'
+        '<option value="provincial" data-en="Provincial" data-fr="Provincial">Provincial</option>'
+        '<option value="territorial" data-en="Territorial" data-fr="Territorial">Territorial</option>'
+        '<option value="municipal" data-en="Municipal" data-fr="Municipal">Municipal</option>'
         "</select>"
         "</div>"
         '<div class="field-group">'
@@ -1072,10 +1076,10 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
             "</tr>"
         )
     about_body = (
-        f'<h1>{_bi("About, Methodology &amp; Open Licences", "À propos, méthodologie et licences ouvertes")}</h1>'
+        f'<h1>{_bi("About, Methodology & Open Licences", "À propos, méthodologie et licences ouvertes")}</h1>'
         f'<p class="hero-lead">{_bi("EyeEh GovData operates as a zero-Worker, zero-cost static explorer and SHA-256-verified mirror of official Canadian public datasets.", "EyeEh GovData fonctionne comme un explorateur statique sans Worker ni coût mensuel et un miroir vérifié par SHA-256 de jeux de données publiques canadiens officiels.")}</p>'
         '<section class="card section-block">'
-        f'<h2>{_bi("Architecture &amp; Free-Tier Guardrails", "Architecture et garde-fous gratuits")}</h2>'
+        f'<h2>{_bi("Architecture & Free-Tier Guardrails", "Architecture et garde-fous gratuits")}</h2>'
         '<ul class="clean-list">'
         f'<li>{_bi("Pure-static Cloudflare Pages frontend at govdata.eyeeh.ca (zero Workers, zero tracking cookies).", "Interface Cloudflare Pages purement statique sur govdata.eyeeh.ca (aucun Worker, aucun témoin de suivi).")}</li>'
         f'<li>{_bi("R2 Custom Domain static data plane at govdata-api.eyeeh.ca capped at 8.0 GB soft / 8.5 GB hard inside the 10 GB Free tier.", "Plan de données R2 statique sur govdata-api.eyeeh.ca plafonné à 8,0 Go (alerte) / 8,5 Go (arrêt) sous la limite gratuite de 10 Go.")}</li>'
@@ -1090,9 +1094,9 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         f'<th scope="col">{_bi("Link-Only or Excluded", "Lien externe uniquement ou exclu")}</th>'
         '</tr></thead><tbody>'
         f'<tr><td>{_bi("Open-licensed CKAN, Socrata, OpenDataSoft, DCAT-US, and REST JSON indexes", "Index ouverts CKAN, Socrata, OpenDataSoft, DCAT-US et REST JSON")}</td><td>{_bi("CanLII full-text court decisions (CanLII ToS respected)", "Texte intégral des décisions CanLII (conditions respectées)")}</td></tr>'
-        f'<tr><td>{_bi("Bank of Canada Valet rates, FX &amp; yields, LEGISinfo bills, Health Canada recalls", "Taux, change et rendements BdC, projets de loi LEGISinfo, rappels Santé Canada")}</td><td>{_bi("Paid / fee-based corporate registry profile reports", "Rapports corporatifs payants des registres provinciaux")}</td></tr>'
+        f'<tr><td>{_bi("Bank of Canada Valet rates, FX & yields, LEGISinfo bills, Health Canada recalls", "Taux, change et rendements BdC, projets de loi LEGISinfo, rappels Santé Canada")}</td><td>{_bi("Paid / fee-based corporate registry profile reports", "Rapports corporatifs payants des registres provinciaux")}</td></tr>'
         f'<tr><td>{_bi("Open federal/provincial rosters (OSFI FRFI, BoC RPAA, BC OrgBook, QC RENA)", "Listes ouvertes (BSIF, LPAP, OrgBook CB, RENA du Québec)")}</td><td>{_bi("Personal addresses, health records, or publication-banned files", "Adresses personnelles, dossiers médicaux ou ordonnances de non-publication")}</td></tr>'
-        f'<tr><td>{_bi("Normalized CSV/JSON slices with verbatim attribution &amp; SHA-256 manifests", "Fragments CSV/JSON normalisés avec attribution intégrale et manifestes SHA-256")}</td><td>{_bi("Multi-GB LiDAR/orthophoto rasters (linked directly to official portals)", "Fichiers LiDAR/orthophotos multi-Go (liés vers les portails officiels)")}</td></tr>'
+        f'<tr><td>{_bi("Normalized CSV/JSON slices with verbatim attribution & SHA-256 manifests", "Fragments CSV/JSON normalisés avec attribution intégrale et manifestes SHA-256")}</td><td>{_bi("Multi-GB LiDAR/orthophoto rasters (linked directly to official portals)", "Fichiers LiDAR/orthophotos multi-Go (liés vers les portails officiels)")}</td></tr>'
         '</tbody></table></div>'
         '</section>'
         '<section class="section-block">'
@@ -1105,7 +1109,7 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         f'</tr></thead><tbody>{"".join(lic_rows)}</tbody></table></div>'
         "</section>"
         '<section class="card section-block">'
-        f'<h2>{_bi("Non-Affiliation &amp; Contact", "Non-affiliation et contact")}</h2>'
+        f'<h2>{_bi("Non-Affiliation & Contact", "Non-affiliation et contact")}</h2>'
         f'<p>{_bi("EyeEh GovData is an independent public-interest initiative operated by TitanHold (Andrew Paolucci, Canada). It is not affiliated with, endorsed by, or sponsored by any Canadian government body.", "EyeEh GovData est une initiative indépendante d\u2019intérêt public exploitée par TitanHold (Andrew Paolucci, Canada). Elle n\u2019est affiliée à, approuvée par ni commanditée par aucun organisme gouvernemental canadien.")}</p>'
         '<p><a href="mailto:security@titanhold.ca">security@titanhold.ca</a> &middot; +1 (437) 332-1211 (<a href="https://t.me/TitanHoldCA" rel="noopener noreferrer">Telegram TitanHoldCA</a> / Signal)</p>'
         "</section>"

@@ -485,21 +485,55 @@ def _harvest_parl_legisinfo(
         if not isinstance(bill, dict):
             continue
         sponsor = bill.get("SponsorPersonName") or bill.get("SponsorName") or ""
+        status = (
+            bill.get("StatusNameEn")
+            or bill.get("LatestCompletedMajorStageNameEn")
+            or bill.get("CurrentStatusEn")
+            or ""
+        )
+        stage = (
+            bill.get("LatestCompletedMajorStageNameEn")
+            or bill.get("LatestCompletedBillStageNameEn")
+            or ""
+        )
+        chamber = (
+            bill.get("OriginatingChamberNameEn")
+            or bill.get("OriginatingChamberName")
+            or bill.get("OriginatingChamberEn")
+            or ""
+        )
+        activity = ""
+        for cand in (
+            bill.get("LatestCompletedBillStageDateTime"),
+            bill.get("LatestBillEventDateTime"),
+            bill.get("LatestActivityDateTime"),
+            bill.get("PassedHouseFirstReadingDateTime"),
+            bill.get("PassedSenateFirstReadingDateTime"),
+        ):
+            s = str(cand or "")[:10]
+            if s and not s.startswith("0001-"):
+                activity = s
+                break
+        session = bill.get("ParlSessionCode") or ""
+        if not session and bill.get("ParliamentNumber") and bill.get("SessionNumber"):
+            session = f"{bill.get('ParliamentNumber')}-{bill.get('SessionNumber')}"
         records.append(
             {
                 "bill_number": strip_html(str(bill.get("BillNumberFormatted") or bill.get("NumberCode") or ""), max_len=24),
                 "title": strip_html(str(bill.get("ShortTitleEn") or bill.get("LongTitleEn") or ""), max_len=200),
-                "status": strip_html(str(bill.get("CurrentStatusEn") or ""), max_len=100),
-                "chamber": strip_html(str(bill.get("OriginatingChamberEn") or ""), max_len=48),
+                "status": strip_html(str(status), max_len=100),
+                "stage": strip_html(str(stage), max_len=80),
+                "chamber": strip_html(str(chamber), max_len=48),
                 "sponsor": strip_html(str(sponsor), max_len=100),
-                "latest_activity": str(bill.get("LatestActivityDateTime") or bill.get("LatestBillEventDate") or "")[:10],
-                "session": strip_html(str(bill.get("ParlSessionCode") or ""), max_len=24),
+                "latest_activity": str(activity)[:10],
+                "session": strip_html(str(session), max_len=24),
             }
         )
     fields = [
         {"name": "bill_number", "type": "string"},
         {"name": "title", "type": "string"},
         {"name": "status", "type": "string"},
+        {"name": "stage", "type": "string"},
         {"name": "chamber", "type": "string"},
         {"name": "sponsor", "type": "string"},
         {"name": "latest_activity", "type": "string"},
