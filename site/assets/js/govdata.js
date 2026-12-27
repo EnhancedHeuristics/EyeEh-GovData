@@ -175,6 +175,17 @@
         if (pBills && byId["ca-parl-bills"]) pBills.textContent = String(byId["ca-parl-bills"].record_count || "—");
         var pRecalls = document.getElementById("pulse-recalls");
         if (pRecalls && byId["ca-recalls-safety"]) pRecalls.textContent = String(byId["ca-recalls-safety"].record_count || "—");
+
+        var jumpSel = document.getElementById("viewer-jump");
+        if (jumpSel && jumpSel.options.length <= 1) {
+          for (var j = 0; j < data.datasets.length; j += 1) {
+            var ds = data.datasets[j];
+            var opt = document.createElement("option");
+            opt.value = ds.dataset_id;
+            opt.textContent = "[" + ds.jurisdiction + "] " + (ds.title_en || ds.dataset_id);
+            jumpSel.appendChild(opt);
+          }
+        }
       })
       .catch(function () {
         if (probeStatus) {
@@ -189,8 +200,9 @@
   function hydratePulse() {
     var rateEl = document.getElementById("pulse-policy-rate");
     var fxEl = document.getElementById("pulse-fx");
+    var cpiEl = document.getElementById("pulse-cpi");
     var yieldEl = document.getElementById("pulse-yield-10y");
-    if (!rateEl && !fxEl && !yieldEl) return;
+    if (!rateEl && !fxEl && !cpiEl && !yieldEl) return;
 
     window
       .fetch(API_ORIGIN + "/v1/datasets/ca-boc-valet-rates/latest.json")
@@ -216,6 +228,25 @@
       .catch(function () {
         /* ignore offline */
       });
+
+    if (cpiEl) {
+      window
+        .fetch(API_ORIGIN + "/v1/datasets/ca-boc-cpi-inflation/latest.json")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (!data || !Array.isArray(data.records)) return;
+          for (var i = data.records.length - 1; i >= 0; i -= 1) {
+            var row = data.records[i];
+            if (row.cpi_total_pct !== null && row.cpi_total_pct !== undefined) {
+              cpiEl.textContent = Number(row.cpi_total_pct).toFixed(1) + "%";
+              var cd = document.getElementById("pulse-cpi-date");
+              if (cd && row.date) cd.textContent = "As of " + row.date;
+              break;
+            }
+          }
+        })
+        .catch(function () { /* ignore offline */ });
+    }
 
     window
       .fetch(API_ORIGIN + "/v1/datasets/ca-boc-bond-yields/latest.json")
@@ -396,7 +427,7 @@
     metricsEl.hidden = false;
   }
 
-  function renderChart(chartWrap, chartHost, chartTitle, records, fields) {
+  function renderChart(chartWrap, chartHost, chartTitle, records, fields, forcedCol) {
     clearNode(chartHost);
     chartWrap.hidden = true;
     if (!records || !records.length || !fields || !fields.length) return;
@@ -407,8 +438,31 @@
     for (var i = 0; i < fields.length; i += 1) {
       var f = fields[i];
       if (!dateField && (f.name === "date" || f.name.indexOf("date") !== -1)) dateField = f.name;
-      if (f.type === "number" && numFields.length < 3) numFields.push(f.name);
+      if (f.type === "number" && numFields.length < 4) numFields.push(f.name);
       if (!catField && f.type === "string" && f.name !== "url" && f.name !== "notes") catField = f.name;
+    }
+
+    if (forcedCol) {
+      var chosen = null;
+      for (var fc = 0; fc < fields.length; fc += 1) {
+        if (fields[fc].name === forcedCol) { chosen = fields[fc]; break; }
+      }
+      if (chosen && chosen.type === "number") {
+        numFields = [chosen.name];
+        if (!dateField) {
+          var valsOnly = [];
+          for (var vr = 0; vr < records.length; vr += 1) {
+            var vn = Number(records[vr][chosen.name]);
+            if (records[vr][chosen.name] !== null && records[vr][chosen.name] !== "" && !isNaN(vn)) valsOnly.push({ idx: vr, x: String(vr + 1), y: vn });
+          }
+          if (valsOnly.length >= 2) {
+            dateField = "__idx";
+          }
+        }
+      } else if (chosen) {
+        catField = chosen.name;
+        numFields = [];
+      }
     }
 
     if (dateField && numFields.length && records.length >= 2) {
@@ -441,7 +495,7 @@
         svg.setAttribute("role", "img");
         svg.setAttribute("aria-label", numFields.join(", ") + " time series");
 
-        var lineClasses = ["chart-line", "chart-line-2", "chart-line-3"];
+        var lineClasses = ["chart-line", "chart-line-2", "chart-line-3", "chart-line-4"];
         for (var si = 0; si < seriesList.length; si += 1) {
           var ser = seriesList[si];
           var dParts = [];
@@ -456,9 +510,9 @@
           svg.appendChild(path);
 
           var leg = document.createElementNS(SVG_NS, "text");
-          leg.setAttribute("x", String(pad + si * 150));
+          leg.setAttribute("x", String(pad + si * 130));
           leg.setAttribute("y", "14");
-          leg.setAttribute("class", "chart-legend-" + (si + 1));
+          leg.setAttribute("class", "chart-legend-" + ((si % 4) + 1));
           leg.textContent = "■ " + ser.name;
           svg.appendChild(leg);
         }
@@ -567,6 +621,8 @@
     var chartWrap = document.getElementById("viewer-chart-wrap");
     var chartTitle = document.getElementById("viewer-chart-title");
     var chartHost = document.getElementById("viewer-chart");
+    var chartColSel = document.getElementById("viewer-chart-col");
+    var jumpSel = document.getElementById("viewer-jump");
     var searchEl = document.getElementById("viewer-search");
     var pageSizeEl = document.getElementById("viewer-page-size");
     var statusEl = document.getElementById("viewer-status");
@@ -730,8 +786,23 @@
 
           state.fields = Array.isArray(data.fields) ? data.fields : [];
           state.records = Array.isArray(data.records) ? data.records : [];
+          if (jumpSel) jumpSel.value = datasetId;
+          if (chartColSel) {
+            clearNode(chartColSel);
+            var autoOpt = document.createElement("option");
+            autoOpt.value = "";
+            autoOpt.textContent = "Auto";
+            chartColSel.appendChild(autoOpt);
+            for (var cf = 0; cf < state.fields.length; cf += 1) {
+              if (state.fields[cf].name === "url" || state.fields[cf].name === "notes") continue;
+              var opt = document.createElement("option");
+              opt.value = state.fields[cf].name;
+              opt.textContent = state.fields[cf].name + " (" + state.fields[cf].type + ")";
+              chartColSel.appendChild(opt);
+            }
+          }
           renderMetrics(metricsEl, state.records, state.fields);
-          renderChart(chartWrap, chartHost, chartTitle, state.records, state.fields);
+          renderChart(chartWrap, chartHost, chartTitle, state.records, state.fields, "");
           renderRows();
         })
         .catch(function (err) {
@@ -750,6 +821,16 @@
       });
     }
     if (closeBtn) closeBtn.addEventListener("click", function () { viewer.hidden = true; });
+    if (chartColSel) {
+      chartColSel.addEventListener("change", function () {
+        renderChart(chartWrap, chartHost, chartTitle, state.records, state.fields, chartColSel.value);
+      });
+    }
+    if (jumpSel) {
+      jumpSel.addEventListener("change", function () {
+        if (jumpSel.value) openDataset(jumpSel.value);
+      });
+    }
     if (searchEl) searchEl.addEventListener("input", function () { state.page = 1; renderRows(); });
     if (pageSizeEl) pageSizeEl.addEventListener("change", function () { state.pageSize = Number(pageSizeEl.value) || 25; state.page = 1; renderRows(); });
     if (prevBtn) prevBtn.addEventListener("click", function () { if (state.page > 1) { state.page -= 1; renderRows(); } });
@@ -798,6 +879,7 @@
     var domainSel = document.getElementById("explore-domain");
     var tierSel = document.getElementById("explore-tier");
     var jurSel = document.getElementById("explore-jur");
+    var kindSel = document.getElementById("explore-kind");
     var cadenceSel = document.getElementById("explore-cadence");
     var resetBtn = document.getElementById("explore-reset");
     var cards = Array.prototype.slice.call(grid.querySelectorAll(".dataset-card"));
@@ -807,6 +889,7 @@
     if (params.get("domain") && domainSel) domainSel.value = params.get("domain");
     if (params.get("tier") && tierSel) tierSel.value = params.get("tier");
     if (params.get("jur") && jurSel) jurSel.value = params.get("jur");
+    if (params.get("kind") && kindSel) kindSel.value = params.get("kind");
     if (params.get("cadence") && cadenceSel) cadenceSel.value = params.get("cadence");
 
     function update() {
@@ -814,6 +897,7 @@
       var dom = domainSel ? domainSel.value : "";
       var tier = tierSel ? tierSel.value : "";
       var jur = jurSel ? jurSel.value : "";
+      var kind = kindSel ? kindSel.value : "";
       var cad = cadenceSel ? cadenceSel.value : "";
       var shown = 0;
       for (var i = 0; i < cards.length; i += 1) {
@@ -822,6 +906,7 @@
         if (dom && card.getAttribute("data-domain") !== dom) match = false;
         if (tier && card.getAttribute("data-tier") !== tier) match = false;
         if (jur && card.getAttribute("data-jur") !== jur) match = false;
+        if (kind && card.getAttribute("data-kind") !== kind) match = false;
         if (cad && card.getAttribute("data-cadence") !== cad) match = false;
         if (q && (card.textContent || "").toLowerCase().indexOf(q) === -1) match = false;
         card.hidden = !match;
@@ -833,7 +918,7 @@
         : "Showing " + shown + " of " + cards.length + " datasets.";
     }
 
-    var controls = [qInput, domainSel, tierSel, jurSel, cadenceSel];
+    var controls = [qInput, domainSel, tierSel, jurSel, kindSel, cadenceSel];
     for (var i = 0; i < controls.length; i += 1) {
       if (controls[i]) { controls[i].addEventListener("input", update); controls[i].addEventListener("change", update); }
     }
@@ -843,6 +928,7 @@
         if (domainSel) domainSel.value = "";
         if (tierSel) tierSel.value = "";
         if (jurSel) jurSel.value = "";
+        if (kindSel) kindSel.value = "";
         if (cadenceSel) cadenceSel.value = "";
         update();
       });
@@ -899,6 +985,163 @@
     update();
   }
 
+  function hydrateInsights() {
+    if (!document.getElementById("insight-macro")) return;
+
+    function fetchJson(id) {
+      return window.fetch(API_ORIGIN + "/v1/datasets/" + id + "/latest.json").then(function (r) {
+        return r.ok ? r.json() : null;
+      }).catch(function () { return null; });
+    }
+
+    fetchJson("ca-boc-valet-rates").then(function (d) {
+      if (!d || !Array.isArray(d.records)) return;
+      for (var i = d.records.length - 1; i >= 0; i -= 1) {
+        var r = d.records[i];
+        var el = document.getElementById("ins-rate");
+        if (el && el.textContent === "—" && r.policy_rate_pct !== null && r.policy_rate_pct !== undefined) {
+          el.textContent = Number(r.policy_rate_pct).toFixed(2) + "%";
+          var dt = document.getElementById("ins-rate-d");
+          if (dt && r.date) dt.textContent = "As of " + r.date;
+          break;
+        }
+      }
+    });
+
+    fetchJson("ca-boc-cpi-inflation").then(function (d) {
+      if (!d || !Array.isArray(d.records)) return;
+      for (var i = d.records.length - 1; i >= 0; i -= 1) {
+        var r = d.records[i];
+        if (r.cpi_total_pct !== null && r.cpi_total_pct !== undefined) {
+          var c = document.getElementById("ins-cpi");
+          var t = document.getElementById("ins-cpi-trim");
+          var dt = document.getElementById("ins-cpi-d");
+          if (c) c.textContent = Number(r.cpi_total_pct).toFixed(1) + "%";
+          if (t && r.cpi_trim_pct !== null && r.cpi_trim_pct !== undefined) t.textContent = Number(r.cpi_trim_pct).toFixed(1) + "%";
+          if (dt && r.date) dt.textContent = "As of " + r.date;
+          break;
+        }
+      }
+    });
+
+    fetchJson("ca-boc-fx-basket").then(function (d) {
+      if (!d || !Array.isArray(d.records)) return;
+      for (var i = d.records.length - 1; i >= 0; i -= 1) {
+        var r = d.records[i];
+        if (r.usd_cad_fx !== null && r.usd_cad_fx !== undefined) {
+          var u = document.getElementById("ins-usd");
+          var e = document.getElementById("ins-eur");
+          var dt = document.getElementById("ins-fx-d");
+          if (u) u.textContent = Number(r.usd_cad_fx).toFixed(4);
+          if (e && r.eur_cad_fx !== null && r.eur_cad_fx !== undefined) e.textContent = Number(r.eur_cad_fx).toFixed(4);
+          if (dt && r.date) dt.textContent = "As of " + r.date;
+          break;
+        }
+      }
+    });
+
+    fetchJson("ca-boc-bond-yields").then(function (d) {
+      if (!d || !Array.isArray(d.records)) return;
+      var host = document.getElementById("ins-yield-chart");
+      var title = document.getElementById("ins-yield-title");
+      var wrap = host ? host.parentElement : null;
+      if (host && title && wrap) renderChart(wrap, host, title, d.records, d.fields || [], "");
+      for (var i = d.records.length - 1; i >= 0; i -= 1) {
+        var r = d.records[i];
+        if (r.yield_10y_pct !== null && r.yield_2y_pct !== null && r.yield_10y_pct !== undefined && r.yield_2y_pct !== undefined) {
+          var sp = document.getElementById("ins-spread");
+          if (sp) {
+            var bps = Math.round((Number(r.yield_10y_pct) - Number(r.yield_2y_pct)) * 100);
+            sp.textContent = (bps >= 0 ? "+" : "") + bps + " bps";
+          }
+          break;
+        }
+      }
+    });
+
+    fetchJson("ca-parl-bills").then(function (d) {
+      if (!d || !Array.isArray(d.records)) return;
+      var sum = document.getElementById("ins-parl-summary");
+      if (sum) sum.textContent = d.records.length + " federal bills tracked from Parliament of Canada LEGISinfo.";
+      var host = document.getElementById("ins-parl-chart");
+      var wrap = host ? host.parentElement : null;
+      if (host && wrap) {
+        renderChart(wrap, host, document.createElement("h3"), d.records, [{ name: "status", type: "string" }], "status");
+      }
+      var tbody = document.getElementById("ins-parl-tbody");
+      if (tbody) {
+        clearNode(tbody);
+        var sorted = d.records.slice().sort(function (a, b) {
+          return String(b.latest_activity || "").localeCompare(String(a.latest_activity || ""));
+        }).slice(0, 8);
+        for (var i = 0; i < sorted.length; i += 1) {
+          var b = sorted[i];
+          var tr = document.createElement("tr");
+          var vals = [b.bill_number || "—", b.title || "—", b.status || "—", b.latest_activity || "—"];
+          for (var c = 0; c < vals.length; c += 1) {
+            var td = document.createElement("td");
+            td.textContent = String(vals[c]);
+            tr.appendChild(td);
+          }
+          tbody.appendChild(tr);
+        }
+      }
+    });
+
+    fetchJson("ca-recalls-safety").then(function (d) {
+      var list = document.getElementById("ins-recalls-list");
+      if (!list || !d || !Array.isArray(d.records)) return;
+      clearNode(list);
+      var slice = d.records.slice(0, 8);
+      for (var i = 0; i < slice.length; i += 1) {
+        var r = slice[i];
+        var li = document.createElement("li");
+        if (r.url && typeof r.url === "string" && r.url.indexOf("https://") === 0) {
+          var a = document.createElement("a");
+          a.href = r.url;
+          a.rel = "noopener noreferrer";
+          a.textContent = r.title || "Recall";
+          li.appendChild(a);
+        } else {
+          li.textContent = r.title || "Recall";
+        }
+        if (r.published) {
+          var sp = document.createElement("span");
+          sp.className = "hint-line";
+          sp.textContent = " (" + r.published + ")";
+          li.appendChild(sp);
+        }
+        list.appendChild(li);
+      }
+    });
+
+    fetchJson("ca-eccc-aqhi-realtime").then(function (d) {
+      var grid = document.getElementById("ins-aqhi-grid");
+      if (!grid || !d || !Array.isArray(d.records)) return;
+      clearNode(grid);
+      var seen = {};
+      var shown = 0;
+      for (var i = 0; i < d.records.length && shown < 18; i += 1) {
+        var r = d.records[i];
+        var name = r.location_name_en || r.location_name_fr;
+        var val = Number(r.aqhi);
+        if (!name || seen[name] || isNaN(val)) continue;
+        seen[name] = true;
+        shown += 1;
+        var chip = document.createElement("span");
+        chip.className = "portal-chip";
+        var badge = document.createElement("span");
+        badge.className = val >= 7 ? "badge badge-aqhi-high" : (val >= 4 ? "badge badge-aqhi-mod" : "badge badge-live");
+        badge.textContent = val.toFixed(1);
+        chip.appendChild(badge);
+        var nm = document.createElement("span");
+        nm.textContent = " " + name;
+        chip.appendChild(nm);
+        grid.appendChild(chip);
+      }
+    });
+  }
+
   applyTheme(readPref(THEME_KEY, "system"));
   applyLang(readPref(LANG_KEY, "en"));
   bindSwitches();
@@ -910,4 +1153,5 @@
   hydrateLiveCatalog();
   hydratePulse();
   hydrateFederatedPortals();
+  hydrateInsights();
 })();

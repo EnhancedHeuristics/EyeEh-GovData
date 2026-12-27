@@ -986,6 +986,90 @@ h3 {
   font-family: var(--font-sans);
 }
 
+.chart-line-4 {
+  fill: none;
+  stroke: #b45309;
+  stroke-width: 2.0;
+  stroke-dasharray: 6 2 2 2;
+}
+
+.chart-legend-4 {
+  fill: #b45309;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: var(--font-sans);
+}
+
+.badge-kind-row {
+  background: var(--tertiary-soft);
+  border-color: var(--tertiary);
+  color: var(--tertiary);
+}
+
+.badge-kind-cat {
+  background: var(--surface-subtle);
+  border-color: var(--border-strong);
+  color: var(--fg-secondary);
+}
+
+.badge-aqhi-mod {
+  background: #fefce8;
+  border-color: #b45309;
+  color: #78350f;
+}
+
+.badge-aqhi-high {
+  background: #fef2f2;
+  border-color: #b70011;
+  color: #7f1d1d;
+}
+
+.viewer-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.viewer-jump {
+  font: inherit;
+  font-size: 0.84rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--fg);
+  max-width: 260px;
+}
+
+.chart-picker-label {
+  font-size: 0.82rem;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.chart-picker-label select {
+  font: inherit;
+  font-size: 0.82rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--fg);
+}
+
+.insights-chart-wrap {
+  margin-top: 1rem;
+}
+
+.two-col-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
 @media (max-width: 820px) {
   .nav-menu-btn {
     display: inline-flex;

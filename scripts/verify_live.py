@@ -35,6 +35,7 @@ def build_probes(
 ) -> list[Probe]:
     return [
         Probe("govdata_home", f"{site}/", 200, "html_csp"),
+        Probe("govdata_insights", f"{site}/insights/", 200, "html_csp"),
         Probe("govdata_explore", f"{site}/explore/", 200, "html_csp"),
         Probe("govdata_compare", f"{site}/compare/", 200, "html_csp"),
         Probe("govdata_api_docs", f"{site}/api/", 200, "html_csp"),

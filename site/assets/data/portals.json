@@ -98,6 +98,22 @@
       ]
     },
     {
+      "portal_id": "ca-eccc-geomet",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "name_en": "Environment Canada GeoMet (OGC API)",
+      "name_fr": "GéoMet d'Environnement Canada (API OGC)",
+      "authority_en": "Environment and Climate Change Canada (ECCC)",
+      "authority_fr": "Environnement et Changement climatique Canada (ECCC)",
+      "protocol": "ogc_api",
+      "portal_url": "https://api.weather.gc.ca/",
+      "license_id": "OGL-Canada-2.0",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
       "portal_id": "bc-data-catalogue",
       "tier": "provincial",
       "jurisdiction": "BC",

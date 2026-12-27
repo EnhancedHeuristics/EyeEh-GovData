@@ -26,6 +26,8 @@ ALLOWED_HARVESTERS = frozenset(
         "ckan_search",
         "ckan_csv",
         "ckan_package_show",
+        "ckan_datastore",
+        "ckan_json_resource",
         "boc_rpaa",
         "boc_valet",
         "bc_orgbook",
@@ -33,8 +35,11 @@ ALLOWED_HARVESTERS = frozenset(
         "justice_xml",
         "recalls_feed",
         "statcan_wds",
+        "ogc_features",
         "socrata_catalog",
+        "socrata_rows",
         "opendatasoft_catalog",
+        "opendatasoft_records",
         "dcat_catalog",
     }
 )
@@ -340,10 +345,18 @@ def _harvest_boc_rpaa(
 
 _BOC_SERIES_LABELS = {
     "FXUSDCAD": "usd_cad_fx",
+    "FXEURCAD": "eur_cad_fx",
+    "FXGBPCAD": "gbp_cad_fx",
+    "FXJPYCAD": "jpy_cad_fx",
     "V39079": "policy_rate_pct",
     "BD.CDN.2YR.DQ.YLD": "yield_2y_pct",
     "BD.CDN.5YR.DQ.YLD": "yield_5y_pct",
     "BD.CDN.10YR.DQ.YLD": "yield_10y_pct",
+    "BD.CDN.LONG.DQ.YLD": "yield_30y_pct",
+    "CPI_TRIM": "cpi_trim_pct",
+    "CPI_MEDIAN": "cpi_median_pct",
+    "CPI_COMMON": "cpi_common_pct",
+    "STATIC_TOTALCPICHANGE": "cpi_total_pct",
 }
 
 
@@ -792,12 +805,244 @@ def _harvest_dcat_catalog(
     return HarvestResult(records=records, fields=fields, upstream_etag=etag, upstream_last_modified=last_mod)
 
 
+def _infer_and_normalize_rows(
+    raw_rows: list[dict[str, Any]],
+    keep_fields: list[str] | None = None,
+    max_cols: int = 8,
+) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
+    """Normalize arbitrary row dicts into clean scalar rows + inferred field schemas."""
+    if not raw_rows:
+        return [], []
+    if keep_fields:
+        col_names = [str(k) for k in keep_fields[:max_cols]]
+    else:
+        skip = {"_id", "rank", "geom", "geometry", "location", "the_geom", "applicant", "applicantaddress", "address"}
+        candidates: list[str] = []
+        for k, v in raw_rows[0].items():
+            if str(k).lower() in skip or isinstance(v, (dict, list)):
+                continue
+            candidates.append(str(k))
+            if len(candidates) >= max_cols:
+                break
+        col_names = candidates
+
+    records: list[dict[str, Any]] = []
+    numeric_hits: dict[str, int] = {c: 0 for c in col_names}
+    non_empty_hits: dict[str, int] = {c: 0 for c in col_names}
+    for row in raw_rows:
+        if not isinstance(row, dict):
+            continue
+        clean: dict[str, Any] = {}
+        for col in col_names:
+            val = row.get(col)
+            if isinstance(val, bool):
+                clean[col] = "yes" if val else "no"
+                non_empty_hits[col] += 1
+            elif isinstance(val, (int, float)):
+                clean[col] = val
+                numeric_hits[col] += 1
+                non_empty_hits[col] += 1
+            elif val is None or val == "":
+                clean[col] = None
+            elif isinstance(val, (dict, list)):
+                clean[col] = strip_html(json.dumps(val, ensure_ascii=False), max_len=120)
+                non_empty_hits[col] += 1
+            else:
+                text = strip_html(str(val), max_len=200)
+                clean[col] = text
+                non_empty_hits[col] += 1
+        if any(v not in (None, "") for v in clean.values()):
+            records.append(clean)
+
+    fields = [
+        {
+            "name": col,
+            "type": "number" if (non_empty_hits[col] > 0 and numeric_hits[col] == non_empty_hits[col]) else "string",
+        }
+        for col in col_names
+    ]
+    return records, fields
+
+
+def _harvest_ckan_datastore(
+    dataset: dict[str, Any],
+    opener: urllib.request.OpenerDirector | None = None,
+) -> HarvestResult:
+    payload, _, _ = _fetch_json(
+        dataset["upstream_url"],
+        dataset["allowed_hosts"],
+        int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    res_obj = (payload or {}).get("result") or {}
+    pkgs = res_obj.get("results") if isinstance(res_obj.get("results"), list) else [res_obj]
+    needle = str(dataset.get("resource_match") or "").lower()
+    exclude = str(dataset.get("exclude_match") or "").lower()
+    rid = ""
+    fallback_rid = ""
+    for pkg in pkgs:
+        if not isinstance(pkg, dict):
+            continue
+        for r in pkg.get("resources") or []:
+            if not isinstance(r, dict) or not r.get("datastore_active"):
+                continue
+            cand_id = str(r.get("id") or "").strip()
+            if not cand_id:
+                continue
+            hay = f"{r.get('name') or ''} {r.get('url') or ''}".lower()
+            if exclude and exclude in hay:
+                continue
+            if not fallback_rid:
+                fallback_rid = cand_id
+            if not needle or needle in hay:
+                rid = cand_id
+                break
+        if rid:
+            break
+    chosen_id = rid or fallback_rid
+    if not chosen_id:
+        raise RuntimeError("No datastore_active resource found in CKAN response")
+
+    base = str(dataset["upstream_url"]).split("/api/3/action/", 1)[0]
+    limit = int(dataset.get("max_records", 150))
+    ds_url = f"{base}/api/3/action/datastore_search?resource_id={urllib.parse.quote(chosen_id)}&limit={limit}"
+    validate_public_https_url(ds_url, allowed_hosts=dataset["allowed_hosts"], label="datastore_url")
+    ds_payload, etag, last_mod = _fetch_json(
+        ds_url,
+        dataset["allowed_hosts"],
+        int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    raw_rows = ((ds_payload or {}).get("result") or {}).get("records") or []
+    records, fields = _infer_and_normalize_rows(
+        raw_rows[:limit],
+        keep_fields=dataset.get("keep_fields"),
+    )
+    return HarvestResult(records=records, fields=fields, upstream_etag=etag, upstream_last_modified=last_mod)
+
+
+def _harvest_ckan_json_resource(
+    dataset: dict[str, Any],
+    opener: urllib.request.OpenerDirector | None = None,
+) -> HarvestResult:
+    payload, _, _ = _fetch_json(
+        dataset["upstream_url"],
+        dataset["allowed_hosts"],
+        int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    res_obj = (payload or {}).get("result") or {}
+    pkgs = res_obj.get("results") if isinstance(res_obj.get("results"), list) else [res_obj]
+    needle = str(dataset.get("resource_match") or "").lower()
+    json_url = ""
+    for pkg in pkgs:
+        if not isinstance(pkg, dict):
+            continue
+        for r in pkg.get("resources") or []:
+            if not isinstance(r, dict):
+                continue
+            cand = str(r.get("url") or "")
+            if not cand:
+                continue
+            if needle and needle in cand.lower():
+                json_url = cand
+                break
+            if not needle and str(r.get("format") or "").upper() == "JSON":
+                json_url = cand
+                break
+        if json_url:
+            break
+    if not json_url:
+        raise RuntimeError(f"No matching JSON resource ({needle or 'JSON'}) found in CKAN response")
+    if json_url.startswith("/"):
+        json_url = urllib.parse.urljoin(dataset["upstream_url"], json_url)
+    validate_public_https_url(json_url, allowed_hosts=dataset["allowed_hosts"], label="json_resource_url")
+    data, etag, last_mod = _fetch_json(
+        json_url,
+        dataset["allowed_hosts"],
+        int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    rows: list[Any] = []
+    if isinstance(data, list):
+        rows = data
+    elif isinstance(data, dict):
+        for val in data.values():
+            if isinstance(val, list):
+                rows = val
+                break
+            if isinstance(val, dict):
+                for inner in val.values():
+                    if isinstance(inner, list):
+                        rows = inner
+                        break
+                if rows:
+                    break
+    limit = int(dataset.get("max_records", 150))
+    dict_rows = [r for r in rows[:limit] if isinstance(r, dict)]
+    records, fields = _infer_and_normalize_rows(dict_rows, keep_fields=dataset.get("keep_fields"))
+    return HarvestResult(records=records, fields=fields, upstream_etag=etag, upstream_last_modified=last_mod)
+
+
+def _harvest_ogc_features(
+    dataset: dict[str, Any],
+    opener: urllib.request.OpenerDirector | None = None,
+) -> HarvestResult:
+    payload, etag, last_mod = _fetch_json(
+        dataset["upstream_url"],
+        dataset["allowed_hosts"],
+        int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    features = (payload or {}).get("features") or [] if isinstance(payload, dict) else []
+    limit = int(dataset.get("max_records", 120))
+    raw_rows = [f.get("properties") for f in features[:limit] if isinstance(f, dict) and isinstance(f.get("properties"), dict)]
+    records, fields = _infer_and_normalize_rows(raw_rows, keep_fields=dataset.get("keep_fields"))
+    return HarvestResult(records=records, fields=fields, upstream_etag=etag, upstream_last_modified=last_mod)
+
+
+def _harvest_opendatasoft_records(
+    dataset: dict[str, Any],
+    opener: urllib.request.OpenerDirector | None = None,
+) -> HarvestResult:
+    payload, etag, last_mod = _fetch_json(
+        dataset["upstream_url"],
+        dataset["allowed_hosts"],
+        int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    results = (payload or {}).get("results") or [] if isinstance(payload, dict) else []
+    limit = int(dataset.get("max_records", 100))
+    dict_rows = [r for r in results[:limit] if isinstance(r, dict)]
+    records, fields = _infer_and_normalize_rows(dict_rows, keep_fields=dataset.get("keep_fields"))
+    return HarvestResult(records=records, fields=fields, upstream_etag=etag, upstream_last_modified=last_mod)
+
+
+def _harvest_socrata_rows(
+    dataset: dict[str, Any],
+    opener: urllib.request.OpenerDirector | None = None,
+) -> HarvestResult:
+    payload, etag, last_mod = _fetch_json(
+        dataset["upstream_url"],
+        dataset["allowed_hosts"],
+        int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    rows = payload if isinstance(payload, list) else []
+    limit = int(dataset.get("max_records", 100))
+    dict_rows = [r for r in rows[:limit] if isinstance(r, dict)]
+    records, fields = _infer_and_normalize_rows(dict_rows, keep_fields=dataset.get("keep_fields"))
+    return HarvestResult(records=records, fields=fields, upstream_etag=etag, upstream_last_modified=last_mod)
+
+
 _HARVESTER_MAP: dict[
     str, Callable[[dict[str, Any], urllib.request.OpenerDirector | None], HarvestResult]
 ] = {
     "ckan_search": _harvest_ckan_search,
     "ckan_csv": _harvest_ckan_csv,
     "ckan_package_show": _harvest_ckan_package_show,
+    "ckan_datastore": _harvest_ckan_datastore,
+    "ckan_json_resource": _harvest_ckan_json_resource,
     "boc_rpaa": _harvest_boc_rpaa,
     "boc_valet": _harvest_boc_valet,
     "bc_orgbook": _harvest_bc_orgbook,
@@ -805,8 +1050,11 @@ _HARVESTER_MAP: dict[
     "justice_xml": _harvest_justice_xml,
     "recalls_feed": _harvest_recalls_feed,
     "statcan_wds": _harvest_statcan_wds,
+    "ogc_features": _harvest_ogc_features,
     "socrata_catalog": _harvest_socrata_catalog,
+    "socrata_rows": _harvest_socrata_rows,
     "opendatasoft_catalog": _harvest_opendatasoft_catalog,
+    "opendatasoft_records": _harvest_opendatasoft_records,
     "dcat_catalog": _harvest_dcat_catalog,
 }
 

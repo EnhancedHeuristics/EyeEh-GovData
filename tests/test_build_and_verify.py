@@ -16,6 +16,7 @@ class BuildAndVerifyTests(unittest.TestCase):
         self.assertEqual(first, second)
         self.assertIn("index.html", first)
         self.assertIn("explore/index.html", first)
+        self.assertIn("insights/index.html", first)
         self.assertIn("compare/index.html", first)
         self.assertIn("api/index.html", first)
         self.assertIn("portals/index.html", first)

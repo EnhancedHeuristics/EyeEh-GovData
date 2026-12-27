@@ -78,6 +78,7 @@ def _write_catalog_and_feed(out_dir: Path, datasets: list[dict[str, Any]], licen
                     "tier": ds["tier"],
                     "jurisdiction": ds["jurisdiction"],
                     "cadence": ds["cadence"],
+                    "data_kind": ds.get("data_kind", "catalog_index"),
                     "status": "mirrored_live",
                     "title_en": ds["title_en"],
                     "title_fr": ds["title_fr"],

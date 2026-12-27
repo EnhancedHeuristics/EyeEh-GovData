@@ -13,8 +13,8 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SITE_ORIGIN = "https://govdata.eyeeh.ca"
 API_ORIGIN = "https://govdata-api.eyeeh.ca"
-SCRIPT_VERSION = "3"
-CSS_VERSION = "3"
+SCRIPT_VERSION = "4"
+CSS_VERSION = "4"
 
 BRAND_SVG = (
     '<svg class="brand-mark" width="44" height="28" viewBox="0 0 44 28" aria-hidden="true" focusable="false">'
@@ -43,6 +43,7 @@ PROTOCOL_LABELS = {
     "rest_json": "REST JSON API",
     "xml_git": "XML / Official Index",
     "csv_tables": "Official CSV Tables",
+    "ogc_api": "OGC API — Features",
 }
 
 
@@ -66,8 +67,8 @@ def _canonical_json(obj: Any) -> str:
 def _render_header(active_nav: str, *, include_controls: bool = True) -> str:
     nav_items = [
         ("home", "/", "Home", "Accueil"),
+        ("insights", "/insights/", "Insights", "Analyses"),
         ("explore", "/explore/", "Explore", "Explorer"),
-        ("domains", "/#domains-section", "Domains", "Domaines"),
         ("jurisdictions", "/jurisdictions/", "Jurisdictions", "Juridictions"),
         ("compare", "/compare/", "Compare", "Comparer"),
         ("portals", "/portals/", "Portals", "Portails"),
@@ -246,10 +247,14 @@ def _render_dataset_card(
     tier_en, tier_fr = TIER_LABELS.get(ds["tier"], (ds["tier"], ds["tier"]))
     cadence_map = {"daily": ("Daily", "Quotidien"), "weekly": ("Weekly", "Hebdomadaire"), "monthly": ("Monthly", "Mensuel")}
     cad_en, cad_fr = cadence_map.get(ds["cadence"], (ds["cadence"], ds["cadence"]))
+    kind = ds.get("data_kind", "catalog_index")
+    kind_en, kind_fr = ("Row-Level", "Ligne par ligne") if kind == "row_level" else ("Catalog", "Catalogue")
+    kind_cls = "badge-kind-row" if kind == "row_level" else "badge-kind-cat"
     return (
         f'<article class="card dataset-card" data-dataset-id="{_e(ds["dataset_id"])}" data-domain="{_e(ds["domain"])}" data-tier="{_e(ds["tier"])}" '
-        f'data-jur="{_e(ds["jurisdiction"])}" data-cadence="{_e(ds["cadence"])}">'
+        f'data-jur="{_e(ds["jurisdiction"])}" data-cadence="{_e(ds["cadence"])}" data-kind="{_e(kind)}">'
         '<div class="badge-row">'
+        f'<span class="badge {kind_cls}">{_bi(kind_en, kind_fr)}</span>'
         f'<span class="badge badge-tier">{_bi(tier_en, tier_fr)}</span>'
         f'<span class="badge badge-jur">{_e(ds["jurisdiction"])}</span>'
         f'<span class="badge badge-status" data-status-badge="true">{_bi("Mirrored", "Copié")}</span>'
@@ -294,7 +299,10 @@ def _render_viewer_section() -> str:
         '<h2 id="viewer-title">Dataset Viewer</h2>'
         '<p id="viewer-summary" class="card-desc"></p>'
         "</div>"
+        '<div id="viewer-header-actions" class="viewer-header-actions">'
+        '<select id="viewer-jump" class="viewer-jump" aria-label="Jump to dataset"><option value="">Switch dataset...</option></select>'
         '<button type="button" id="viewer-close" class="btn btn-secondary btn-small" data-en="Close viewer" data-fr="Fermer">Close viewer</button>'
+        "</div>"
         "</div>"
         '<div id="viewer-metrics" class="kpi-strip viewer-metrics" hidden></div>'
         '<div id="viewer-provenance" class="provenance-box">'
@@ -319,7 +327,11 @@ def _render_viewer_section() -> str:
         "</div>"
         "</div>"
         '<div id="viewer-chart-wrap" class="chart-wrap" hidden>'
+        '<div class="section-header-row">'
         '<h3 id="viewer-chart-title" class="chart-title">Distribution</h3>'
+        '<label class="chart-picker-label"><span data-en="Chart column" data-fr="Colonne">Chart column</span> '
+        '<select id="viewer-chart-col" aria-label="Chart column"><option value="">Auto</option></select></label>'
+        '</div>'
         '<div id="viewer-chart"></div>'
         "</div>"
         '<div class="viewer-toolbar">'
@@ -401,6 +413,7 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
             "portal_id": ds["portal_id"],
             "license_id": ds["license_id"],
             "cadence": ds["cadence"],
+            "data_kind": ds.get("data_kind", "catalog_index"),
             "portal_page_url": ds["portal_page_url"],
             "title_en": ds["title_en"],
             "title_fr": ds["title_fr"],
@@ -470,6 +483,7 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
     pulse_strip = (
         '<section id="pulse-section" class="section-block" aria-labelledby="pulse-heading">'
         f'<div class="section-header-row"><h2 id="pulse-heading">{_bi("Live Canadian Economic &amp; Civic Pulse", "Pouls économique et civique du Canada (en direct)")}</h2>'
+        f'<a class="btn btn-primary btn-small" href="/insights/">{_bi("Live Briefings (/insights/)", "Analyses en direct (/insights/)")}</a>'
         f'<a class="btn btn-secondary btn-small" href="/api/">{_bi("API &amp; Verification", "API et vérification")}</a></div>'
         '<div id="pulse-strip" class="pulse-strip">'
         '<a class="pulse-card" href="/explore/?dataset=ca-boc-valet-rates">'
@@ -480,6 +494,10 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         f'<span class="kpi-label">{_bi("USD / CAD FX", "Change USD / CAD")}</span>'
         '<span id="pulse-fx" class="pulse-value">—</span>'
         '<span id="pulse-fx-date" class="pulse-sub">Bank of Canada Valet</span></a>'
+        '<a class="pulse-card" href="/explore/?dataset=ca-boc-cpi-inflation">'
+        f'<span class="kpi-label">{_bi("Canada Total CPI", "IPC total Canada")}</span>'
+        '<span id="pulse-cpi" class="pulse-value">—</span>'
+        '<span id="pulse-cpi-date" class="pulse-sub">BoC / StatCan</span></a>'
         '<a class="pulse-card" href="/explore/?dataset=ca-boc-bond-yields">'
         f'<span class="kpi-label">{_bi("10Y GoC Bond Yield", "Rendement 10 ans")}</span>'
         '<span id="pulse-yield-10y" class="pulse-value">—</span>'
@@ -505,7 +523,7 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         '<div class="banner-body">'
         '<span class="status-glyph" aria-hidden="true">&#9670;</span>'
         "<div>"
-        f'{_bi("Wave 2 — Full 14-Jurisdiction &amp; 8-City Canadian Open-Data Coverage", "Vague 2 — Couverture complète des 14 juridictions et 8 grandes villes", tag="p", cls="banner-title")}'
+        f'{_bi("Wave 3 — Row-Level Mirrors, /insights/ Briefings &amp; Full 14-Jurisdiction Coverage", "Vague 3 — Données ligne par ligne, /insights/ et 14 juridictions", tag="p", cls="banner-title")}'
         f'{_bi("Mirrored JSON/CSV datasets and SHA-256 provenance manifests are served from govdata-api.eyeeh.ca with zero Cloudflare Workers and zero tracking cookies.", "Les jeux JSON/CSV et manifestes SHA-256 sont servis depuis govdata-api.eyeeh.ca sans Worker Cloudflare ni témoin de suivi.", tag="p", cls="banner-detail")}'
         "</div></div></section>"
         '<section class="hero">'
@@ -845,6 +863,75 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         body_html=api_body,
     )
 
+    # New: Live Briefings (/insights/)
+    insights_body = (
+        f'<h1>{_bi("Live Canadian Civic &amp; Economic Briefings", "Analyses civiques et économiques du Canada (en direct)")}</h1>'
+        f'<p class="hero-lead">{_bi("Synthesized directly in your browser from live row-level official datasets on govdata-api.eyeeh.ca — zero server-side tracking, zero Workers, zero fabrication.", "Synthétisées directement dans votre navigateur à partir des jeux officiels ligne par ligne sur govdata-api.eyeeh.ca — sans suivi, sans Worker.")}</p>'
+        '<section id="insight-macro" class="card section-block" aria-labelledby="ins-macro-h">'
+        f'<div class="section-header-row"><h2 id="ins-macro-h">{_bi("1. Monetary Policy, Inflation &amp; GoC Yield Curve", "1. Politique monétaire, inflation et courbe des rendements")}</h2>'
+        f'<a class="btn btn-secondary btn-small" href="/explore/?dataset=ca-boc-bond-yields">{_bi("Inspect yield table", "Voir les rendements")}</a></div>'
+        '<div class="pulse-strip">'
+        f'<a class="pulse-card" href="/explore/?dataset=ca-boc-valet-rates"><span class="kpi-label">{_bi("Policy Rate", "Taux directeur")}</span><span id="ins-rate" class="pulse-value">—</span><span id="ins-rate-d" class="pulse-sub">BoC V39079</span></a>'
+        f'<a class="pulse-card" href="/explore/?dataset=ca-boc-cpi-inflation"><span class="kpi-label">{_bi("Total CPI (YoY)", "IPC total (12 mois)")}</span><span id="ins-cpi" class="pulse-value">—</span><span id="ins-cpi-d" class="pulse-sub">STATIC_TOTALCPICHANGE</span></a>'
+        f'<a class="pulse-card" href="/explore/?dataset=ca-boc-cpi-inflation"><span class="kpi-label">{_bi("CPI-Trim (Core)", "IPC-tronq")}</span><span id="ins-cpi-trim" class="pulse-value">—</span><span class="pulse-sub">Bank of Canada</span></a>'
+        f'<a class="pulse-card" href="/explore/?dataset=ca-boc-fx-basket"><span class="kpi-label">USD / CAD</span><span id="ins-usd" class="pulse-value">—</span><span id="ins-fx-d" class="pulse-sub">FXUSDCAD</span></a>'
+        f'<a class="pulse-card" href="/explore/?dataset=ca-boc-fx-basket"><span class="kpi-label">EUR / CAD</span><span id="ins-eur" class="pulse-value">—</span><span class="pulse-sub">FXEURCAD</span></a>'
+        f'<a class="pulse-card" href="/explore/?dataset=ca-boc-bond-yields"><span class="kpi-label">{_bi("10Y − 2Y Spread", "Écart 10 ans − 2 ans")}</span><span id="ins-spread" class="pulse-value">—</span><span class="pulse-sub">GoC Benchmark Curve</span></a>'
+        '</div>'
+        '<div class="chart-wrap insights-chart-wrap"><h3 class="chart-title" id="ins-yield-title">Government of Canada Benchmark Yield Curve (2Y / 5Y / 10Y / 30Y)</h3><div id="ins-yield-chart"></div></div>'
+        '</section>'
+        '<section id="insight-parl" class="card section-block" aria-labelledby="ins-parl-h">'
+        f'<div class="section-header-row"><h2 id="ins-parl-h">{_bi("2. Parliament of Canada — Active Legislative Pipeline", "2. Parlement du Canada — Projets de loi actifs")}</h2>'
+        f'<a class="btn btn-secondary btn-small" href="/explore/?dataset=ca-parl-bills">{_bi("Inspect all bills", "Voir tous les projets de loi")}</a></div>'
+        '<p id="ins-parl-summary" class="hint-line">Loading LEGISinfo bills...</p>'
+        '<div class="chart-wrap insights-chart-wrap"><h3 class="chart-title">Bills by Parliamentary Status</h3><div id="ins-parl-chart"></div></div>'
+        '<div class="table-wrap"><table class="data-table"><thead><tr>'
+        f'<th scope="col">{_bi("Bill", "Projet")}</th>'
+        f'<th scope="col">{_bi("Title", "Titre")}</th>'
+        f'<th scope="col">{_bi("Status", "Statut")}</th>'
+        f'<th scope="col">{_bi("Activity", "Activité")}</th>'
+        '</tr></thead><tbody id="ins-parl-tbody"></tbody></table></div>'
+        '</section>'
+        '<section id="insight-safety" class="card section-block" aria-labelledby="ins-safety-h">'
+        f'<div class="section-header-row"><h2 id="ins-safety-h">{_bi("3. Public Safety Recalls &amp; Real-Time Air Quality (AQHI)", "3. Rappels de sécurité et qualité de l\u2019air (CAS)")}</h2>'
+        f'<a class="btn btn-secondary btn-small" href="/explore/?dataset=ca-eccc-aqhi-realtime">{_bi("Inspect AQHI rows", "Voir les données CAS")}</a></div>'
+        '<div class="two-col-grid">'
+        '<div>'
+        f'<h3>{_bi("Latest Health Canada / CFIA Alerts", "Derniers avis Santé Canada / ACIA")}</h3>'
+        '<ul id="ins-recalls-list" class="clean-list"></ul>'
+        '</div>'
+        '<div>'
+        f'<h3>{_bi("Live ECCC Air Quality Health Index (Sample)", "Cote air santé ECCC en temps réel")}</h3>'
+        '<div id="ins-aqhi-grid" class="chip-grid"></div>'
+        '</div>'
+        '</div>'
+        '</section>'
+        '<section class="card section-block" aria-labelledby="ins-row-h">'
+        f'<h2 id="ins-row-h">{_bi("4. Explore Live Row-Level Official Tables", "4. Explorer les tables officielles ligne par ligne")}</h2>'
+        '<div class="chip-grid">'
+        '<a class="portal-chip" href="/explore/?dataset=ca-proactive-contracts"><span class="badge badge-jur">CA</span> Federal Contracts</a>'
+        '<a class="portal-chip" href="/explore/?dataset=ca-proactive-grants"><span class="badge badge-jur">CA</span> Federal Grants</a>'
+        '<a class="portal-chip" href="/explore/?dataset=ca-osfi-frfi"><span class="badge badge-jur">CA</span> OSFI Banks &amp; Insurers</a>'
+        '<a class="portal-chip" href="/explore/?dataset=ca-boc-rpaa-psp"><span class="badge badge-jur">CA</span> BoC RPAA PSPs</a>'
+        '<a class="portal-chip" href="/explore/?dataset=ca-cra-charities"><span class="badge badge-jur">CA</span> CRA Charities</a>'
+        '<a class="portal-chip" href="/explore/?dataset=qc-amp-rena"><span class="badge badge-jur">QC</span> AMP RENA</a>'
+        '<a class="portal-chip" href="/explore/?dataset=bc-orgbook-orgs"><span class="badge badge-jur">BC</span> OrgBook BC</a>'
+        '<a class="portal-chip" href="/explore/?dataset=on-dinesafe-metadata"><span class="badge badge-jur">ON</span> Toronto DineSafe</a>'
+        '<a class="portal-chip" href="/explore/?dataset=on-toronto-shelters"><span class="badge badge-jur">ON</span> Toronto Shelters</a>'
+        '<a class="portal-chip" href="/explore/?dataset=bc-vancouver-permits"><span class="badge badge-jur">BC</span> Vancouver Permits</a>'
+        '<a class="portal-chip" href="/explore/?dataset=ab-calgary-building-permits"><span class="badge badge-jur">AB</span> Calgary Permits</a>'
+        '<a class="portal-chip" href="/explore/?dataset=mb-winnipeg-311-wait-times"><span class="badge badge-jur">MB</span> Winnipeg 311</a>'
+        '</div>'
+        '</section>'
+    )
+    out["insights/index.html"] = _render_page(
+        title="Live Civic & Economic Briefings | EyeEh GovData",
+        description="Live browser-rendered Canadian monetary policy, yield curve, inflation, parliamentary bills, recalls, and AQHI briefings.",
+        canonical_path="/insights/",
+        active_nav="insights",
+        body_html=insights_body,
+    )
+
     # Explore page (/explore/)
     all_ds_cards = "".join(_render_dataset_card(ds, domains_by_slug, licenses_by_id) for ds in datasets)
     explore_body = (
@@ -873,6 +960,14 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         '<div class="field-group">'
         f'<label for="explore-jur">{_bi("Jurisdiction", "Juridiction")}</label>'
         f'<select id="explore-jur">{"".join(jur_options)}</select>'
+        "</div>"
+        '<div class="field-group">'
+        f'<label for="explore-kind">{_bi("Type", "Type")}</label>'
+        '<select id="explore-kind">'
+        '<option value="" data-en="All types" data-fr="Tous les types">All types</option>'
+        '<option value="row_level" data-en="Row-level data" data-fr="Ligne par ligne">Row-level data</option>'
+        '<option value="catalog_index" data-en="Catalog index" data-fr="Index catalogue">Catalog index</option>'
+        "</select>"
         "</div>"
         '<div class="field-group">'
         f'<label for="explore-cadence">{_bi("Cadence", "Cadence")}</label>'
@@ -1106,6 +1201,7 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         f"- Federated Portals: {API_ORIGIN}/v1/catalog/federated-portals.json\n"
         f"- Atom Feed: {API_ORIGIN}/feeds/updates.xml\n"
         f"- Dataset Explorer: {SITE_ORIGIN}/explore/\n"
+        f"- Live Briefings: {SITE_ORIGIN}/insights/\n"
         f"- Cross-Canada Comparison: {SITE_ORIGIN}/compare/\n"
         f"- API & SHA-256 Guide: {SITE_ORIGIN}/api/\n"
         f"- Official Portals Directory: {SITE_ORIGIN}/portals/\n"
@@ -1146,6 +1242,8 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         "/api/*\n  ! Cache-Control\n"
         f"  Cache-Control: {cache_mut}\n\n"
         "/explore/*\n  ! Cache-Control\n"
+        f"  Cache-Control: {cache_mut}\n\n"
+        "/insights/*\n  ! Cache-Control\n"
         f"  Cache-Control: {cache_mut}\n\n"
         "/portals/*\n  ! Cache-Control\n"
         f"  Cache-Control: {cache_mut}\n\n"

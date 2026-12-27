@@ -7,6 +7,7 @@
 - Federated Portals: https://govdata-api.eyeeh.ca/v1/catalog/federated-portals.json
 - Atom Feed: https://govdata-api.eyeeh.ca/feeds/updates.xml
 - Dataset Explorer: https://govdata.eyeeh.ca/explore/
+- Live Briefings: https://govdata.eyeeh.ca/insights/
 - Cross-Canada Comparison: https://govdata.eyeeh.ca/compare/
 - API & SHA-256 Guide: https://govdata.eyeeh.ca/api/
 - Official Portals Directory: https://govdata.eyeeh.ca/portals/

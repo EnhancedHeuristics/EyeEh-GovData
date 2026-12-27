@@ -75,6 +75,7 @@ ALLOWED_PROTOCOLS = {
     "rest_json",
     "xml_git",
     "csv_tables",
+    "ogc_api",
 }
 
 ALLOWED_SCRIPT_SRC_RE = re.compile(r"^/assets/js/govdata\.js(?:\?v=\d+)?$")
@@ -283,6 +284,8 @@ def verify_repo(repo_root: Path) -> str:
             raise AssertionError(f"Dataset {did} invalid cadence {ds['cadence']}")
         if ds.get("harvester") not in ALLOWED_HARVESTERS:
             raise AssertionError(f"Dataset {did} invalid harvester {ds.get('harvester')!r}")
+        if ds.get("data_kind") not in ("row_level", "catalog_index"):
+            raise AssertionError(f"Dataset {did} invalid data_kind {ds.get('data_kind')!r}")
         if not isinstance(ds["max_bytes"], int) or ds["max_bytes"] <= 0 or ds["max_bytes"] > 26214400:
             raise AssertionError(f"Dataset {did} invalid max_bytes {ds['max_bytes']}")
         allowed = ds["allowed_hosts"]

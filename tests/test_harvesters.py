@@ -111,6 +111,45 @@ class HarvestersTests(unittest.TestCase):
         self.assertEqual(res.records[0]["name"], "Pacific Credit Union")
         self.assertEqual(res.records[0]["status"], "ACT")
 
+    def test_row_level_harvesters(self) -> None:
+        pkg = {"result": {"resources": [{"id": "res1", "name": "Contracts over 10k", "datastore_active": True, "url": "https://open.canada.ca/c"}]}}
+        ds = {"result": {"records": [{"_id": 1, "vendor_name": "Acme Corp", "contract_value": 12500.5}]}}
+        r_ds = harvest_dataset(
+            _spec("ckan_datastore", "https://open.canada.ca/data/api/3/action/package_search?q=x", resource_match="Contracts over", keep_fields=["vendor_name", "contract_value"]),
+            opener=_FakeOpener([json.dumps(pkg).encode("utf-8"), json.dumps(ds).encode("utf-8")]),  # type: ignore[arg-type]
+        )
+        self.assertEqual(r_ds.records[0]["vendor_name"], "Acme Corp")
+        self.assertEqual(r_ds.fields[1]["type"], "number")
+
+        pkg_j = {"result": {"results": [{"resources": [{"format": "JSON", "url": "https://www.donneesquebec.ca/rena.json"}]}]}}
+        rena = {"entreprises": [{"nom": "Test Inc.", "statut": "Ineligible"}]}
+        r_j = harvest_dataset(
+            _spec("ckan_json_resource", "https://www.donneesquebec.ca/recherche/api/3/action/package_search", "www.donneesquebec.ca", resource_match="rena.json"),
+            opener=_FakeOpener([json.dumps(pkg_j).encode("utf-8"), json.dumps(rena).encode("utf-8")]),  # type: ignore[arg-type]
+        )
+        self.assertEqual(r_j.records[0]["nom"], "Test Inc.")
+
+        ogc = {"features": [{"properties": {"location_name_en": "Toronto", "aqhi": 2.4}}]}
+        r_ogc = harvest_dataset(
+            _spec("ogc_features", "https://api.weather.gc.ca/collections/aqhi/items?f=json", "api.weather.gc.ca", keep_fields=["location_name_en", "aqhi"]),
+            opener=_FakeOpener([json.dumps(ogc).encode("utf-8")]),  # type: ignore[arg-type]
+        )
+        self.assertEqual(r_ogc.records[0]["aqhi"], 2.4)
+
+        ods_r = {"results": [{"permitnumber": "DB-1", "projectvalue": 50000, "applicant": "PRIVATE"}]}
+        r_odsr = harvest_dataset(
+            _spec("opendatasoft_records", "https://opendata.vancouver.ca/api/records", "opendata.vancouver.ca", keep_fields=["permitnumber", "projectvalue"]),
+            opener=_FakeOpener([json.dumps(ods_r).encode("utf-8")]),  # type: ignore[arg-type]
+        )
+        self.assertNotIn("applicant", r_odsr.records[0])
+
+        soc_r = [{"permitnum": "BP-1", "estprojectcost": "10000"}]
+        r_socr = harvest_dataset(
+            _spec("socrata_rows", "https://data.calgary.ca/resource/c2es-76ed.json", "data.calgary.ca"),
+            opener=_FakeOpener([json.dumps(soc_r).encode("utf-8")]),  # type: ignore[arg-type]
+        )
+        self.assertEqual(r_socr.records[0]["permitnum"], "BP-1")
+
     def test_parl_legisinfo(self) -> None:
         bills = [{"BillNumberFormatted": "C-1", "ShortTitleEn": "Sample Act", "CurrentStatusEn": "First Reading", "OriginatingChamberEn": "House of Commons", "SponsorPersonName": "Minister", "LatestActivityDateTime": "2026-12-15T12:00:00", "ParlSessionCode": "45-1"}]
         res = harvest_dataset(_spec("parl_legisinfo", "https://www.parl.ca/legisinfo/en/bills/json", "www.parl.ca"), opener=_FakeOpener([json.dumps(bills).encode("utf-8")]))  # type: ignore[arg-type]

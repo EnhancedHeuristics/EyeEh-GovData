@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "42 curated Tier-1 mirrored dataset specifications covering all 6 domains, all 14 jurisdictions (CA + BC-NU), and all 8 major Canadian cities.",
+  "description": "52 curated Tier-1 mirrored dataset specifications (row-level official tables + cross-Canada catalog indexes) covering all 6 domains, 14 jurisdictions (CA + BC-NU), and 8 major cities.",
   "datasets": [
     {
       "dataset_id": "ca-proactive-contracts",
@@ -10,17 +10,29 @@
       "portal_id": "ca-open-canada",
       "license_id": "OGL-Canada-2.0",
       "cadence": "weekly",
-      "harvester": "ckan_search",
-      "max_records": 100,
+      "harvester": "ckan_datastore",
+      "max_records": 150,
       "max_bytes": 26214400,
       "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=Proactive+Disclosure+-+Contracts&rows=25",
       "portal_page_url": "https://open.canada.ca/en/search/contracts",
-      "allowed_hosts": ["open.canada.ca"],
+      "allowed_hosts": [
+        "open.canada.ca"
+      ],
       "title_en": "Federal Proactive Disclosure — Contracts",
       "title_fr": "Divulgation proactive fédérale — Contrats",
-      "summary_en": "Normalized index of Government of Canada contracts over $10,000 CAD published via Open Canada CKAN.",
-      "summary_fr": "Index normalisé des contrats du gouvernement du Canada de plus de 10 000 $ CA publiés sur Gouvernement ouvert.",
-      "status": "active"
+      "summary_en": "Live row-level extract of Government of Canada proactive disclosure contracts over $10,000 CAD via Open Canada datastore.",
+      "summary_fr": "Extrait ligne par ligne des contrats fédéraux de plus de 10 000 $ CA via le magasin de données de Gouvernement ouvert.",
+      "status": "active",
+      "data_kind": "row_level",
+      "resource_match": "Contracts over",
+      "keep_fields": [
+        "vendor_name",
+        "owner_org_title",
+        "contract_date",
+        "contract_value",
+        "description_en",
+        "delivery_date"
+      ]
     },
     {
       "dataset_id": "ca-proactive-grants",
@@ -30,17 +42,29 @@
       "portal_id": "ca-open-canada",
       "license_id": "OGL-Canada-2.0",
       "cadence": "weekly",
-      "harvester": "ckan_search",
-      "max_records": 100,
+      "harvester": "ckan_datastore",
+      "max_records": 150,
       "max_bytes": 26214400,
       "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=Proactive+Disclosure+-+Grants+and+Contributions&rows=25",
       "portal_page_url": "https://open.canada.ca/en/search/grants",
-      "allowed_hosts": ["open.canada.ca"],
+      "allowed_hosts": [
+        "open.canada.ca"
+      ],
       "title_en": "Federal Proactive Disclosure — Grants & Contributions",
       "title_fr": "Divulgation proactive fédérale — Subventions et contributions",
-      "summary_en": "Federal grants and contributions disclosures over $25,000 CAD normalized by department, recipient, and fiscal year.",
-      "summary_fr": "Divulgations fédérales de subventions et contributions de plus de 25 000 $ CA normalisées par ministère et exercice.",
-      "status": "active"
+      "summary_en": "Live row-level extract of federal proactive disclosure grants and contributions via Open Canada datastore.",
+      "summary_fr": "Extrait ligne par ligne des subventions et contributions fédérales via le magasin de données ouvertes.",
+      "status": "active",
+      "data_kind": "row_level",
+      "keep_fields": [
+        "recipient_legal_name",
+        "owner_org_title",
+        "agreement_start_date",
+        "agreement_value",
+        "prog_name_en",
+        "recipient_province"
+      ],
+      "exclude_match": "Nothing to Report"
     },
     {
       "dataset_id": "on-public-sector-salary",
@@ -55,12 +79,15 @@
       "max_bytes": 26214400,
       "upstream_url": "https://data.ontario.ca/api/3/action/package_search?q=public+sector+salary+disclosure&rows=25",
       "portal_page_url": "https://data.ontario.ca/dataset/public-sector-salary-disclosure",
-      "allowed_hosts": ["data.ontario.ca"],
+      "allowed_hosts": [
+        "data.ontario.ca"
+      ],
       "title_en": "Ontario Public Sector Salary Disclosure (Aggregate)",
       "title_fr": "Divulgation des traitements du secteur public de l'Ontario (agrégé)",
       "summary_en": "Annual sector-level and employer-level summary extracts of Ontario Public Sector Salary Disclosure releases.",
       "summary_fr": "Résumés annuels par secteur et employeur des divulgations salariales publiques de l'Ontario.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "catalog_index"
     },
     {
       "dataset_id": "bc-spending-catalogue",
@@ -75,12 +102,15 @@
       "max_bytes": 5242880,
       "upstream_url": "https://catalogue.data.gov.bc.ca/api/3/action/package_search?q=budget+OR+contracts+OR+grants&rows=25",
       "portal_page_url": "https://catalogue.data.gov.bc.ca/",
-      "allowed_hosts": ["catalogue.data.gov.bc.ca"],
+      "allowed_hosts": [
+        "catalogue.data.gov.bc.ca"
+      ],
       "title_en": "BC Public Budgets, Contracts & Grants Index",
       "title_fr": "Index des budgets, contrats et subventions de la CB",
       "summary_en": "British Columbia CKAN catalogue index of provincial budgets, public-sector contracts, and grant releases.",
       "summary_fr": "Index du catalogue CKAN de la Colombie-Britannique couvrant budgets, contrats publics et subventions.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "catalog_index"
     },
     {
       "dataset_id": "ab-grants-spending",
@@ -95,12 +125,15 @@
       "max_bytes": 5242880,
       "upstream_url": "https://open.alberta.ca/api/3/action/package_search?q=grants+OR+spending+OR+budget&rows=25",
       "portal_page_url": "https://open.alberta.ca/opendata",
-      "allowed_hosts": ["open.alberta.ca"],
+      "allowed_hosts": [
+        "open.alberta.ca"
+      ],
       "title_en": "Alberta Grants, Budgets & Spending Index",
       "title_fr": "Index des subventions, budgets et dépenses de l'Alberta",
       "summary_en": "Open Alberta CKAN snapshot covering provincial grant disclosures, fiscal plans, and spending tables.",
       "summary_fr": "Instantané Open Alberta CKAN couvrant les subventions, plans fiscaux et tableaux de dépenses.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "catalog_index"
     },
     {
       "dataset_id": "qc-seao-contracts",
@@ -115,12 +148,15 @@
       "max_bytes": 5242880,
       "upstream_url": "https://www.donneesquebec.ca/recherche/api/3/action/package_search?q=contrats+OR+subventions+OR+SEAO&rows=25",
       "portal_page_url": "https://www.donneesquebec.ca/",
-      "allowed_hosts": ["www.donneesquebec.ca"],
+      "allowed_hosts": [
+        "www.donneesquebec.ca"
+      ],
       "title_en": "Québec SEAO Contracts & Grants Index",
       "title_fr": "Index des contrats SEAO et subventions du Québec",
       "summary_en": "Données Québec CKAN index of public procurement awards, SEAO contract feeds, and grant registries under CC BY 4.0.",
       "summary_fr": "Index Données Québec des contrats publics SEAO et registres de subventions sous licence CC BY 4.0.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "catalog_index"
     },
     {
       "dataset_id": "ca-osfi-frfi",
@@ -136,12 +172,16 @@
       "max_bytes": 5242880,
       "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=Who+We+Regulate+OSFI&rows=3",
       "portal_page_url": "https://open.canada.ca/en/open-data",
-      "allowed_hosts": ["open.canada.ca", "opencanada.blob.core.windows.net"],
+      "allowed_hosts": [
+        "open.canada.ca",
+        "opencanada.blob.core.windows.net"
+      ],
       "title_en": "OSFI Federally Regulated Financial Institutions",
       "title_fr": "Institutions financières fédérales réglementées par le BSIF",
       "summary_en": "Open roster of banks, trust/loan companies, and federally regulated insurers published by OSFI via Open Canada.",
       "summary_fr": "Liste ouverte des banques, sociétés de fiducie et assureurs sous réglementation fédérale publiée par le BSIF.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "row_level"
     },
     {
       "dataset_id": "ca-boc-rpaa-psp",
@@ -156,12 +196,15 @@
       "max_bytes": 5242880,
       "upstream_url": "https://www.bankofcanada.ca/rps-api/cif2/accounts/list",
       "portal_page_url": "https://www.bankofcanada.ca/core-functions/retail-payments-supervision/psp-registry/",
-      "allowed_hosts": ["www.bankofcanada.ca"],
+      "allowed_hosts": [
+        "www.bankofcanada.ca"
+      ],
       "title_en": "Bank of Canada RPAA Payment Service Providers",
       "title_fr": "Registre des fournisseurs de services de paiement (LPAP)",
       "summary_en": "Public registry snapshot of retail payment service providers registered under the Retail Payment Activities Act.",
       "summary_fr": "Instantané du registre public des fournisseurs de services de paiement inscrits en vertu de la LPAP.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "row_level"
     },
     {
       "dataset_id": "qc-amp-rena",
@@ -171,17 +214,26 @@
       "portal_id": "qc-donnees-quebec",
       "license_id": "CC-BY-4.0",
       "cadence": "weekly",
-      "harvester": "ckan_search",
-      "max_records": 100,
+      "harvester": "ckan_json_resource",
+      "max_records": 150,
       "max_bytes": 5242880,
       "upstream_url": "https://www.donneesquebec.ca/recherche/api/3/action/package_search?q=registre+des+entreprises+non+admissibles&rows=10",
       "portal_page_url": "https://www.donneesquebec.ca/",
-      "allowed_hosts": ["www.donneesquebec.ca"],
+      "allowed_hosts": [
+        "www.donneesquebec.ca"
+      ],
       "title_en": "Québec RENA — Ineligible Public Contractors",
       "title_fr": "RENA du Québec — Entreprises non admissibles aux contrats publics",
-      "summary_en": "Official register of enterprises ineligible for Québec public contracts published under CC BY 4.0.",
-      "summary_fr": "Registre officiel des entreprises non admissibles aux contrats publics du Québec sous licence CC BY 4.0.",
-      "status": "active"
+      "summary_en": "Live row-level extract of enterprises ineligible for Québec public contracts from AMP RENA JSON under CC BY 4.0.",
+      "summary_fr": "Extrait ligne par ligne des entreprises non admissibles aux contrats publics du Québec (RENA JSON, CC BY 4.0).",
+      "status": "active",
+      "data_kind": "row_level",
+      "resource_match": "rena.json",
+      "keep_fields": [
+        "NEQ",
+        "Nom_entreprise",
+        "Inscription_registre"
+      ]
     },
     {
       "dataset_id": "ca-cra-charities",
@@ -191,17 +243,31 @@
       "portal_id": "ca-open-canada",
       "license_id": "OGL-Canada-2.0",
       "cadence": "monthly",
-      "harvester": "ckan_search",
-      "max_records": 100,
+      "harvester": "ckan_datastore",
+      "max_records": 150,
       "max_bytes": 5242880,
-      "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=List+of+charities&rows=20",
+      "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=title:%222025+List+of+charities%22&rows=1",
       "portal_page_url": "https://open.canada.ca/en/open-data",
-      "allowed_hosts": ["open.canada.ca"],
-      "title_en": "CRA Registered Charities Dataset Index",
-      "title_fr": "Index des organismes de bienfaisance enregistrés de l'ARC",
-      "summary_en": "Index of Canada Revenue Agency annual registered charity datasets covering identification and financial schedules.",
-      "summary_fr": "Index des ensembles annuels de l'ARC couvrant l'identification et les déclarations financières des organismes de bienfaisance.",
-      "status": "active"
+      "allowed_hosts": [
+        "open.canada.ca"
+      ],
+      "title_en": "CRA Registered Charities (Row-Level Extract)",
+      "title_fr": "Organismes de bienfaisance enregistrés de l'ARC (extrait)",
+      "summary_en": "Row-level extract of registered Canadian charities published by the Canada Revenue Agency via Open Canada datastore.",
+      "summary_fr": "Extrait ligne par ligne d'organismes de bienfaisance enregistrés publié par l'ARC.",
+      "status": "active",
+      "data_kind": "row_level",
+      "resource_match": "ident_",
+      "keep_fields": [
+        "BN",
+        "Legal Name",
+        "Account Name",
+        "Category",
+        "Sub Category",
+        "Designation",
+        "City",
+        "Province"
+      ]
     },
     {
       "dataset_id": "ca-cbca-corporations",
@@ -216,12 +282,15 @@
       "max_bytes": 5242880,
       "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=Federal+Corporations&rows=20",
       "portal_page_url": "https://open.canada.ca/en/open-data",
-      "allowed_hosts": ["open.canada.ca"],
+      "allowed_hosts": [
+        "open.canada.ca"
+      ],
       "title_en": "Corporations Canada (CBCA) Open Dataset Index",
       "title_fr": "Index des données ouvertes de Corporations Canada (LCSA)",
       "summary_en": "Metadata index for federal CBCA active corporations and open registry extracts published by ISED.",
       "summary_fr": "Index des métadonnées pour les sociétés fédérales actives sous la LCSA publiées par ISDE.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "catalog_index"
     },
     {
       "dataset_id": "bc-orgbook-orgs",
@@ -236,12 +305,15 @@
       "max_bytes": 5242880,
       "upstream_url": "https://orgbook.gov.bc.ca/api/v4/search/topic?q=credit+union&inactive=false&latest=true",
       "portal_page_url": "https://orgbook.gov.bc.ca/",
-      "allowed_hosts": ["orgbook.gov.bc.ca"],
+      "allowed_hosts": [
+        "orgbook.gov.bc.ca"
+      ],
       "title_en": "BC OrgBook — Verified Organizations Sample",
       "title_fr": "OrgBook CB — Échantillon d'organisations vérifiées",
       "summary_en": "Live snapshot of verified British Columbia organization credentials queried from OrgBook BC v4 API.",
       "summary_fr": "Instantané d'attestations d'organisations vérifiées interrogé depuis l'API OrgBook BC v4.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "row_level"
     },
     {
       "dataset_id": "ca-parl-bills",
@@ -256,12 +328,15 @@
       "max_bytes": 5242880,
       "upstream_url": "https://www.parl.ca/legisinfo/en/bills/json",
       "portal_page_url": "https://www.parl.ca/legisinfo/en/bills",
-      "allowed_hosts": ["www.parl.ca"],
+      "allowed_hosts": [
+        "www.parl.ca"
+      ],
       "title_en": "Parliament of Canada — Active Bills (LEGISinfo)",
       "title_fr": "Parlement du Canada — Projets de loi actifs (LEGISinfo)",
       "summary_en": "Structured JSON feed of current federal bills, sponsors, parliamentary stages, and Royal Assent dates.",
       "summary_fr": "Flux JSON structuré des projets de loi fédéraux, parrains, étapes parlementaires et sanctions royales.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "row_level"
     },
     {
       "dataset_id": "ca-justice-acts-index",
@@ -276,12 +351,16 @@
       "max_bytes": 5242880,
       "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=Consolidated+Federal+Legislation+Justice+Canada&rows=25",
       "portal_page_url": "https://laws-lois.justice.gc.ca/eng/",
-      "allowed_hosts": ["open.canada.ca", "laws-lois.justice.gc.ca"],
+      "allowed_hosts": [
+        "open.canada.ca",
+        "laws-lois.justice.gc.ca"
+      ],
       "title_en": "Consolidated Federal Acts & Regulations Index",
       "title_fr": "Index des lois et règlements fédéraux codifiés",
       "summary_en": "Metadata index of consolidated federal statutes and regulations published by Justice Canada via Open Canada.",
       "summary_fr": "Index des métadonnées des lois et règlements fédéraux codifiés publiés par Justice Canada sur Gouvernement ouvert.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "catalog_index"
     },
     {
       "dataset_id": "ca-gazette-catalog",
@@ -296,12 +375,15 @@
       "max_bytes": 5242880,
       "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=Canada+Gazette&rows=25",
       "portal_page_url": "https://open.canada.ca/en/open-data",
-      "allowed_hosts": ["open.canada.ca"],
+      "allowed_hosts": [
+        "open.canada.ca"
+      ],
       "title_en": "Canada Gazette Open Data Metadata Index",
       "title_fr": "Index des métadonnées ouvertes de la Gazette du Canada",
       "summary_en": "Catalog index of Canada Gazette open datasets, statutory notices, and regulatory publication feeds.",
       "summary_fr": "Index des ensembles de données ouvertes, avis statutaires et publications réglementaires de la Gazette du Canada.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "catalog_index"
     },
     {
       "dataset_id": "ca-elections-canada",
@@ -316,12 +398,15 @@
       "max_bytes": 5242880,
       "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=Elections+Canada&rows=20",
       "portal_page_url": "https://open.canada.ca/en/open-data",
-      "allowed_hosts": ["open.canada.ca"],
+      "allowed_hosts": [
+        "open.canada.ca"
+      ],
       "title_en": "Elections Canada Open Results & Riding Index",
       "title_fr": "Index des résultats et circonscriptions d'Élections Canada",
       "summary_en": "Open Canada index of federal election results, electoral district boundaries, and voter turnout datasets.",
       "summary_fr": "Index des résultats d'élections fédérales, limites des circonscriptions et taux de participation.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "catalog_index"
     },
     {
       "dataset_id": "ca-recalls-safety",
@@ -336,12 +421,16 @@
       "max_bytes": 5242880,
       "upstream_url": "https://healthycanadians.gc.ca/recall-alert-rappel-avis/api/recent/en",
       "portal_page_url": "https://recalls-rappels.canada.ca/en",
-      "allowed_hosts": ["healthycanadians.gc.ca", "recalls-rappels.canada.ca"],
+      "allowed_hosts": [
+        "healthycanadians.gc.ca",
+        "recalls-rappels.canada.ca"
+      ],
       "title_en": "Canada Recalls & Safety Alerts Feed",
       "title_fr": "Flux des rappels et avis de sécurité du Canada",
       "summary_en": "Daily normalized advisories covering food, health products, consumer items, and vehicle recalls.",
       "summary_fr": "Avis quotidiens normalisés couvrant les aliments, produits de santé, biens de consommation et véhicules.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "row_level"
     },
     {
       "dataset_id": "ca-eccc-npri",
@@ -356,12 +445,15 @@
       "max_bytes": 26214400,
       "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=National+Pollutant+Release+Inventory&rows=25",
       "portal_page_url": "https://open.canada.ca/en/open-data",
-      "allowed_hosts": ["open.canada.ca"],
+      "allowed_hosts": [
+        "open.canada.ca"
+      ],
       "title_en": "National Pollutant Release Inventory (NPRI Summary)",
       "title_fr": "Inventaire national des rejets de polluants (résumé INRP)",
       "summary_en": "Facility-level pollutant release summaries by province, sector, and substance class from ECCC.",
       "summary_fr": "Résumés des rejets de polluants par installation, province, secteur et substance d'ECCC.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "catalog_index"
     },
     {
       "dataset_id": "ca-tc-vehicle-recalls",
@@ -376,12 +468,15 @@
       "max_bytes": 5242880,
       "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=Motor+Vehicle+Safety+Recalls&rows=20",
       "portal_page_url": "https://open.canada.ca/en/open-data",
-      "allowed_hosts": ["open.canada.ca"],
+      "allowed_hosts": [
+        "open.canada.ca"
+      ],
       "title_en": "Transport Canada Motor Vehicle Safety Recalls Index",
       "title_fr": "Index des rappels de sécurité automobile (Transports Canada)",
       "summary_en": "Catalogue index of Transport Canada VRDB motor vehicle defect and safety recall open datasets.",
       "summary_fr": "Index du catalogue de rappels de sécurité automobile de Transports Canada.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "catalog_index"
     },
     {
       "dataset_id": "on-dinesafe-metadata",
@@ -391,17 +486,30 @@
       "portal_id": "muni-toronto",
       "license_id": "OGL-Toronto-1.0",
       "cadence": "weekly",
-      "harvester": "ckan_package_show",
-      "max_records": 100,
+      "harvester": "ckan_datastore",
+      "max_records": 150,
       "max_bytes": 5242880,
       "upstream_url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/package_show?id=dinesafe",
       "portal_page_url": "https://open.toronto.ca/dataset/dinesafe/",
-      "allowed_hosts": ["ckan0.cf.opendata.inter.prod-toronto.ca", "open.toronto.ca"],
+      "allowed_hosts": [
+        "ckan0.cf.opendata.inter.prod-toronto.ca",
+        "open.toronto.ca"
+      ],
       "title_en": "Toronto DineSafe Food Inspection Snapshot",
       "title_fr": "Instantané des inspections alimentaires DineSafe de Toronto",
-      "summary_en": "Normalized metadata and inspection summary slices for Toronto public food safety inspections.",
-      "summary_fr": "Métadonnées normalisées et synthèses des inspections municipales de salubrité alimentaire à Toronto.",
-      "status": "active"
+      "summary_en": "Live row-level Toronto DineSafe food safety inspections pulled from City of Toronto CKAN datastore.",
+      "summary_fr": "Inspections alimentaires DineSafe de Toronto ligne par ligne via le magasin CKAN municipal.",
+      "status": "active",
+      "data_kind": "row_level",
+      "keep_fields": [
+        "estName",
+        "typeDesc",
+        "inspectionStatus",
+        "inspectionDate",
+        "severity",
+        "deficiencyDesc",
+        "amountFined"
+      ]
     },
     {
       "dataset_id": "ab-health-environment",
@@ -416,12 +524,15 @@
       "max_bytes": 5242880,
       "upstream_url": "https://open.alberta.ca/api/3/action/package_search?q=health+OR+environment&rows=25",
       "portal_page_url": "https://open.alberta.ca/opendata",
-      "allowed_hosts": ["open.alberta.ca"],
+      "allowed_hosts": [
+        "open.alberta.ca"
+      ],
       "title_en": "Alberta Health & Environment Open Data Index",
       "title_fr": "Index santé et environnement de l'Alberta",
       "summary_en": "Open Alberta index of public health, air/water monitoring, and environmental reporting datasets.",
       "summary_fr": "Index Open Alberta couvrant santé publique, air, eau et rapports environnementaux.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "catalog_index"
     },
     {
       "dataset_id": "mb-geoportal-catalog",
@@ -436,12 +547,15 @@
       "max_bytes": 5242880,
       "upstream_url": "https://geoportal.gov.mb.ca/api/feed/dcat-us/1.1.json",
       "portal_page_url": "https://geoportal.gov.mb.ca/",
-      "allowed_hosts": ["geoportal.gov.mb.ca"],
+      "allowed_hosts": [
+        "geoportal.gov.mb.ca"
+      ],
       "title_en": "Manitoba Geoportal Environmental & Land Index",
       "title_fr": "Index environnemental et foncier du Géoportail du Manitoba",
       "summary_en": "DCAT-US 1.1 metadata index harvested from the Government of Manitoba Geoportal.",
       "summary_fr": "Index DCAT-US 1.1 extrait du Géoportail du gouvernement du Manitoba.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "catalog_index"
     },
     {
       "dataset_id": "nl-open-datasets",
@@ -456,12 +570,15 @@
       "max_bytes": 5242880,
       "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=Newfoundland+and+Labrador&rows=25",
       "portal_page_url": "https://open.canada.ca/en/open-data",
-      "allowed_hosts": ["open.canada.ca"],
+      "allowed_hosts": [
+        "open.canada.ca"
+      ],
       "title_en": "Newfoundland & Labrador Open Data Index (Open Canada)",
       "title_fr": "Index des données ouvertes de Terre-Neuve-et-Labrador",
       "summary_en": "Federated Open Canada datasets focused on Newfoundland and Labrador fisheries, coasts, energy, and public services.",
       "summary_fr": "Jeux de données fédérés visant Terre-Neuve-et-Labrador (pêches, côtes, énergie et services publics).",
-      "status": "active"
+      "status": "active",
+      "data_kind": "catalog_index"
     },
     {
       "dataset_id": "yt-open-datasets",
@@ -476,12 +593,15 @@
       "max_bytes": 5242880,
       "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=Yukon&rows=25",
       "portal_page_url": "https://open.canada.ca/en/open-data",
-      "allowed_hosts": ["open.canada.ca"],
+      "allowed_hosts": [
+        "open.canada.ca"
+      ],
       "title_en": "Yukon Open Data Index (Open Canada)",
       "title_fr": "Index des données ouvertes du Yukon",
       "summary_en": "Open Canada index of datasets covering Yukon environment, geology, climate, and northern communities.",
       "summary_fr": "Index des données couvrant l'environnement, la géologie, le climat et les communautés du Yukon.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "catalog_index"
     },
     {
       "dataset_id": "nt-open-datasets",
@@ -496,12 +616,15 @@
       "max_bytes": 5242880,
       "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=Northwest+Territories&rows=25",
       "portal_page_url": "https://open.canada.ca/en/open-data",
-      "allowed_hosts": ["open.canada.ca"],
+      "allowed_hosts": [
+        "open.canada.ca"
+      ],
       "title_en": "Northwest Territories Open Data Index (Open Canada)",
       "title_fr": "Index des données ouvertes des Territoires du Nord-Ouest",
       "summary_en": "Open Canada index of Northwest Territories environmental, permafrost, hydrology, and community datasets.",
       "summary_fr": "Index des données des TNO couvrant environnement, pergélisol, hydrologie et communautés.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "catalog_index"
     },
     {
       "dataset_id": "ca-boc-valet-rates",
@@ -516,12 +639,15 @@
       "max_bytes": 5242880,
       "upstream_url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD,V39079/json?recent=90",
       "portal_page_url": "https://www.bankofcanada.ca/valet/docs",
-      "allowed_hosts": ["www.bankofcanada.ca"],
+      "allowed_hosts": [
+        "www.bankofcanada.ca"
+      ],
       "title_en": "Bank of Canada Policy Rate & USD/CAD FX (90-Day)",
       "title_fr": "Taux directeur et taux de change USD/CAD de la Banque du Canada",
       "summary_en": "Daily Bank of Canada Valet observations for the target overnight policy rate and USD/CAD exchange rate.",
       "summary_fr": "Observations quotidiennes Valet de la Banque du Canada pour le taux directeur et le change USD/CAD.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "row_level"
     },
     {
       "dataset_id": "ca-boc-bond-yields",
@@ -534,14 +660,17 @@
       "harvester": "boc_valet",
       "max_records": 250,
       "max_bytes": 5242880,
-      "upstream_url": "https://www.bankofcanada.ca/valet/observations/BD.CDN.2YR.DQ.YLD,BD.CDN.5YR.DQ.YLD,BD.CDN.10YR.DQ.YLD/json?recent=90",
+      "upstream_url": "https://www.bankofcanada.ca/valet/observations/BD.CDN.2YR.DQ.YLD,BD.CDN.5YR.DQ.YLD,BD.CDN.10YR.DQ.YLD,BD.CDN.LONG.DQ.YLD/json?recent=90",
       "portal_page_url": "https://www.bankofcanada.ca/valet/docs",
-      "allowed_hosts": ["www.bankofcanada.ca"],
-      "title_en": "Government of Canada Benchmark Bond Yields (2Y/5Y/10Y)",
-      "title_fr": "Rendements obligataires de référence du Canada (2, 5 et 10 ans)",
-      "summary_en": "Daily 90-day Bank of Canada Valet series for 2-year, 5-year, and 10-year Government of Canada benchmark bond yields.",
-      "summary_fr": "Séries quotidiennes Valet (90 jours) des rendements obligataires fédéraux à 2, 5 et 10 ans.",
-      "status": "active"
+      "allowed_hosts": [
+        "www.bankofcanada.ca"
+      ],
+      "title_en": "Government of Canada Yield Curve (2Y / 5Y / 10Y / 30Y)",
+      "title_fr": "Courbe des rendements obligataires du Canada (2, 5, 10 et 30 ans)",
+      "summary_en": "Daily 90-day Bank of Canada Valet benchmark yields for 2-year, 5-year, 10-year, and long (30-year) Government of Canada bonds.",
+      "summary_fr": "Séries quotidiennes Valet (90 jours) des rendements obligataires fédéraux à 2, 5, 10 et 30 ans.",
+      "status": "active",
+      "data_kind": "row_level"
     },
     {
       "dataset_id": "ca-statcan-cpi",
@@ -556,12 +685,16 @@
       "max_bytes": 5242880,
       "upstream_url": "https://www150.statcan.gc.ca/t1/wds/rest/getChangedCubeList/2026-12-01",
       "portal_page_url": "https://www.statcan.gc.ca/en/start",
-      "allowed_hosts": ["www150.statcan.gc.ca", "www.statcan.gc.ca"],
+      "allowed_hosts": [
+        "www150.statcan.gc.ca",
+        "www.statcan.gc.ca"
+      ],
       "title_en": "Statistics Canada Changed Cubes & Key Indicators",
       "title_fr": "Cubes modifiés et indicateurs clés de Statistique Canada",
       "summary_en": "Monthly metadata and headline indicator feed from Statistics Canada Web Data Service.",
       "summary_fr": "Métadonnées mensuelles et indicateurs principaux du Service de données Web de Statistique Canada.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "row_level"
     },
     {
       "dataset_id": "ca-ised-broadband",
@@ -576,12 +709,15 @@
       "max_bytes": 5242880,
       "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=National+Broadband+Data&rows=20",
       "portal_page_url": "https://open.canada.ca/en/open-data",
-      "allowed_hosts": ["open.canada.ca"],
+      "allowed_hosts": [
+        "open.canada.ca"
+      ],
       "title_en": "ISED National Broadband Data Index",
       "title_fr": "Index des données nationales sur la large bande (ISDE)",
       "summary_en": "Open Canada index of Innovation, Science and Economic Development Canada broadband availability releases.",
       "summary_fr": "Index des publications d'ISDE sur la disponibilité de la large bande au Canada.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "catalog_index"
     },
     {
       "dataset_id": "ns-open-indicators",
@@ -596,12 +732,15 @@
       "max_bytes": 5242880,
       "upstream_url": "https://data.novascotia.ca/api/catalog/v1?limit=50&only=datasets",
       "portal_page_url": "https://data.novascotia.ca/",
-      "allowed_hosts": ["data.novascotia.ca"],
+      "allowed_hosts": [
+        "data.novascotia.ca"
+      ],
       "title_en": "Nova Scotia Open Data Economic & Public Catalog",
       "title_fr": "Catalogue économique et public de la Nouvelle-Écosse",
       "summary_en": "Catalog snapshot of provincial Nova Scotia datasets harvested via the Socrata Discovery API.",
       "summary_fr": "Instantané du catalogue de données provinciales de la Nouvelle-Écosse via l'API Socrata.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "catalog_index"
     },
     {
       "dataset_id": "sk-geohub-catalog",
@@ -616,12 +755,15 @@
       "max_bytes": 5242880,
       "upstream_url": "https://geohub.saskatchewan.ca/api/feed/dcat-us/1.1.json",
       "portal_page_url": "https://geohub.saskatchewan.ca/",
-      "allowed_hosts": ["geohub.saskatchewan.ca"],
+      "allowed_hosts": [
+        "geohub.saskatchewan.ca"
+      ],
       "title_en": "Saskatchewan GeoHub Open Data Index",
       "title_fr": "Index des données ouvertes GeoHub de la Saskatchewan",
       "summary_en": "ArcGIS Hub DCAT-US 1.1 catalog index covering Saskatchewan geospatial, resource, and civic datasets.",
       "summary_fr": "Index DCAT-US 1.1 ArcGIS Hub couvrant les données géospatiales et civiques de la Saskatchewan.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "catalog_index"
     },
     {
       "dataset_id": "nb-open-datasets",
@@ -636,12 +778,15 @@
       "max_bytes": 5242880,
       "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=New+Brunswick&rows=25",
       "portal_page_url": "https://open.canada.ca/en/open-data",
-      "allowed_hosts": ["open.canada.ca"],
+      "allowed_hosts": [
+        "open.canada.ca"
+      ],
       "title_en": "New Brunswick Open Data Index (Open Canada)",
       "title_fr": "Index des données ouvertes du Nouveau-Brunswick",
       "summary_en": "Open Canada datasets covering New Brunswick economy, infrastructure, environment, and demographics.",
       "summary_fr": "Jeux de données couvrant l'économie, les infrastructures et la démographie du Nouveau-Brunswick.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "catalog_index"
     },
     {
       "dataset_id": "pe-open-datasets",
@@ -656,12 +801,15 @@
       "max_bytes": 5242880,
       "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=Prince+Edward+Island&rows=25",
       "portal_page_url": "https://open.canada.ca/en/open-data",
-      "allowed_hosts": ["open.canada.ca"],
+      "allowed_hosts": [
+        "open.canada.ca"
+      ],
       "title_en": "Prince Edward Island Open Data Index (Open Canada)",
       "title_fr": "Index des données ouvertes de l'Île-du-Prince-Édouard",
       "summary_en": "Open Canada index of Prince Edward Island agricultural, economic, coastal, and demographic datasets.",
       "summary_fr": "Index des données agricoles, économiques, côtières et démographiques de l'Île-du-Prince-Édouard.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "catalog_index"
     },
     {
       "dataset_id": "nu-open-datasets",
@@ -676,12 +824,15 @@
       "max_bytes": 5242880,
       "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=Nunavut&rows=25",
       "portal_page_url": "https://open.canada.ca/en/open-data",
-      "allowed_hosts": ["open.canada.ca"],
+      "allowed_hosts": [
+        "open.canada.ca"
+      ],
       "title_en": "Nunavut Open Data Index (Open Canada)",
       "title_fr": "Index des données ouvertes du Nunavut",
       "summary_en": "Open Canada index of Arctic, housing, ecological, and socioeconomic datasets covering Nunavut.",
       "summary_fr": "Index des données arctiques, de logement, écologiques et socioéconomiques couvrant le Nunavut.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "catalog_index"
     },
     {
       "dataset_id": "muni-vancouver-catalog",
@@ -696,12 +847,15 @@
       "max_bytes": 5242880,
       "upstream_url": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets?limit=50",
       "portal_page_url": "https://opendata.vancouver.ca/",
-      "allowed_hosts": ["opendata.vancouver.ca"],
+      "allowed_hosts": [
+        "opendata.vancouver.ca"
+      ],
       "title_en": "City of Vancouver Federated Dataset Index",
       "title_fr": "Index fédéré des données de la Ville de Vancouver",
       "summary_en": "Federated OpenDataSoft v2.1 catalog snapshot covering permits, zoning, transit, and civic services.",
       "summary_fr": "Instantané du catalogue OpenDataSoft v2.1 couvrant permis, zonage, transport et services civiques.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "catalog_index"
     },
     {
       "dataset_id": "muni-calgary-catalog",
@@ -716,12 +870,15 @@
       "max_bytes": 5242880,
       "upstream_url": "https://data.calgary.ca/api/catalog/v1?limit=50&only=datasets",
       "portal_page_url": "https://data.calgary.ca/",
-      "allowed_hosts": ["data.calgary.ca"],
+      "allowed_hosts": [
+        "data.calgary.ca"
+      ],
       "title_en": "City of Calgary Federated Dataset Index",
       "title_fr": "Index fédéré des données de la Ville de Calgary",
       "summary_en": "Federated Socrata catalog snapshot of Calgary civic datasets, infrastructure, and 311 metrics.",
       "summary_fr": "Instantané Socrata des données civiques, infrastructures et indicateurs 311 de Calgary.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "catalog_index"
     },
     {
       "dataset_id": "muni-ottawa-catalog",
@@ -736,12 +893,15 @@
       "max_bytes": 5242880,
       "upstream_url": "https://open.ottawa.ca/api/feed/dcat-us/1.1.json",
       "portal_page_url": "https://open.ottawa.ca/",
-      "allowed_hosts": ["open.ottawa.ca"],
+      "allowed_hosts": [
+        "open.ottawa.ca"
+      ],
       "title_en": "City of Ottawa DCAT-US Open Data Index",
       "title_fr": "Index DCAT-US des données ouvertes d'Ottawa",
       "summary_en": "Bilingual federated ArcGIS Hub DCAT-US catalog snapshot for the City of Ottawa.",
       "summary_fr": "Instantané bilingue DCAT-US du catalogue ArcGIS Hub de la Ville d'Ottawa.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "catalog_index"
     },
     {
       "dataset_id": "muni-toronto-catalog",
@@ -756,12 +916,16 @@
       "max_bytes": 5242880,
       "upstream_url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/package_search?rows=25",
       "portal_page_url": "https://open.toronto.ca/",
-      "allowed_hosts": ["ckan0.cf.opendata.inter.prod-toronto.ca", "open.toronto.ca"],
+      "allowed_hosts": [
+        "ckan0.cf.opendata.inter.prod-toronto.ca",
+        "open.toronto.ca"
+      ],
       "title_en": "City of Toronto Federated Dataset Index",
       "title_fr": "Index fédéré des données de la Ville de Toronto",
       "summary_en": "City of Toronto CKAN v3 catalogue snapshot spanning transit, shelters, permits, and civic operations.",
       "summary_fr": "Instantané CKAN v3 de Toronto couvrant transport, permis et opérations municipales.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "catalog_index"
     },
     {
       "dataset_id": "muni-montreal-catalog",
@@ -776,12 +940,16 @@
       "max_bytes": 5242880,
       "upstream_url": "https://www.donneesquebec.ca/recherche/api/3/action/package_search?fq=organization:ville-de-montreal&rows=25",
       "portal_page_url": "https://donnees.montreal.ca/",
-      "allowed_hosts": ["www.donneesquebec.ca", "donnees.montreal.ca"],
+      "allowed_hosts": [
+        "www.donneesquebec.ca",
+        "donnees.montreal.ca"
+      ],
       "title_en": "Ville de Montréal Federated Dataset Index",
       "title_fr": "Index fédéré des données de la Ville de Montréal",
       "summary_en": "Ville de Montréal open datasets federated through Données Québec under Creative Commons Attribution 4.0.",
       "summary_fr": "Jeux de données ouvertes de la Ville de Montréal fédérés via Données Québec sous licence CC BY 4.0.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "catalog_index"
     },
     {
       "dataset_id": "muni-edmonton-catalog",
@@ -796,12 +964,15 @@
       "max_bytes": 5242880,
       "upstream_url": "https://data.edmonton.ca/api/catalog/v1?limit=25&only=datasets",
       "portal_page_url": "https://data.edmonton.ca/",
-      "allowed_hosts": ["data.edmonton.ca"],
+      "allowed_hosts": [
+        "data.edmonton.ca"
+      ],
       "title_en": "City of Edmonton Federated Dataset Index",
       "title_fr": "Index fédéré des données de la Ville d'Edmonton",
       "summary_en": "Socrata catalog index of Edmonton civic datasets, assessments, transit, and infrastructure.",
       "summary_fr": "Index Socrata des données civiques, évaluations, transport et infrastructures d'Edmonton.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "catalog_index"
     },
     {
       "dataset_id": "muni-winnipeg-catalog",
@@ -816,12 +987,15 @@
       "max_bytes": 5242880,
       "upstream_url": "https://data.winnipeg.ca/api/catalog/v1?limit=25&only=datasets",
       "portal_page_url": "https://data.winnipeg.ca/",
-      "allowed_hosts": ["data.winnipeg.ca"],
+      "allowed_hosts": [
+        "data.winnipeg.ca"
+      ],
       "title_en": "City of Winnipeg Federated Dataset Index",
       "title_fr": "Index fédéré des données de la Ville de Winnipeg",
       "summary_en": "Socrata catalog index covering Winnipeg transit, 311 service calls, budgets, and urban planning.",
       "summary_fr": "Index Socrata couvrant le transport, le 311, les budgets et l'urbanisme de Winnipeg.",
-      "status": "active"
+      "status": "active",
+      "data_kind": "catalog_index"
     },
     {
       "dataset_id": "muni-halifax-catalog",
@@ -836,11 +1010,301 @@
       "max_bytes": 5242880,
       "upstream_url": "https://catalogue-hrm.opendata.arcgis.com/api/feed/dcat-us/1.1.json",
       "portal_page_url": "https://catalogue-hrm.opendata.arcgis.com/",
-      "allowed_hosts": ["catalogue-hrm.opendata.arcgis.com"],
+      "allowed_hosts": [
+        "catalogue-hrm.opendata.arcgis.com"
+      ],
       "title_en": "Halifax Regional Municipality DCAT-US Index",
       "title_fr": "Index DCAT-US de la Municipalité régionale d'Halifax",
       "summary_en": "ArcGIS Hub DCAT-US 1.1 metadata index for Halifax Regional Municipality open datasets.",
       "summary_fr": "Index DCAT-US 1.1 ArcGIS Hub des données ouvertes de la Municipalité régionale d'Halifax.",
+      "status": "active",
+      "data_kind": "catalog_index"
+    },
+    {
+      "dataset_id": "ca-boc-cpi-inflation",
+      "domain": "economy-stats",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-bankofcanada",
+      "license_id": "BoC-Open",
+      "cadence": "monthly",
+      "harvester": "boc_valet",
+      "data_kind": "row_level",
+      "max_records": 100,
+      "max_bytes": 5242880,
+      "upstream_url": "https://www.bankofcanada.ca/valet/observations/STATIC_TOTALCPICHANGE,CPI_TRIM,CPI_MEDIAN,CPI_COMMON/json?recent=36",
+      "portal_page_url": "https://www.bankofcanada.ca/rates/indicators/key-variables/key-inflation-indicators-and-the-target-range/",
+      "allowed_hosts": [
+        "www.bankofcanada.ca"
+      ],
+      "title_en": "Canada CPI & Core Inflation Measures (36 Months)",
+      "title_fr": "IPC et mesures d'inflation fondamentale du Canada (36 mois)",
+      "summary_en": "Monthly headline CPI YoY change alongside Bank of Canada CPI-Trim, CPI-Median, and CPI-Common core inflation indicators.",
+      "summary_fr": "Variation mensuelle de l'IPC total et mesures fondamentales IPC-tronq, IPC-méd et IPC-comm de la Banque du Canada.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "ca-boc-fx-basket",
+      "domain": "economy-stats",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-bankofcanada",
+      "license_id": "BoC-Open",
+      "cadence": "daily",
+      "harvester": "boc_valet",
+      "data_kind": "row_level",
+      "max_records": 100,
+      "max_bytes": 5242880,
+      "upstream_url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD,FXEURCAD,FXGBPCAD,FXJPYCAD/json?recent=60",
+      "portal_page_url": "https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/",
+      "allowed_hosts": [
+        "www.bankofcanada.ca"
+      ],
+      "title_en": "Canadian Dollar FX Basket (USD, EUR, GBP, JPY)",
+      "title_fr": "Panier de taux de change du dollar canadien (USD, EUR, GBP, JPY)",
+      "summary_en": "60-day daily Bank of Canada closing exchange rates for CAD against USD, EUR, GBP, and JPY.",
+      "summary_fr": "Taux de change quotidiens (60 jours) de la Banque du Canada pour le CAD face à l'USD, l'EUR, la GBP et le JPY.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "ca-eccc-aqhi-realtime",
+      "domain": "health-environment",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-eccc-geomet",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "daily",
+      "harvester": "ogc_features",
+      "data_kind": "row_level",
+      "max_records": 100,
+      "max_bytes": 5242880,
+      "keep_fields": [
+        "location_name_en",
+        "location_name_fr",
+        "aqhi",
+        "observation_datetime",
+        "observation_type"
+      ],
+      "upstream_url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?f=json&limit=100",
+      "portal_page_url": "https://api.weather.gc.ca/",
+      "allowed_hosts": [
+        "api.weather.gc.ca"
+      ],
+      "title_en": "ECCC Real-Time Air Quality Health Index (AQHI)",
+      "title_fr": "Cote air santé (CAS) en temps réel — ECCC",
+      "summary_en": "Live Canadian community Air Quality Health Index observations from Environment and Climate Change Canada GeoMet OGC API.",
+      "summary_fr": "Observations locales en temps réel de la Cote air santé (CAS) diffusées par ECCC via l'API OGC GéoMet.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "ca-eccc-hydrometric-stations",
+      "domain": "health-environment",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-eccc-geomet",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "monthly",
+      "harvester": "ogc_features",
+      "data_kind": "row_level",
+      "max_records": 120,
+      "max_bytes": 5242880,
+      "keep_fields": [
+        "STATION_NAME",
+        "STATION_NUMBER",
+        "PROV_TERR_STATE_LOC",
+        "STATUS_EN",
+        "DRAINAGE_AREA_GROSS"
+      ],
+      "upstream_url": "https://api.weather.gc.ca/collections/hydrometric-stations/items?f=json&limit=120",
+      "portal_page_url": "https://api.weather.gc.ca/",
+      "allowed_hosts": [
+        "api.weather.gc.ca"
+      ],
+      "title_en": "ECCC National Hydrometric Monitoring Stations",
+      "title_fr": "Stations hydrométriques nationales — ECCC",
+      "summary_en": "River and lake gauge station metadata across Canada published by Water Survey of Canada via GeoMet OGC API.",
+      "summary_fr": "Métadonnées des stations hydrométriques canadiennes publiées par les Relevés hydrologiques du Canada.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "ca-eccc-climate-stations",
+      "domain": "health-environment",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-eccc-geomet",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "monthly",
+      "harvester": "ogc_features",
+      "data_kind": "row_level",
+      "max_records": 120,
+      "max_bytes": 5242880,
+      "keep_fields": [
+        "STATION_NAME",
+        "PROV_STATE_TERR_CODE",
+        "ELEVATION",
+        "FIRST_DATE",
+        "LAST_DATE"
+      ],
+      "upstream_url": "https://api.weather.gc.ca/collections/climate-stations/items?f=json&limit=120",
+      "portal_page_url": "https://api.weather.gc.ca/",
+      "allowed_hosts": [
+        "api.weather.gc.ca"
+      ],
+      "title_en": "ECCC Historical Climate Stations Network",
+      "title_fr": "Réseau des stations climatiques historiques — ECCC",
+      "summary_en": "Weather and climate station locations, elevation, and historical date ranges from Environment Canada GeoMet.",
+      "summary_fr": "Stations climatiques canadiennes, altitudes et périodes d'observation historiques d'ECCC GéoMet.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "on-toronto-shelters",
+      "domain": "health-environment",
+      "tier": "municipal",
+      "jurisdiction": "ON",
+      "portal_id": "muni-toronto",
+      "license_id": "OGL-Toronto-1.0",
+      "cadence": "weekly",
+      "harvester": "ckan_datastore",
+      "data_kind": "row_level",
+      "max_records": 150,
+      "max_bytes": 5242880,
+      "upstream_url": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/package_show?id=daily-shelter-overnight-service-occupancy-capacity",
+      "portal_page_url": "https://open.toronto.ca/dataset/daily-shelter-overnight-service-occupancy-capacity/",
+      "allowed_hosts": [
+        "ckan0.cf.opendata.inter.prod-toronto.ca",
+        "open.toronto.ca"
+      ],
+      "title_en": "Toronto Daily Shelter Occupancy & Capacity",
+      "title_fr": "Occupation et capacité quotidiennes des refuges (Toronto)",
+      "summary_en": "Aggregate daily occupancy, bed/room capacity, and sector metrics from City of Toronto shelter services (no personal data).",
+      "summary_fr": "Occupation quotidienne agrégée et capacité des refuges municipaux de Toronto (aucune donnée personnelle).",
+      "status": "active",
+      "keep_fields": [
+        "OCCUPANCY_DATE",
+        "ORGANIZATION_NAME",
+        "SHELTER_GROUP",
+        "SECTOR",
+        "CAPACITY_ACTUAL_BED",
+        "OCCUPIED_BEDS",
+        "OCCUPANCY_RATE_BEDS"
+      ]
+    },
+    {
+      "dataset_id": "bc-vancouver-permits",
+      "domain": "regional-municipal",
+      "tier": "municipal",
+      "jurisdiction": "BC",
+      "portal_id": "muni-vancouver",
+      "license_id": "OGL-Vancouver-1.0",
+      "cadence": "weekly",
+      "harvester": "opendatasoft_records",
+      "data_kind": "row_level",
+      "max_records": 100,
+      "max_bytes": 5242880,
+      "keep_fields": [
+        "permitnumber",
+        "issuedate",
+        "projectvalue",
+        "typeofwork",
+        "permitcategory",
+        "propertyuse"
+      ],
+      "upstream_url": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/issued-building-permits/records?limit=100&order_by=issuedate%20DESC",
+      "portal_page_url": "https://opendata.vancouver.ca/explore/dataset/issued-building-permits/",
+      "allowed_hosts": [
+        "opendata.vancouver.ca"
+      ],
+      "title_en": "Vancouver Issued Building Permits (Row-Level)",
+      "title_fr": "Permis de construire délivrés à Vancouver",
+      "summary_en": "Latest 100 issued building permits with declared project value and work type (applicant names and addresses omitted).",
+      "summary_fr": "100 derniers permis de construire délivrés avec valeur déclarée et type de travaux (renseignements personnels omis).",
+      "status": "active"
+    },
+    {
+      "dataset_id": "bc-vancouver-business-licences",
+      "domain": "registries",
+      "tier": "municipal",
+      "jurisdiction": "BC",
+      "portal_id": "muni-vancouver",
+      "license_id": "OGL-Vancouver-1.0",
+      "cadence": "weekly",
+      "harvester": "opendatasoft_records",
+      "data_kind": "row_level",
+      "max_records": 100,
+      "max_bytes": 5242880,
+      "keep_fields": [
+        "licencenumber",
+        "businessname",
+        "businesstype",
+        "status",
+        "localarea",
+        "issueddate"
+      ],
+      "upstream_url": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/business-licences/records?limit=100",
+      "portal_page_url": "https://opendata.vancouver.ca/explore/dataset/business-licences/",
+      "allowed_hosts": [
+        "opendata.vancouver.ca"
+      ],
+      "title_en": "Vancouver Business Licences (Sample)",
+      "title_fr": "Permis d'exploitation commerciale de Vancouver (échantillon)",
+      "summary_en": "OpenDataSoft v2.1 row-level snapshot of commercial business licences, categories, and local areas in Vancouver.",
+      "summary_fr": "Instantané ligne par ligne des permis commerciaux, catégories et quartiers à Vancouver.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "ab-calgary-building-permits",
+      "domain": "regional-municipal",
+      "tier": "municipal",
+      "jurisdiction": "AB",
+      "portal_id": "muni-calgary",
+      "license_id": "OGL-Calgary-1.0",
+      "cadence": "weekly",
+      "harvester": "socrata_rows",
+      "data_kind": "row_level",
+      "max_records": 100,
+      "max_bytes": 5242880,
+      "keep_fields": [
+        "permitnum",
+        "statuscurrent",
+        "applieddate",
+        "issueddate",
+        "permittype",
+        "workclassmapped",
+        "communityname",
+        "estprojectcost"
+      ],
+      "upstream_url": "https://data.calgary.ca/resource/c2es-76ed.json?$limit=100",
+      "portal_page_url": "https://data.calgary.ca/Business-and-Economic-Activity/Building-Permits/c2es-76ed",
+      "allowed_hosts": [
+        "data.calgary.ca"
+      ],
+      "title_en": "Calgary Building Permits (Row-Level)",
+      "title_fr": "Permis de construire de Calgary",
+      "summary_en": "Socrata row-level snapshot of Calgary building permits, work class, community, and estimated construction cost.",
+      "summary_fr": "Instantané Socrata des permis de construire, catégories, quartiers et coûts estimatifs à Calgary.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "mb-winnipeg-311-wait-times",
+      "domain": "regional-municipal",
+      "tier": "municipal",
+      "jurisdiction": "MB",
+      "portal_id": "muni-winnipeg",
+      "license_id": "OGL-Winnipeg-1.0",
+      "cadence": "weekly",
+      "harvester": "socrata_rows",
+      "data_kind": "row_level",
+      "max_records": 100,
+      "max_bytes": 5242880,
+      "upstream_url": "https://data.winnipeg.ca/resource/vrzk-mj7v.json?$limit=100",
+      "portal_page_url": "https://data.winnipeg.ca/Contact-Centre-311/311-Call-Wait-Times/vrzk-mj7v",
+      "allowed_hosts": [
+        "data.winnipeg.ca"
+      ],
+      "title_en": "Winnipeg 311 Call Wait Times",
+      "title_fr": "Temps d'attente du 311 à Winnipeg",
+      "summary_en": "Operational civic service-level metrics showing City of Winnipeg 311 contact-centre wait times via Socrata.",
+      "summary_fr": "Indicateurs de niveau de service montrant les temps d'attente du centre 311 de Winnipeg.",
       "status": "active"
     }
   ]
