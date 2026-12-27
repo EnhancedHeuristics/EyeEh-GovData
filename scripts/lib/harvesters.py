@@ -32,6 +32,8 @@ ALLOWED_HARVESTERS = frozenset(
         "ckan_xlsx_latest",
         "ckan_ocds_json",
         "statcan_csv_zip",
+        "on_pssd_aggregate",
+        "tc_ncdb_rollup",
         "direct_csv",
         "hoc_mp_expenses",
         "ircc_tsv_rollup",
@@ -1790,6 +1792,267 @@ def _harvest_ckan_ocds_json(
     )
 
 
+_NCDB_SEVERITY = {
+    "1": "Fatal",
+    "2": "Injury",
+}
+
+_NCDB_WEATHER = {
+    "1": "Clear",
+    "2": "Cloudy",
+    "3": "Rain",
+    "4": "Snow",
+    "5": "Freezing Rain / Hail",
+    "6": "Fog / Low Visibility",
+    "7": "Strong Wind",
+}
+
+
+def _harvest_on_pssd_aggregate(
+    dataset: dict[str, Any],
+    opener: urllib.request.OpenerDirector | None = None,
+) -> HarvestResult:
+    payload, _, _ = _fetch_json(
+        dataset["upstream_url"],
+        dataset["allowed_hosts"],
+        int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    pkgs = ((payload or {}).get("result") or {}).get("results") or []
+    candidates: list[tuple[int, str]] = []
+    for pkg in pkgs:
+        if not isinstance(pkg, dict):
+            continue
+        title = str(pkg.get("title") or "")
+        if "salary disclosure" not in title.lower():
+            continue
+        m_yr = re.search(r"\b(20\d{2})\b", title)
+        if not m_yr:
+            continue
+        yr = int(m_yr.group(1))
+        for r in pkg.get("resources") or []:
+            if not isinstance(r, dict):
+                continue
+            if str(r.get("format") or "").strip().upper() != "CSV":
+                continue
+            u = str(r.get("url") or "").strip()
+            ulow = u.lower()
+            if not u or "addendum" in ulow or "no-sal" in ulow:
+                continue
+            if "en-" in ulow or "en_" in ulow or "/en" in ulow:
+                candidates.append((yr, u))
+                break
+    if not candidates:
+        raise RuntimeError("No Ontario Public Sector Salary Disclosure CSV resources found")
+    candidates.sort(key=lambda x: x[0], reverse=True)
+
+    chosen_res = None
+    chosen_url = ""
+    chosen_yr = 0
+    last_err: Exception | None = None
+    for yr, raw_url in candidates[:4]:
+        cand_url = urllib.parse.urljoin(dataset["upstream_url"], raw_url)
+        try:
+            validate_public_https_url(cand_url, allowed_hosts=dataset["allowed_hosts"], label="on_pssd_csv_url")
+            res = fetch_bytes_quarantined(
+                cand_url,
+                dataset["allowed_hosts"],
+                max_bytes=int(dataset["max_bytes"]),
+                opener=opener,
+            )
+            if res.status == 200 and res.body:
+                chosen_res = res
+                chosen_url = cand_url
+                chosen_yr = yr
+                break
+            last_err = RuntimeError(f"HTTP {res.status} fetching {cand_url}")
+        except Exception as exc:  # noqa: BLE001
+            last_err = exc
+    if chosen_res is None:
+        raise RuntimeError(f"All Ontario PSSD CSV candidates failed: {last_err}")
+
+    # Strictly aggregate by (year, sector, employer) — drop individual names & job titles (G8)
+    buckets: dict[tuple[int, str, str], dict[str, Any]] = {}
+    text = chosen_res.body.decode("utf-8-sig", errors="replace")
+    reader = csv.DictReader(io.StringIO(text))
+    for row in reader:
+        if not isinstance(row, dict):
+            continue
+        lk = {str(k).strip().lower(): v for k, v in row.items() if k is not None}
+        sector = strip_html(str(lk.get("sector") or "Unspecified").strip(), max_len=80)
+        employer = strip_html(str(lk.get("employer") or "Unspecified").strip(), max_len=140)
+        yr_num = _parse_number(lk.get("year"))
+        yr_val = int(yr_num) if yr_num is not None else chosen_yr
+        sal = float(_parse_number(lk.get("salary") or lk.get("salary paid")) or 0.0)
+        ben = float(_parse_number(lk.get("benefits") or lk.get("taxable benefits")) or 0.0)
+        if sal <= 0:
+            continue
+        key = (yr_val, sector, employer)
+        b = buckets.get(key)
+        if b is None:
+            buckets[key] = {
+                "count": 1,
+                "total_sal": sal,
+                "max_sal": sal,
+                "total_ben": ben,
+            }
+        else:
+            b["count"] += 1
+            b["total_sal"] += sal
+            b["total_ben"] += ben
+            if sal > b["max_sal"]:
+                b["max_sal"] = sal
+
+    records: list[dict[str, Any]] = []
+    for (yr_val, sector, employer), b in buckets.items():
+        cnt = int(b["count"])
+        tot_s = round(float(b["total_sal"]), 2)
+        records.append(
+            {
+                "year": yr_val,
+                "sector": sector,
+                "employer": employer,
+                "disclosed_count": cnt,
+                "total_salary_cad": tot_s,
+                "avg_salary_cad": round(tot_s / cnt, 2) if cnt else 0.0,
+                "max_salary_cad": round(float(b["max_sal"]), 2),
+                "total_benefits_cad": round(float(b["total_ben"]), 2),
+            }
+        )
+    records.sort(key=lambda r: float(r["total_salary_cad"]), reverse=True)
+    limit = int(dataset.get("max_records", 250))
+    records = records[:limit]
+    fields = [
+        {"name": "year", "type": "number"},
+        {"name": "sector", "type": "string"},
+        {"name": "employer", "type": "string"},
+        {"name": "disclosed_count", "type": "number"},
+        {"name": "total_salary_cad", "type": "number"},
+        {"name": "avg_salary_cad", "type": "number"},
+        {"name": "max_salary_cad", "type": "number"},
+        {"name": "total_benefits_cad", "type": "number"},
+    ]
+    return HarvestResult(
+        records=records,
+        fields=fields,
+        upstream_etag=chosen_res.etag,
+        upstream_last_modified=chosen_res.last_modified,
+        note=f"Aggregated year {chosen_yr} from {chosen_url}",
+    )
+
+
+def _harvest_tc_ncdb_rollup(
+    dataset: dict[str, Any],
+    opener: urllib.request.OpenerDirector | None = None,
+) -> HarvestResult:
+    payload, _, _ = _fetch_json(
+        dataset["upstream_url"],
+        dataset["allowed_hosts"],
+        int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    pkgs = ((payload or {}).get("result") or {}).get("results") or []
+    candidates: list[tuple[int, str]] = []
+    for pkg in pkgs:
+        if not isinstance(pkg, dict):
+            continue
+        for r in pkg.get("resources") or []:
+            if not isinstance(r, dict):
+                continue
+            if str(r.get("format") or "").strip().upper() != "CSV":
+                continue
+            u = str(r.get("url") or "").strip()
+            name = str(r.get("name") or "")
+            m_yr = re.search(r"\((20\d{2})\)", name)
+            if u and m_yr:
+                candidates.append((int(m_yr.group(1)), u))
+    if not candidates:
+        raise RuntimeError("No annual Transport Canada NCDB CSV resources found")
+    candidates.sort(key=lambda x: x[0], reverse=True)
+    chosen_yr, raw_url = candidates[0]
+    csv_url = urllib.parse.urljoin("https://open.canada.ca", raw_url)
+    validate_public_https_url(csv_url, allowed_hosts=dataset["allowed_hosts"], label="ncdb_csv_url")
+    res = fetch_bytes_quarantined(
+        csv_url,
+        dataset["allowed_hosts"],
+        max_bytes=int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    if res.status != 200:
+        raise RuntimeError(f"HTTP {res.status} fetching NCDB CSV {csv_url}")
+
+    # Support both EN (C_YEAR/C_MNTH/C_SEV/C_WTHR/C_CASE) and FR (C_ANNÉE/C_MOIS/C_GRAVITÉ/C_MÉTÉO/C_CAS), including CP1252/Latin-1 bytes
+    try:
+        text = res.body.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = res.body.decode("cp1252", errors="replace")
+
+    def _ascii_upper(s: str) -> str:
+        import unicodedata
+        return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii").strip().upper()
+
+    buckets: dict[tuple[int, str, str, str], dict[str, Any]] = {}
+    reader = csv.DictReader(io.StringIO(text))
+    for row in reader:
+        if not isinstance(row, dict):
+            continue
+        lk = {_ascii_upper(str(k)): str(v or "").strip() for k, v in row.items() if k is not None}
+        yr_raw = lk.get("C_YEAR") or lk.get("C_ANNEE") or str(chosen_yr)
+        yr_val = int(yr_raw) if yr_raw.isdigit() else chosen_yr
+        mnth_raw = lk.get("C_MNTH") or lk.get("C_MOIS") or "UU"
+        mnth = mnth_raw.zfill(2) if mnth_raw.isdigit() else "Unknown"
+        sev_raw = lk.get("C_SEV") or lk.get("C_GRAVITE") or ""
+        sev = _NCDB_SEVERITY.get(sev_raw, "Other")
+        wthr_raw = lk.get("C_WTHR") or lk.get("C_METEO") or ""
+        wthr = _NCDB_WEATHER.get(wthr_raw, "Other / Unspecified")
+        case_id = lk.get("C_CASE") or lk.get("C_CAS") or ""
+        p_isev = lk.get("P_ISEV") or ""
+
+        key = (yr_val, mnth, sev, wthr)
+        b = buckets.get(key)
+        if b is None:
+            b = {"cases": set(), "persons": 0, "fatal_inj": 0}
+            buckets[key] = b
+        if case_id:
+            b["cases"].add(case_id)
+        b["persons"] += 1
+        if p_isev == "3":
+            b["fatal_inj"] += 1
+
+    records: list[dict[str, Any]] = []
+    for (yr_val, mnth, sev, wthr), b in buckets.items():
+        records.append(
+            {
+                "year": yr_val,
+                "month": mnth,
+                "severity": sev,
+                "weather": wthr,
+                "collisions": len(b["cases"]) if b["cases"] else int(b["persons"]),
+                "persons_involved": int(b["persons"]),
+                "fatal_injuries": int(b["fatal_inj"]),
+            }
+        )
+    records.sort(key=lambda r: (-int(r["year"]), str(r["month"]), -int(r["collisions"])))
+    limit = int(dataset.get("max_records", 400))
+    records = records[:limit]
+    fields = [
+        {"name": "year", "type": "number"},
+        {"name": "month", "type": "string"},
+        {"name": "severity", "type": "string"},
+        {"name": "weather", "type": "string"},
+        {"name": "collisions", "type": "number"},
+        {"name": "persons_involved", "type": "number"},
+        {"name": "fatal_injuries", "type": "number"},
+    ]
+    return HarvestResult(
+        records=records,
+        fields=fields,
+        upstream_etag=res.etag,
+        upstream_last_modified=res.last_modified,
+        note=f"NCDB {chosen_yr} rollup from {csv_url}",
+    )
+
+
 _HARVESTER_MAP: dict[
     str, Callable[[dict[str, Any], urllib.request.OpenerDirector | None], HarvestResult]
 ] = {
@@ -1801,6 +2064,8 @@ _HARVESTER_MAP: dict[
     "ckan_xlsx_latest": _harvest_ckan_xlsx_latest,
     "ckan_ocds_json": _harvest_ckan_ocds_json,
     "statcan_csv_zip": _harvest_statcan_csv_zip,
+    "on_pssd_aggregate": _harvest_on_pssd_aggregate,
+    "tc_ncdb_rollup": _harvest_tc_ncdb_rollup,
     "direct_csv": _harvest_direct_csv,
     "hoc_mp_expenses": _harvest_hoc_mp_expenses,
     "ircc_tsv_rollup": _harvest_ircc_tsv_rollup,

@@ -11,10 +11,13 @@ import sys
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+from scripts.lib.openapi_spec import build_json_schemas, build_openapi_31
 SITE_ORIGIN = "https://govdata.eyeeh.ca"
 API_ORIGIN = "https://govdata-api.eyeeh.ca"
-SCRIPT_VERSION = "8"
-CSS_VERSION = "8"
+SCRIPT_VERSION = "10"
+CSS_VERSION = "10"
 
 BRAND_SVG = (
     '<svg class="brand-mark" width="44" height="28" viewBox="0 0 44 28" aria-hidden="true" focusable="false">'
@@ -315,6 +318,7 @@ def _render_viewer_section() -> str:
         "</div>"
         "</div>"
         '<div id="viewer-metrics" class="kpi-strip viewer-metrics" hidden></div>'
+        '<div id="viewer-shards" class="shard-bar" hidden aria-label="Historical shards"></div>'
         '<div id="viewer-provenance" class="provenance-box">'
         '<dl class="meta-grid">'
         '<div><dt data-en="Publisher" data-fr="Éditeur">Publisher</dt><dd id="viewer-publisher">—</dd></div>'
@@ -454,6 +458,9 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
     out["assets/data/portals.json"] = _canonical_json({"schema_version": 1, "portals": public_portals})
     out["assets/data/licenses.json"] = _canonical_json(licenses_cfg)
     out["assets/data/catalog-seed.json"] = _canonical_json(catalog_seed)
+    out["api/openapi.json"] = _canonical_json(build_openapi_31([d["dataset_id"] for d in datasets]))
+    for schema_name, schema_obj in build_json_schemas().items():
+        out[f"api/schemas/{schema_name}"] = _canonical_json(schema_obj)
 
     jur_options = ['<option value="" data-en="All jurisdictions" data-fr="Toutes les juridictions">All jurisdictions</option>']
     for j in jurisdictions:
@@ -536,8 +543,8 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         '<div class="banner-body">'
         '<span class="status-glyph" aria-hidden="true">&#9670;</span>'
         "<div>"
-        f'{_bi("Wave 6 — StatCan Scorecard Heat-Map, Québec SEAO Awards, Change & Deleted-Record Ledger", "Vague 6 — Carte thermique StatCan, contrats SEAO et registre des changements", tag="p", cls="banner-title")}'
-        f'{_bi("Live normalized datasets, SHA-256 provenance manifests, entity dossiers, and persistent deleted-record tracking on govdata-api.eyeeh.ca — zero Workers, zero cookies.", "Jeux normalisés en direct, manifestes SHA-256, dossiers d\u2019entités et suivi persistant des suppressions sur govdata-api.eyeeh.ca — sans Worker ni témoin.", tag="p", cls="banner-detail")}'
+        f'{_bi("Wave 7 — Multi-Year Historical Shards, OpenAPI 3.1, Ontario Sunshine Aggregates & NCDB", "Vague 7 — Partitions historiques, OpenAPI 3.1, salaires ON agrégés et collisions TC", tag="p", cls="banner-title")}'
+        f'{_bi("Immutable historical JSON/CSV shards, OpenAPI 3.1 & JSON Schemas, SHA-256 provenance, and persistent deleted-record tracking — zero Workers, zero cookies.", "Partitions JSON/CSV immuables, OpenAPI 3.1 et schémas JSON, provenance SHA-256 et suivi persistant des suppressions — sans Worker ni témoin.", tag="p", cls="banner-detail")}'
         "</div></div></section>"
         '<section class="hero">'
         f'{_bi("Open Canadian Government Data", "Données ouvertes des gouvernements canadiens", tag="h1", cls="page-heading")}'
@@ -883,9 +890,25 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         "# Windows PowerShell:\n"
         "# Get-FileHash .\\latest.json -Algorithm SHA256"
     )
+    duckdb_multi_example = (
+        "SELECT fiscal_year, ministry, recipient, amount_cad\n"
+        "FROM read_csv([\n"
+        f"  '{API_ORIGIN}/v1/datasets/ab-grant-payments/shards/2023-2024.csv',\n"
+        f"  '{API_ORIGIN}/v1/datasets/ab-grant-payments/shards/2024-2025.csv',\n"
+        f"  '{API_ORIGIN}/v1/datasets/ab-grant-payments/shards/2025-2026.csv',\n"
+        f"  '{API_ORIGIN}/v1/datasets/ab-grant-payments/shards/2026-2027.csv'\n"
+        "])\n"
+        "ORDER BY amount_cad DESC LIMIT 20;"
+    )
     api_body = (
         f'<h1>{_bi("Static Open-Data API & Verification Guide", "API statique et guide de vérification SHA-256")}</h1>'
         f'<p class="hero-lead">{_bi("Zero authentication, zero API keys, and zero Cloudflare Workers. Every mirrored dataset and metadata index is published statically on govdata-api.eyeeh.ca with CORS enabled for Canadian visitors.", "Sans authentification, sans clé API et sans Worker Cloudflare. Chaque jeu copié et index est publié statiquement sur govdata-api.eyeeh.ca avec CORS activé pour les visiteurs canadiens.")}</p>'
+        '<div class="banner-actions">'
+        '<a class="btn btn-primary btn-small" href="/api/openapi.json" rel="noopener noreferrer">OpenAPI 3.1 Spec (JSON)</a>'
+        '<a class="btn btn-secondary btn-small" href="/api/schemas/dataset-manifest.schema.json" rel="noopener noreferrer">Manifest Schema</a>'
+        '<a class="btn btn-secondary btn-small" href="/api/schemas/dataset-latest.schema.json" rel="noopener noreferrer">Dataset Schema</a>'
+        f'<a class="btn btn-secondary btn-small" href="{API_ORIGIN}/v1/catalog/shards-index.json" rel="noopener noreferrer">shards-index.json</a>'
+        '</div>'
         '<section class="section-block">'
         f'<h2>{_bi("Endpoint Reference", "Référence des points d\u2019accès")}</h2>'
         '<div class="table-wrap"><table class="data-table"><thead><tr>'
@@ -903,6 +926,9 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         f'<tr><td><a href="{API_ORIGIN}/v1/catalog/provincial-scorecard.json" rel="noopener noreferrer"><code>/v1/catalog/provincial-scorecard.json</code></a></td><td>JSON</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Canada + 13 P/T scorecard joining StatCan population, CSI crime index, housing starts, NHPI, 2BR rents, IRCC PR/1k, LMIA, and MP seats.", "Tableau de bord CA + 13 P/T jumelant population, IGC, mises en chantier, IPLN, loyers, RP/1 000, EIMT et sièges.")}</td></tr>'
         f'<tr><td><a href="{API_ORIGIN}/v1/catalog/deleted-records.json" rel="noopener noreferrer"><code>/v1/catalog/deleted-records.json</code></a></td><td>JSON</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Cumulative archive of upstream records removed from monitored official datasets between sync runs.", "Archive cumulative des enregistrements officiels retirés entre deux synchronisations.")}</td></tr>'
         f'<tr><td><a href="{API_ORIGIN}/v1/catalog/change-history.json" rel="noopener noreferrer"><code>/v1/catalog/change-history.json</code></a></td><td>JSON</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Record-level diff counts (added, modified, removed) across 12 monitored high-scrutiny datasets.", "Statistiques d\u2019ajouts, modifications et suppressions sur 12 jeux de données surveillés.")}</td></tr>'
+        f'<tr><td><a href="{API_ORIGIN}/v1/catalog/shards-index.json" rel="noopener noreferrer"><code>/v1/catalog/shards-index.json</code></a></td><td>JSON</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Directory of multi-year historical JSON/CSV shards, immutability flags, and SHA-256 hashes.", "Répertoire des partitions historiques JSON/CSV, indicateurs d\u2019immuabilité et SHA-256.")}</td></tr>'
+        f'<tr><td><a href="{API_ORIGIN}/v1/catalog/openapi.json" rel="noopener noreferrer"><code>/v1/catalog/openapi.json</code></a></td><td>OpenAPI 3.1</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Machine-readable OpenAPI 3.1.0 specification (also mirrored at govdata.eyeeh.ca/api/openapi.json).", "Spécification OpenAPI 3.1.0 lisible par machine.")}</td></tr>'
+        f'<tr><td><code>/v1/datasets/&lt;id&gt;/shards/&lt;year&gt;.{{json,csv}}</code></td><td>JSON / CSV</td><td><code>max-age=31536000, immutable</code></td><td>{_bi("Closed historical year/fiscal-year shards cached immutably for 1 year (open year stays mutable).", "Partitions d\u2019années closes mises en cache de façon immuable pendant 1 an.")}</td></tr>'
         f'<tr><td><code>/v1/datasets/&lt;id&gt;/manifest.json</code></td><td>JSON</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Provenance manifest: upstream URL, ETag, open licence, EN/FR attribution, and SHA-256 artifacts.", "Manifeste de provenance : URL source, ETag, licence ouverte, attribution EN/FR et empreintes SHA-256.")}</td></tr>'
         f'<tr><td><code>/v1/datasets/&lt;id&gt;/latest.json</code></td><td>JSON</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Normalized records array paired with column schema metadata.", "Tableau d\u2019enregistrements normalisés avec le schéma des colonnes.")}</td></tr>'
         f'<tr><td><code>/v1/datasets/&lt;id&gt;/latest.csv</code></td><td>CSV (UTF-8 LF)</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Direct spreadsheet and DuckDB/Pandas-ready CSV extract.", "Extraction CSV prête pour tableurs, DuckDB et Pandas.")}</td></tr>'
@@ -917,9 +943,23 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         f'<pre class="code-block"><code id="code-python">{_e(python_example)}</code></pre>'
         f'<div class="section-header-row"><h2>DuckDB SQL</h2><button type="button" class="btn btn-secondary btn-small" data-copy-target="code-duckdb" data-en="Copy" data-fr="Copier">Copy</button></div>'
         f'<pre class="code-block"><code id="code-duckdb">{_e(duckdb_example)}</code></pre>'
+        f'<div class="section-header-row"><h2>DuckDB Multi-Year Historical Shards</h2><button type="button" class="btn btn-secondary btn-small" data-copy-target="code-duckdb-shards" data-en="Copy" data-fr="Copier">Copy</button></div>'
+        f'<pre class="code-block"><code id="code-duckdb-shards">{_e(duckdb_multi_example)}</code></pre>'
         f'<div class="section-header-row"><h2>{_bi("Verify SHA-256 Checksums", "Vérifier les empreintes SHA-256")}</h2><button type="button" class="btn btn-secondary btn-small" data-copy-target="code-verify" data-en="Copy" data-fr="Copier">Copy</button></div>'
         f'<pre class="code-block"><code id="code-verify">{_e(verify_example)}</code></pre>'
         '<p id="copy-feedback" class="hint-line" aria-live="polite"></p>'
+        '</section>'
+        '<section class="card section-block" aria-labelledby="shards-dir-h">'
+        f'<div class="section-header-row"><h2 id="shards-dir-h">{_bi("Multi-Year Historical Shards Directory", "Répertoire des partitions historiques")}</h2>'
+        f'<a class="btn btn-secondary btn-small" href="{API_ORIGIN}/v1/catalog/shards-index.json" rel="noopener noreferrer">shards-index.json</a></div>'
+        '<p id="shards-summary" class="hint-line">Loading historical shards index...</p>'
+        '<div class="table-wrap"><table class="data-table"><thead><tr>'
+        f'<th scope="col">{_bi("Dataset", "Jeu")}</th>'
+        f'<th scope="col">{_bi("Partition", "Partition")}</th>'
+        f'<th scope="col">{_bi("Rows", "Lignes")}</th>'
+        f'<th scope="col">{_bi("Cache Policy", "Politique de cache")}</th>'
+        f'<th scope="col">{_bi("Downloads", "Téléchargements")}</th>'
+        '</tr></thead><tbody id="shards-tbody"></tbody></table></div>'
         '</section>'
         '<section class="card section-block">'
         f'<h2>{_bi("CORS, Caching & Access Policy", "CORS, mise en cache et politique d\u2019accès")}</h2>'
@@ -997,6 +1037,10 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         '<a class="portal-chip" href="/explore/?dataset=ca-cra-charities-financial"><span class="badge badge-jur">CA</span> CRA T3010 Financials</a>'
         '<a class="portal-chip" href="/explore/?dataset=ab-grant-payments"><span class="badge badge-jur">AB</span> Alberta Grants</a>'
         '<a class="portal-chip" href="/explore/?dataset=bc-public-accounts"><span class="badge badge-jur">BC</span> BC Public Accounts</a>'
+        '<a class="portal-chip" href="/explore/?dataset=qc-seao-contracts"><span class="badge badge-jur">QC</span> SEAO Awards (OCDS)</a>'
+        '<a class="portal-chip" href="/explore/?dataset=on-public-sector-salary"><span class="badge badge-jur">ON</span> Sunshine List (Agg.)</a>'
+        '<a class="portal-chip" href="/explore/?dataset=ca-contracts-department-agg"><span class="badge badge-jur">CA</span> Federal Dept Contracts</a>'
+        '<a class="portal-chip" href="/explore/?dataset=ca-tc-collisions"><span class="badge badge-jur">CA</span> Transport Canada NCDB</a>'
         '<a class="portal-chip" href="/explore/?dataset=ca-osfi-frfi"><span class="badge badge-jur">CA</span> OSFI Banks &amp; Insurers</a>'
         '<a class="portal-chip" href="/explore/?dataset=ca-boc-rpaa-psp"><span class="badge badge-jur">CA</span> BoC RPAA PSPs</a>'
         '<a class="portal-chip" href="/explore/?dataset=ca-cra-charities"><span class="badge badge-jur">CA</span> CRA Charities</a>'
@@ -1555,6 +1599,9 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         f"- Provincial Scorecard JSON: {API_ORIGIN}/v1/catalog/provincial-scorecard.json\n"
         f"- Deleted Records Archive JSON: {API_ORIGIN}/v1/catalog/deleted-records.json\n"
         f"- Change History JSON: {API_ORIGIN}/v1/catalog/change-history.json\n"
+        f"- Shards Index JSON: {API_ORIGIN}/v1/catalog/shards-index.json\n"
+        f"- OpenAPI 3.1 Spec: {SITE_ORIGIN}/api/openapi.json\n"
+        f"- OpenAPI 3.1 Spec (R2): {API_ORIGIN}/v1/catalog/openapi.json\n"
         f"- Cross-Canada Comparison: {SITE_ORIGIN}/compare/\n"
         f"- API & SHA-256 Guide: {SITE_ORIGIN}/api/\n"
         f"- Official Portals Directory: {SITE_ORIGIN}/portals/\n"
@@ -1594,6 +1641,10 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         f"  Cache-Control: {cache_mut}\n\n"
         "/api/*\n  ! Cache-Control\n"
         f"  Cache-Control: {cache_mut}\n\n"
+        "/api/openapi.json\n  Content-Type: application/json; charset=utf-8\n  ! Cache-Control\n"
+        "  Cache-Control: public, max-age=3600, stale-while-revalidate=86400, stale-if-error=86400\n\n"
+        "/api/schemas/*\n  Content-Type: application/json; charset=utf-8\n  ! Cache-Control\n"
+        "  Cache-Control: public, max-age=3600, stale-while-revalidate=86400, stale-if-error=86400\n\n"
         "/explore/*\n  ! Cache-Control\n"
         f"  Cache-Control: {cache_mut}\n\n"
         "/insights/*\n  ! Cache-Control\n"

@@ -39,7 +39,9 @@ REQUIRED_ROOT_FILES = (
     "scripts/lib/harvesters.py",
     "scripts/lib/intelligence.py",
     "scripts/lib/normalize.py",
+    "scripts/lib/openapi_spec.py",
     "scripts/lib/r2_publish.py",
+    "scripts/lib/shards.py",
     "scripts/sync_datasets.py",
     "scripts/sync_catalog.py",
     "scripts/build_site.py",
@@ -361,6 +363,14 @@ def verify_repo(repo_root: Path) -> str:
         expected_locs.add(loc)
     if locs != expected_locs:
         raise AssertionError(f"sitemap.xml mismatch: extra={locs - expected_locs}, missing={expected_locs - locs}")
+
+    # 7b. OpenAPI 3.1.0 & JSON Schema check
+    openapi_path = site_dir / "api" / "openapi.json"
+    if not openapi_path.is_file():
+        raise AssertionError("Missing site/api/openapi.json")
+    oa_obj = _load_json(openapi_path)
+    if oa_obj.get("openapi") != "3.1.0" or not oa_obj.get("paths"):
+        raise AssertionError("Invalid OpenAPI 3.1.0 spec in site/api/openapi.json")
 
     # 8. Workflows full-SHA pin check
     for wf in sorted((repo_root / ".github" / "workflows").glob("*.yml")):

@@ -76,6 +76,29 @@ class R2PublishTests(unittest.TestCase):
             with self.assertRaises(PublishLimitError):
                 publish_directory(stage, manifest_path, daily_put_cap=1, uploader=lambda *a: None)
 
+    def test_immutable_cache_control_for_closed_shards(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            stage = root / "stage"
+            shard_dir = stage / "v1" / "datasets" / "ab-grant-payments" / "shards"
+            shard_dir.mkdir(parents=True)
+            (shard_dir / "2024-2025.json").write_bytes(b"{}")
+            (shard_dir / "2026-2027.json").write_bytes(b"{}")
+            (stage / "v1" / "datasets" / "ab-grant-payments" / "latest.json").write_bytes(b"{}")
+            manifest_path = root / "r2-manifest.json"
+            self._init_manifest(manifest_path)
+
+            seen_cc: dict[str, str] = {}
+
+            def fake_put(bucket: str, key: str, fp: Path, ct: str, cc: str) -> None:
+                seen_cc[key] = cc
+
+            imm_cc = "public, max-age=31536000, immutable"
+            publish_directory(stage, manifest_path, immutable_cache_control=imm_cc, uploader=fake_put)
+            self.assertEqual(seen_cc["v1/datasets/ab-grant-payments/shards/2024-2025.json"], imm_cc)
+            self.assertNotEqual(seen_cc["v1/datasets/ab-grant-payments/shards/2026-2027.json"], imm_cc)
+            self.assertNotEqual(seen_cc["v1/datasets/ab-grant-payments/latest.json"], imm_cc)
+
 
 if __name__ == "__main__":
     unittest.main()

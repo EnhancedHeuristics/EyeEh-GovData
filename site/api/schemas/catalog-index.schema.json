@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://govdata.eyeeh.ca/api/schemas/catalog-index.schema.json",
+  "title": "EyeEh GovData Master Catalog Index",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "api_origin",
+    "generated_at",
+    "counts",
+    "datasets"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "api_origin": {
+      "type": "string",
+      "format": "uri"
+    },
+    "site_origin": {
+      "type": "string",
+      "format": "uri"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "counts": {
+      "type": "object",
+      "properties": {
+        "total": {
+          "type": "integer"
+        },
+        "mirrored_live": {
+          "type": "integer"
+        },
+        "total_records": {
+          "type": "integer"
+        }
+      }
+    },
+    "datasets": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}

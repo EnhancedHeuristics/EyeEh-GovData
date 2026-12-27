@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "70 curated Tier-1 mirrored dataset specifications (42 row-level official tables + 28 cross-Canada catalog indexes) covering all 6 domains, 14 jurisdictions (CA + BC-NU), and 8 major cities.",
+  "description": "71 curated Tier-1 mirrored dataset specifications (44 row-level official tables + 27 cross-Canada catalog indexes) covering all 6 domains, 14 jurisdictions (CA + BC-NU), and 8 major cities.",
   "datasets": [
     {
       "dataset_id": "ca-proactive-contracts",
@@ -74,20 +74,20 @@
       "portal_id": "on-data-catalogue",
       "license_id": "OGL-Ontario-1.0",
       "cadence": "monthly",
-      "harvester": "ckan_search",
-      "max_records": 100,
+      "harvester": "on_pssd_aggregate",
+      "max_records": 250,
       "max_bytes": 26214400,
-      "upstream_url": "https://data.ontario.ca/api/3/action/package_search?q=public+sector+salary+disclosure&rows=25",
+      "upstream_url": "https://data.ontario.ca/api/3/action/package_search?q=public+sector+salary+disclosure&rows=100",
       "portal_page_url": "https://data.ontario.ca/dataset/public-sector-salary-disclosure",
       "allowed_hosts": [
         "data.ontario.ca"
       ],
       "title_en": "Ontario Public Sector Salary Disclosure (Aggregate)",
       "title_fr": "Divulgation des traitements du secteur public de l'Ontario (agrégé)",
-      "summary_en": "Annual sector-level and employer-level summary extracts of Ontario Public Sector Salary Disclosure releases.",
-      "summary_fr": "Résumés annuels par secteur et employeur des divulgations salariales publiques de l'Ontario.",
+      "summary_en": "PII-free employer and sector totals, averages, and maximums aggregated from Ontario Public Sector Salary Disclosure CSVs (zero individual names mirrored).",
+      "summary_fr": "Totaux, moyennes et maximums par employeur et secteur tirés des divulgations salariales de l'Ontario (aucun nom individuel copié).",
       "status": "active",
-      "data_kind": "catalog_index"
+      "data_kind": "row_level"
     },
     {
       "dataset_id": "bc-spending-catalogue",
@@ -1876,7 +1876,7 @@
       "cadence": "monthly",
       "harvester": "ckan_datastore",
       "data_kind": "row_level",
-      "max_records": 300,
+      "max_records": 700,
       "fetch_limit": 700,
       "max_bytes": 5242880,
       "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=Proactive+Disclosure+-+Contracts&rows=2",
@@ -1908,6 +1908,30 @@
       "title_fr": "Totaux annuels des contrats et cartes d'achat par ministère",
       "summary_en": "Multi-year federal department rollup of goods, services, construction contracts under $10K, and acquisition card spending.",
       "summary_fr": "Cumul pluriannuel par ministère fédéral des contrats de biens, services, construction et cartes d'achat.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "ca-tc-collisions",
+      "domain": "health-environment",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-open-canada",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "monthly",
+      "harvester": "tc_ncdb_rollup",
+      "data_kind": "row_level",
+      "max_records": 400,
+      "max_bytes": 26214400,
+      "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=title:%22National+Collision+Database%22&rows=1",
+      "portal_page_url": "https://open.canada.ca/en/open-data",
+      "allowed_hosts": [
+        "open.canada.ca",
+        "opencanada.blob.core.windows.net"
+      ],
+      "title_en": "Transport Canada National Collision Database (NCDB Rollup)",
+      "title_fr": "Base nationale de données sur les collisions (Transports Canada)",
+      "summary_en": "PII-free rollup of all ~204k latest-year Transport Canada NCDB collision records aggregated by month, severity, and weather condition.",
+      "summary_fr": "Regroupement sans renseignements personnels de ~204 000 dossiers de collisions de Transports Canada par mois, gravité et météo.",
       "status": "active"
     }
   ]

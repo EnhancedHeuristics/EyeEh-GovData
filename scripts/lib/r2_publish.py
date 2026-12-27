@@ -83,11 +83,30 @@ def save_manifest(path: Path, manifest: dict[str, Any]) -> None:
     path.write_bytes(text.encode("utf-8"))
 
 
+def _cache_control_for_key(
+    key: str,
+    mutable_cc: str,
+    immutable_cc: str | None,
+    current_year: int | None = None,
+) -> str:
+    """Use immutable long-lived Cache-Control for closed historical shards (zero s-maxage)."""
+    if not immutable_cc or "/shards/" not in key:
+        return mutable_cc
+    yr = current_year if current_year is not None else datetime.now(timezone.utc).year
+    name = key.rsplit("/", 1)[-1]
+    stem = name.split(".", 1)[0]
+    # Active/open year or FY (e.g., "2026" or "2026-2027") stays mutable; closed years are immutable
+    if stem.startswith(str(yr)):
+        return mutable_cc
+    return immutable_cc
+
+
 def publish_directory(
     stage_dir: Path,
     manifest_path: Path,
     *,
     cache_control: str = DEFAULT_MUTABLE_CC,
+    immutable_cache_control: str | None = None,
     daily_put_cap: int = DEFAULT_DAILY_PUT_CAP,
     dry_run: bool = False,
     uploader: Callable[[str, str, Path, str, str], None] | None = None,
@@ -132,7 +151,8 @@ def publish_directory(
 
     if not dry_run:
         for key, file_path, data, ct, digest in staged:
-            put_fn(bucket, key, file_path, ct, cache_control)
+            cc = _cache_control_for_key(key, cache_control, immutable_cache_control)
+            put_fn(bucket, key, file_path, ct, cc)
             objects[key] = {
                 "bytes": len(data),
                 "content_type": ct,

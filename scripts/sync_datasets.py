@@ -19,6 +19,7 @@ from scripts.lib.harvesters import harvest_dataset, records_to_csv_bytes
 from scripts.lib.intelligence import generate_intelligence_artifacts
 from scripts.lib.normalize import build_provenance_manifest, canonical_json_bytes, sha256_hex
 from scripts.lib.r2_publish import publish_directory
+from scripts.lib.shards import build_all_shards
 
 API_ORIGIN = "https://govdata-api.eyeeh.ca"
 SITE_ORIGIN = "https://govdata.eyeeh.ca"
@@ -156,6 +157,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--publish-r2", action="store_true", help="Upload staged output to R2 with SHA-256 delta gating.")
     parser.add_argument("--publish-only", action="store_true", help="Skip harvesting and publish existing --out-dir.")
     parser.add_argument("--rebuild-intelligence", action="store_true", help="Rebuild catalog/intelligence JSONs from existing staged datasets.")
+    parser.add_argument("--with-historical-shards", action="store_true", help="Fetch missing closed historical shards (e.g., Alberta grant FY CSVs).")
     parser.add_argument("--dry-run", action="store_true", help="Do not perform actual R2 PUT uploads.")
     args = parser.parse_args(argv)
 
@@ -253,12 +255,26 @@ def main(argv: list[str] | None = None) -> int:
 
         catalog_items = _write_catalog_and_feed(out_dir, datasets_cfg, licenses_by_id, now_iso)
         intel_sizes = generate_intelligence_artifacts(out_dir, catalog_items, now_iso, prev_catalog=prev_catalog, allow_remote_seed=True)
+        shard_stats = build_all_shards(
+            out_dir,
+            now_iso,
+            dataset_ids=[d["dataset_id"] for d in datasets_cfg],
+            fetch_ab_history=args.with_historical_shards,
+        )
         print(f"sync_datasets summary: succeeded={succeeded} failed={failures}")
         print("intelligence artifacts: " + ", ".join(f"{k}={v}B" for k, v in intel_sizes.items()))
+        print(f"shards/openapi: total_shards={shard_stats['total_shards']} shards-index={shard_stats['shards-index.json']}B openapi={shard_stats['openapi.json']}B")
     elif args.rebuild_intelligence:
         catalog_items = _write_catalog_and_feed(out_dir, datasets_cfg, licenses_by_id, now_iso)
         intel_sizes = generate_intelligence_artifacts(out_dir, catalog_items, now_iso, prev_catalog=prev_catalog, allow_remote_seed=True)
+        shard_stats = build_all_shards(
+            out_dir,
+            now_iso,
+            dataset_ids=[d["dataset_id"] for d in datasets_cfg],
+            fetch_ab_history=args.with_historical_shards,
+        )
         print("intelligence rebuilt: " + ", ".join(f"{k}={v}B" for k, v in intel_sizes.items()))
+        print(f"shards/openapi: total_shards={shard_stats['total_shards']} shards-index={shard_stats['shards-index.json']}B openapi={shard_stats['openapi.json']}B")
 
     if args.publish_r2:
         edge_cfg = _load_json(REPO_ROOT / "config" / "edge-plan.json")
@@ -266,6 +282,7 @@ def main(argv: list[str] | None = None) -> int:
             out_dir,
             REPO_ROOT / "state" / "r2-manifest.json",
             cache_control=edge_cfg["cache_control_mutable"],
+            immutable_cache_control=edge_cfg["cache_control_immutable_shard"],
             dry_run=args.dry_run,
         )
         mode = "DRY-RUN" if args.dry_run else "UPLOADED"

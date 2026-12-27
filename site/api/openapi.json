@@ -1,0 +1,613 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "EyeEh GovData Static Open-Data API",
+    "version": "1.0.0",
+    "summary": "Free, unauthenticated, zero-Worker Canadian open government data mirror with SHA-256 provenance.",
+    "license": {
+      "name": "Apache-2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "contact": {
+      "email": "security@titanhold.ca",
+      "url": "https://github.com/TitanHold/EyeEh-GovData"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://govdata-api.eyeeh.ca",
+      "description": "Static R2 Custom Domain (Canada-only WAF policy, GET/HEAD/OPTIONS, CORS *)."
+    }
+  ],
+  "paths": {
+    "/v1/catalog/index.json": {
+      "get": {
+        "summary": "Master dataset catalog with record counts, licences, and SHA-256 digests.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/catalog/federated-portals.json": {
+      "get": {
+        "summary": "Live sampled catalog records from official Canadian open-data portals.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/catalog/parliament-dossiers.json": {
+      "get": {
+        "summary": "Joined sitting MPs, quarterly expenses, party seats, bills, and recorded votes.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/catalog/immigration-summary.json": {
+      "get": {
+        "summary": "Annual IRCC PR, study permit, IMP work permit, asylum trends, and ESDC LMIA rollups.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/catalog/provincial-scorecard.json": {
+      "get": {
+        "summary": "Canada + 13 P/T scorecard joining StatCan population, CSI, housing, rents, PR/1k, LMIA, and MPs.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/catalog/search-index.json": {
+      "get": {
+        "summary": "Compact client-side search index across datasets, MPs, bills, LMIA employers, recipients, and charities.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/catalog/audit-flags.json": {
+      "get": {
+        "summary": "Automated change checks, MP spending outliers, top government-funded charities, and freshness flags.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/catalog/deleted-records.json": {
+      "get": {
+        "summary": "Cumulative archive of upstream records removed from monitored datasets between sync runs.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/catalog/change-history.json": {
+      "get": {
+        "summary": "Record-level diff counts across 12 monitored high-scrutiny datasets.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/catalog/shards-index.json": {
+      "get": {
+        "summary": "Directory of multi-year historical JSON/CSV shards with immutability flags and SHA-256 hashes.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/catalog/openapi.json": {
+      "get": {
+        "summary": "OpenAPI 3.1.0 specification served directly from the static R2 API origin.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/datasets/{dataset_id}/manifest.json": {
+      "get": {
+        "summary": "Dataset provenance manifest with licence, attribution, and SHA-256 checksums.",
+        "parameters": [
+          {
+            "name": "dataset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            },
+            "description": "Dataset identifier (71 curated datasets)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/datasets/{dataset_id}/latest.json": {
+      "get": {
+        "summary": "Latest normalized JSON extract for a dataset.",
+        "parameters": [
+          {
+            "name": "dataset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            },
+            "description": "Dataset identifier (71 curated datasets)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/datasets/{dataset_id}/latest.csv": {
+      "get": {
+        "summary": "Latest BOM-free UTF-8 LF CSV extract (DuckDB/Pandas ready).",
+        "parameters": [
+          {
+            "name": "dataset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            },
+            "description": "Dataset identifier (71 curated datasets)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CSV extract",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/datasets/{dataset_id}/shards/{partition}.json": {
+      "get": {
+        "summary": "Partitioned historical JSON shard (closed years cached immutable for 1 year).",
+        "parameters": [
+          {
+            "name": "dataset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            },
+            "description": "Dataset identifier (71 curated datasets)."
+          },
+          {
+            "name": "partition",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "2024-2025"
+            },
+            "description": "Historical year (YYYY) or fiscal year (YYYY-YYYY) shard identifier."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/datasets/{dataset_id}/shards/{partition}.csv": {
+      "get": {
+        "summary": "Partitioned historical CSV shard (closed years cached immutable for 1 year).",
+        "parameters": [
+          {
+            "name": "dataset_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            },
+            "description": "Dataset identifier (71 curated datasets)."
+          },
+          {
+            "name": "partition",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "2024-2025"
+            },
+            "description": "Historical year (YYYY) or fiscal year (YYYY-YYYY) shard identifier."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CSV shard",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/feeds/updates.xml": {
+      "get": {
+        "summary": "Atom 1.0 feed announcing mirrored dataset updates.",
+        "responses": {
+          "200": {
+            "description": "Atom XML feed",
+            "content": {
+              "application/atom+xml": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "DatasetManifest": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://govdata.eyeeh.ca/api/schemas/dataset-manifest.schema.json",
+        "title": "EyeEh GovData Provenance Manifest",
+        "type": "object",
+        "required": [
+          "schema_version",
+          "dataset_id",
+          "domain",
+          "tier",
+          "jurisdiction",
+          "license_id",
+          "record_count",
+          "mirrored_at",
+          "artifacts"
+        ],
+        "properties": {
+          "schema_version": {
+            "type": "integer",
+            "const": 1
+          },
+          "dataset_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "federal",
+              "provincial",
+              "territorial",
+              "regional",
+              "municipal"
+            ]
+          },
+          "jurisdiction": {
+            "type": "string"
+          },
+          "title_en": {
+            "type": "string"
+          },
+          "title_fr": {
+            "type": "string"
+          },
+          "publisher_en": {
+            "type": "string"
+          },
+          "publisher_fr": {
+            "type": "string"
+          },
+          "license_id": {
+            "type": "string"
+          },
+          "license_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "upstream_portal_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "mirrored_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "record_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "type"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "string",
+                    "number"
+                  ]
+                }
+              }
+            }
+          },
+          "artifacts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "format",
+                "path",
+                "bytes",
+                "sha256"
+              ],
+              "properties": {
+                "format": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "DatasetLatest": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://govdata.eyeeh.ca/api/schemas/dataset-latest.schema.json",
+        "title": "EyeEh GovData Normalized Dataset Extract",
+        "type": "object",
+        "required": [
+          "schema_version",
+          "dataset_id",
+          "record_count",
+          "fields",
+          "records"
+        ],
+        "properties": {
+          "schema_version": {
+            "type": "integer",
+            "const": 1
+          },
+          "dataset_id": {
+            "type": "string"
+          },
+          "partition": {
+            "type": "string"
+          },
+          "mirrored_at": {
+            "type": "string"
+          },
+          "record_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "fields": {
+            "type": "array"
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "CatalogIndex": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://govdata.eyeeh.ca/api/schemas/catalog-index.schema.json",
+        "title": "EyeEh GovData Master Catalog Index",
+        "type": "object",
+        "required": [
+          "schema_version",
+          "api_origin",
+          "generated_at",
+          "counts",
+          "datasets"
+        ],
+        "properties": {
+          "schema_version": {
+            "type": "integer",
+            "const": 1
+          },
+          "api_origin": {
+            "type": "string",
+            "format": "uri"
+          },
+          "site_origin": {
+            "type": "string",
+            "format": "uri"
+          },
+          "generated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "counts": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer"
+              },
+              "mirrored_live": {
+                "type": "integer"
+              },
+              "total_records": {
+                "type": "integer"
+              }
+            }
+          },
+          "datasets": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    }
+  }
+}

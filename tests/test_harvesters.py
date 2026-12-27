@@ -392,6 +392,50 @@ class HarvestersTests(unittest.TestCase):
         self.assertEqual(r_ocds.records[0]["supplier"], "Entreprise B")
         self.assertEqual(r_ocds.records[0]["amount_cad"], 120000.0)
 
+    def test_wave7_harvesters(self) -> None:
+        # 1. on_pssd_aggregate — strictly zero individual names/job titles (G8)
+        pssd_pkg = {"result": {"results": [{
+            "title": "Public sector salary disclosure 2020",
+            "resources": [{"format": "CSV", "url": "https://data.ontario.ca/en-2020-pssd-compendium.csv"}],
+        }]}}
+        pssd_csv = (
+            "Sector,Last name,First name,Salary,Benefits,Employer,Job title,Year\n"
+            "Colleges,Smith,Alice,\"$120,000.00\",$100.00,Test College,Professor,2020\n"
+            "Colleges,Jones,Bob,\"$140,000.00\",$200.00,Test College,Dean,2020\n"
+            "Hospitals,Lee,Sam,\"$110,000.00\",$50.00,City Hospital,Nurse,2020\n"
+        ).encode("utf-8")
+        r_pssd = harvest_dataset(
+            _spec("on_pssd_aggregate", "https://data.ontario.ca/api/3/action/package_search?q=salary", "data.ontario.ca"),
+            opener=_FakeOpener([json.dumps(pssd_pkg).encode("utf-8"), pssd_csv]),  # type: ignore[arg-type]
+        )
+        self.assertEqual(len(r_pssd.records), 2)
+        self.assertEqual(r_pssd.records[0]["employer"], "Test College")
+        self.assertEqual(r_pssd.records[0]["disclosed_count"], 2)
+        self.assertEqual(r_pssd.records[0]["total_salary_cad"], 260000.0)
+        self.assertEqual(r_pssd.records[0]["max_salary_cad"], 140000.0)
+        self.assertNotIn("Smith", json.dumps(r_pssd.records))
+        self.assertNotIn("Professor", json.dumps(r_pssd.records))
+
+        # 2. tc_ncdb_rollup — distinct case IDs & fatal injury counts
+        ncdb_pkg = {"result": {"results": [{"resources": [
+            {"format": "CSV", "name": "National Collision Database (2021)", "url": "https://open.canada.ca/ncdb_2021.csv"}
+        ]}]}}
+        ncdb_csv = (
+            "C_ANNEE,C_MOIS,C_GRAVITE,C_METEO,P_ISEV,C_CAS\n"
+            "2021,01,1,4,3,C001\n"
+            "2021,01,1,4,2,C001\n"
+            "2021,01,2,1,2,C002\n"
+        ).encode("utf-8")
+        r_ncdb = harvest_dataset(
+            _spec("tc_ncdb_rollup", "https://open.canada.ca/data/api/3/action/package_search?q=ncdb", "open.canada.ca"),
+            opener=_FakeOpener([json.dumps(ncdb_pkg).encode("utf-8"), ncdb_csv]),  # type: ignore[arg-type]
+        )
+        fatal_row = next(x for x in r_ncdb.records if x["severity"] == "Fatal")
+        self.assertEqual(fatal_row["weather"], "Snow")
+        self.assertEqual(fatal_row["collisions"], 1)
+        self.assertEqual(fatal_row["persons_involved"], 2)
+        self.assertEqual(fatal_row["fatal_injuries"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

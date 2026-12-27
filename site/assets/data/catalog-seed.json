@@ -6,7 +6,7 @@
     "domains": 6,
     "jurisdictions": 14,
     "portals": 30,
-    "datasets": 70,
+    "datasets": 71,
     "licenses": 25
   },
   "domains": [
@@ -1003,12 +1003,12 @@
       "portal_id": "on-data-catalogue",
       "license_id": "OGL-Ontario-1.0",
       "cadence": "monthly",
-      "data_kind": "catalog_index",
+      "data_kind": "row_level",
       "portal_page_url": "https://data.ontario.ca/dataset/public-sector-salary-disclosure",
       "title_en": "Ontario Public Sector Salary Disclosure (Aggregate)",
       "title_fr": "Divulgation des traitements du secteur public de l'Ontario (agrégé)",
-      "summary_en": "Annual sector-level and employer-level summary extracts of Ontario Public Sector Salary Disclosure releases.",
-      "summary_fr": "Résumés annuels par secteur et employeur des divulgations salariales publiques de l'Ontario.",
+      "summary_en": "PII-free employer and sector totals, averages, and maximums aggregated from Ontario Public Sector Salary Disclosure CSVs (zero individual names mirrored).",
+      "summary_fr": "Totaux, moyennes et maximums par employeur et secteur tirés des divulgations salariales de l'Ontario (aucun nom individuel copié).",
       "status": "active"
     },
     {
@@ -2081,6 +2081,22 @@
       "title_fr": "Totaux annuels des contrats et cartes d'achat par ministère",
       "summary_en": "Multi-year federal department rollup of goods, services, construction contracts under $10K, and acquisition card spending.",
       "summary_fr": "Cumul pluriannuel par ministère fédéral des contrats de biens, services, construction et cartes d'achat.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "ca-tc-collisions",
+      "domain": "health-environment",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-open-canada",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "monthly",
+      "data_kind": "row_level",
+      "portal_page_url": "https://open.canada.ca/en/open-data",
+      "title_en": "Transport Canada National Collision Database (NCDB Rollup)",
+      "title_fr": "Base nationale de données sur les collisions (Transports Canada)",
+      "summary_en": "PII-free rollup of all ~204k latest-year Transport Canada NCDB collision records aggregated by month, severity, and weather condition.",
+      "summary_fr": "Regroupement sans renseignements personnels de ~204 000 dossiers de collisions de Transports Canada par mois, gravité et météo.",
       "status": "active"
     }
   ]

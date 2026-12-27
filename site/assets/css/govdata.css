@@ -1209,3 +1209,35 @@ h3 {
   :root:not([data-theme="light"]) .heat-4 { background: #9a3412; border-color: #fb923c; color: #ffedd5; }
   :root:not([data-theme="light"]) .heat-5 { background: #7f1d1d; border-color: #f87171; color: #fee2e2; }
 }
+
+/* Wave 7: Viewer Historical Shard Switcher */
+.shard-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.85rem;
+}
+
+.shard-btn {
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.shard-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.shard-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}

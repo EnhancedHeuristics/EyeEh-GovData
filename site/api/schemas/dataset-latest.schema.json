@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://govdata.eyeeh.ca/api/schemas/dataset-latest.schema.json",
+  "title": "EyeEh GovData Normalized Dataset Extract",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "record_count",
+    "fields",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "dataset_id": {
+      "type": "string"
+    },
+    "partition": {
+      "type": "string"
+    },
+    "mirrored_at": {
+      "type": "string"
+    },
+    "record_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "fields": {
+      "type": "array"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}

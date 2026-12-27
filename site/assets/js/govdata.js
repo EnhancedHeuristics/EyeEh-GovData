@@ -9,6 +9,46 @@
   var langListeners = [];
   var catalogPromise = null;
   var searchIndexPromise = null;
+  var shardsIndexPromise = null;
+
+  function fetchShardsIndex() {
+    if (!shardsIndexPromise) {
+      shardsIndexPromise = window
+        .fetch(API_ORIGIN + "/v1/catalog/shards-index.json", { method: "GET" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; });
+    }
+    return shardsIndexPromise;
+  }
+
+  function shortenCityLabel(city) {
+    var s = String(city || "");
+    if (s.indexOf("Ottawa-Gatineau") === 0) {
+      return s.toLowerCase().indexOf("quebec part") !== -1 ? "Ottawa-Gatineau, QC" : "Ottawa-Gatineau, ON";
+    }
+    var map = [
+      [", British Columbia", ", BC"],
+      [", Alberta", ", AB"],
+      [", Saskatchewan", ", SK"],
+      [", Manitoba", ", MB"],
+      [", Ontario", ", ON"],
+      [", Quebec", ", QC"],
+      [", Québec", ", QC"],
+      [", New Brunswick", ", NB"],
+      [", Nova Scotia", ", NS"],
+      [", Prince Edward Island", ", PE"],
+      [", Newfoundland and Labrador", ", NL"],
+      [", Yukon", ", YT"],
+      [", Northwest Territories", ", NT"],
+      [", Nunavut", ", NU"]
+    ];
+    for (var i = 0; i < map.length; i += 1) {
+      if (s.slice(-map[i][0].length) === map[i][0]) {
+        return s.slice(0, s.length - map[i][0].length) + map[i][1];
+      }
+    }
+    return s;
+  }
 
   function readPref(key, fallback) {
     try {
@@ -620,6 +660,7 @@
     var summaryEl = document.getElementById("viewer-summary");
     var badgesEl = document.getElementById("viewer-badges");
     var metricsEl = document.getElementById("viewer-metrics");
+    var shardsBar = document.getElementById("viewer-shards");
     var closeBtn = document.getElementById("viewer-close");
     var pubEl = document.getElementById("viewer-publisher");
     var mirEl = document.getElementById("viewer-mirrored");
@@ -819,6 +860,65 @@
           renderMetrics(metricsEl, state.records, state.fields);
           renderChart(chartWrap, chartHost, chartTitle, state.records, state.fields, "");
           renderRows();
+
+          if (shardsBar) {
+            clearNode(shardsBar);
+            shardsBar.hidden = true;
+            fetchShardsIndex().then(function (si) {
+              if (!si || !Array.isArray(si.datasets) || state.datasetId !== datasetId) return;
+              var match = null;
+              for (var s = 0; s < si.datasets.length; s += 1) {
+                if (si.datasets[s].dataset_id === datasetId) { match = si.datasets[s]; break; }
+              }
+              if (!match || !Array.isArray(match.shards) || !match.shards.length) return;
+              var lbl = document.createElement("span");
+              lbl.className = "sha-label";
+              lbl.textContent = "Shards:";
+              shardsBar.appendChild(lbl);
+
+              function makeShardBtn(text, isActive, jsonUrl, csvUrl, labelSuffix) {
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "shard-btn";
+                btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+                btn.textContent = text;
+                btn.addEventListener("click", function () {
+                  var allB = shardsBar.querySelectorAll(".shard-btn");
+                  for (var bi = 0; bi < allB.length; bi += 1) allB[bi].setAttribute("aria-pressed", "false");
+                  btn.setAttribute("aria-pressed", "true");
+                  statusEl.textContent = "Loading " + labelSuffix + "...";
+                  dlJson.href = jsonUrl;
+                  dlCsv.href = csvUrl;
+                  dlJson.textContent = jsonUrl.split("/").pop() || "latest.json";
+                  dlCsv.textContent = csvUrl.split("/").pop() || "latest.csv";
+                  window.fetch(jsonUrl).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function (shData) {
+                    state.fields = Array.isArray(shData.fields) ? shData.fields : state.fields;
+                    state.records = Array.isArray(shData.records) ? shData.records : [];
+                    state.page = 1;
+                    renderMetrics(metricsEl, state.records, state.fields);
+                    renderChart(chartWrap, chartHost, chartTitle, state.records, state.fields, "");
+                    renderRows();
+                  }).catch(function () {
+                    statusEl.textContent = "Failed to load shard " + labelSuffix + ".";
+                  });
+                });
+                shardsBar.appendChild(btn);
+              }
+
+              makeShardBtn("Latest", true, baseUrl + "/latest.json", baseUrl + "/latest.csv", "latest.json");
+              for (var p = 0; p < match.shards.length; p += 1) {
+                var sh = match.shards[p];
+                makeShardBtn(
+                  sh.partition + " (" + sh.record_count + ")",
+                  false,
+                  sh.json_url,
+                  sh.csv_url,
+                  "shard " + sh.partition
+                );
+              }
+              shardsBar.hidden = false;
+            });
+          }
         })
         .catch(function (err) {
           titleEl.textContent = datasetId + " — Mirror Not Yet Available";
@@ -2025,12 +2125,69 @@
         renderSvgBarChart(
           document.getElementById("ins-rent-chart"),
           rentCities.map(function (c) {
-            return { label: c.city, value: Number(c.rent_cad || 0), display: "$" + Number(c.rent_cad || 0).toLocaleString("en-CA") + "/mo" };
+            return { label: shortenCityLabel(c.city), value: Number(c.rent_cad || 0), display: "$" + Number(c.rent_cad || 0).toLocaleString("en-CA") + "/mo" };
           }),
           30
         );
       })
       .catch(function () { /* ignore offline */ });
+  }
+
+  function hydrateShardsDirectory() {
+    var tbody = document.getElementById("shards-tbody");
+    var sumEl = document.getElementById("shards-summary");
+    if (!tbody) return;
+    fetchShardsIndex().then(function (data) {
+      if (!data || !Array.isArray(data.datasets)) return;
+      var s = data.summary || {};
+      if (sumEl) {
+        sumEl.textContent =
+          (s.sharded_datasets || 0) + " sharded datasets · " +
+          (s.total_shards || 0) + " total partitions (" +
+          (s.immutable_shards || 0) + " immutable closed years).";
+      }
+      clearNode(tbody);
+      for (var i = 0; i < data.datasets.length; i += 1) {
+        var ds = data.datasets[i];
+        var list = Array.isArray(ds.shards) ? ds.shards : [];
+        for (var j = 0; j < list.length; j += 1) {
+          var sh = list[j];
+          var tr = document.createElement("tr");
+          var tdDs = document.createElement("td");
+          var aDs = document.createElement("a");
+          aDs.href = "/explore/?dataset=" + ds.dataset_id;
+          aDs.textContent = ds.dataset_id;
+          tdDs.appendChild(aDs);
+          var tdP = document.createElement("td");
+          tdP.textContent = sh.partition;
+          var tdR = document.createElement("td");
+          tdR.textContent = String(sh.record_count || 0);
+          var tdC = document.createElement("td");
+          var badge = document.createElement("span");
+          badge.className = sh.immutable ? "badge badge-live" : "badge badge-tier";
+          badge.textContent = sh.immutable ? "immutable (1y)" : "mutable (5m)";
+          tdC.appendChild(badge);
+          var tdDl = document.createElement("td");
+          var aj = document.createElement("a");
+          aj.href = sh.json_url;
+          aj.rel = "noopener noreferrer";
+          aj.textContent = "JSON";
+          var ac = document.createElement("a");
+          ac.href = sh.csv_url;
+          ac.rel = "noopener noreferrer";
+          ac.textContent = "CSV";
+          tdDl.appendChild(aj);
+          tdDl.appendChild(document.createTextNode(" · "));
+          tdDl.appendChild(ac);
+          tr.appendChild(tdDs);
+          tr.appendChild(tdP);
+          tr.appendChild(tdR);
+          tr.appendChild(tdC);
+          tr.appendChild(tdDl);
+          tbody.appendChild(tr);
+        }
+      }
+    });
   }
 
   applyTheme(readPref(THEME_KEY, "system"));
@@ -2049,5 +2206,6 @@
   hydrateImmigration();
   hydrateCompareScorecard();
   hydrateChanges();
+  hydrateShardsDirectory();
   hydrateInsights();
 })();

@@ -4,34 +4,34 @@
   "hard_limit_bytes": 9126805504,
   "objects": {
     "feeds/updates.xml": {
-      "bytes": 36561,
+      "bytes": 37076,
       "content_type": "application/atom+xml; charset=utf-8",
-      "sha256": "142b11bc2802a8ad258dcd0b2450de58f2e9bda488bf659ddb51a20eb3160cf9",
-      "updated_at": "2026-12-27T21:59:15Z"
+      "sha256": "f95111995a876612cd026b1b9d3cc99c7e846e0427b9be77548529835c17bc31",
+      "updated_at": "2026-12-27T22:19:33Z"
     },
     "v1/catalog/audit-flags.json": {
-      "bytes": 2994,
+      "bytes": 3169,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "a6e7c95f8b2e79df4ecc5783034db9e4e3ac546e908016943b52afdf72666176",
-      "updated_at": "2026-12-27T21:59:15Z"
+      "sha256": "be779a6fabf30ffe98079d583ac8ad0e4a3b92d517fa22460966accc2166b4c6",
+      "updated_at": "2026-12-27T22:19:33Z"
     },
     "v1/catalog/change-baseline.json": {
-      "bytes": 378586,
+      "bytes": 430821,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "00431353a84b70afff761154c532d732d73676e7e5a095dc790eb0379ac965eb",
-      "updated_at": "2026-12-27T21:59:15Z"
+      "sha256": "7131a582beb808e99f5cd9b6f9b4a9cb84c155c7fb69a291be6ec51652780eb2",
+      "updated_at": "2026-12-27T22:19:33Z"
     },
     "v1/catalog/change-history.json": {
-      "bytes": 3438,
+      "bytes": 4035,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "6e1e6e923bbb8af942306e270625fc27bb1669667466062e29987f2393740923",
-      "updated_at": "2026-12-27T21:59:15Z"
+      "sha256": "001cb6340a9babcf6ffb5f9fad7c610800d7384205a7260cd8109044ccf1fee9",
+      "updated_at": "2026-12-27T22:19:33Z"
     },
     "v1/catalog/deleted-records.json": {
       "bytes": 124,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "f7ac66221c21ff5f1742cb80622c32034c63d083f658d81462aec05d3ab6012b",
-      "updated_at": "2026-12-27T21:59:15Z"
+      "sha256": "05cfe196a3d1db192e43f0a3c54644f6c3f1ebd526134ad5ac77c5113b31e942",
+      "updated_at": "2026-12-27T22:19:33Z"
     },
     "v1/catalog/federated-portals.json": {
       "bytes": 71831,
@@ -42,32 +42,44 @@
     "v1/catalog/immigration-summary.json": {
       "bytes": 26637,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "17af020967bc09c9e41d1d78e86bd411b1002d00b6b2de50ff0abfae276ad964",
-      "updated_at": "2026-12-27T21:59:15Z"
+      "sha256": "2448d924226ac5b410464486d82d928c9591a1a44f41dc007791a5d91b9ccc9d",
+      "updated_at": "2026-12-27T22:19:33Z"
     },
     "v1/catalog/index.json": {
-      "bytes": 79703,
+      "bytes": 80830,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "77505403b2b2eabd9766b749660cf1e78ff848faee98e350e22fa72b10702d45",
-      "updated_at": "2026-12-27T21:59:15Z"
+      "sha256": "1fa860f7b6b34db39bb3f881f5dcc418e58e30da9cd82805b43a1f286cdddb52",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/catalog/openapi.json": {
+      "bytes": 8506,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "a591ea0b4a89dfbc6dfdcbf73f187454fde8c5ec78c4c1907934e0669b2a342d",
+      "updated_at": "2026-12-27T22:12:16Z"
     },
     "v1/catalog/parliament-dossiers.json": {
       "bytes": 129917,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "59cee0f541eb7c45eef7aa1fc6333f4a37e6038e6add6b1c589c8127ed22ba35",
-      "updated_at": "2026-12-27T21:59:15Z"
+      "sha256": "5a8783517bb5c890be15c8bdb8d24dced8009c0da8af8e32efa1ae63818fb5d9",
+      "updated_at": "2026-12-27T22:19:33Z"
     },
     "v1/catalog/provincial-scorecard.json": {
       "bytes": 7277,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "de5cc883d56cb5df1ef3e41d26f0c35b13a29b34e2f8506a28dc64b4b48ef068",
-      "updated_at": "2026-12-27T21:59:15Z"
+      "sha256": "3fb0ada6ce1e397a15bf75773d269853e574fab05b6406649ac8b7db1445bc0b",
+      "updated_at": "2026-12-27T22:19:33Z"
     },
     "v1/catalog/search-index.json": {
-      "bytes": 161339,
+      "bytes": 161545,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "26ebdffa412fd324b2a28006827123267d41665c9952fd426c7e6909749efdea",
-      "updated_at": "2026-12-27T21:59:15Z"
+      "sha256": "6cadeb555f9bf130eec0f063efa0730668686a8504424785070d9f475d968ba8",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/catalog/shards-index.json": {
+      "bytes": 29933,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "8ccca3dd92e7f1211606c7cbf048cdd2531a0f89219770e150199853b1fad27a",
+      "updated_at": "2026-12-27T22:19:33Z"
     },
     "v1/datasets/ab-calgary-building-permits/latest.csv": {
       "bytes": 12641,
@@ -116,6 +128,54 @@
       "content_type": "application/json; charset=utf-8",
       "sha256": "0da115111396cf12ad24c24e3b8926f968f18565d67bda9bbc8ce8a44a801ab2",
       "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ab-grant-payments/shards/2023-2024.csv": {
+      "bytes": 23012,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "0ca6a7588181bec0868762e7b8149d2a57b0a0bb77808b02b8b72a3335b20e85",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ab-grant-payments/shards/2023-2024.json": {
+      "bytes": 45177,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "2d1c6d4468472f145cedd222c347b29d1088cc51e7e68b90a71cd4a1a17b5515",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ab-grant-payments/shards/2024-2025.csv": {
+      "bytes": 23209,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "c0af659fc8cb8991dabb471f30dad2aa898419278dd976367ffd328d3550407c",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ab-grant-payments/shards/2024-2025.json": {
+      "bytes": 45350,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "e592db2e54aa2ad7c01db3317e3e141180b57034cadd01ff726f1d5e31309b2b",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ab-grant-payments/shards/2025-2026.csv": {
+      "bytes": 29044,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "3586c7dc67caef8bc68e418e3b826b6ee140e8cf46edf9e0d6302b3dc3cb1d99",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ab-grant-payments/shards/2025-2026.json": {
+      "bytes": 51209,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "f67895dfc15672a67a92c7241415b494e51df4dda0a01d5d9f81e5898bb706e6",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ab-grant-payments/shards/2026-2027.csv": {
+      "bytes": 30125,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "39dc27a117a4e962d83018f3d693bc06bf3174a6ba8f9522d6fcd1ed37a1fd89",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ab-grant-payments/shards/2026-2027.json": {
+      "bytes": 52298,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "d414533e7df511808a8045198639cc79cbd12d78be305fe7a93ce21180b139e4",
+      "updated_at": "2026-12-27T22:19:33Z"
     },
     "v1/datasets/ab-grants-spending/latest.csv": {
       "bytes": 14208,
@@ -430,28 +490,160 @@
       "updated_at": "2026-12-27T21:02:16Z"
     },
     "v1/datasets/ca-contracts-department-agg/latest.csv": {
-      "bytes": 34014,
+      "bytes": 79938,
       "content_type": "text/csv; charset=utf-8",
-      "sha256": "faf13ba59f012b8504e897556a9087fd150ca1f9666f80435e1c0db2cbbcbb37",
-      "updated_at": "2026-12-27T21:59:15Z"
+      "sha256": "8034c15cbfb4bde0d60485d750e236275a46adb92aaea66abcf3383f0f8818e1",
+      "updated_at": "2026-12-27T22:12:16Z"
     },
     "v1/datasets/ca-contracts-department-agg/latest.json": {
-      "bytes": 64014,
+      "bytes": 144182,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "2268bb9f2d74f5b852dd1b97f2a3ca7da6df3553e3e136c9cd3a899f54edbf54",
-      "updated_at": "2026-12-27T21:59:15Z"
+      "sha256": "b18f82d63f4c811190a21d3e135f363c59e81644e7f07875a0ac7eede736d508",
+      "updated_at": "2026-12-27T22:12:16Z"
     },
     "v1/datasets/ca-contracts-department-agg/latest.sha256": {
       "bytes": 155,
       "content_type": "text/plain; charset=utf-8",
-      "sha256": "23b3752c98e8e3a2efa32bf3570ae0f05cb4b80934805451fb7a157405ddb0dc",
-      "updated_at": "2026-12-27T21:59:15Z"
+      "sha256": "a0d09a2962aeab1f172dcdb7b33a6311c119057542691268ff542bf006f6bc13",
+      "updated_at": "2026-12-27T22:12:16Z"
     },
     "v1/datasets/ca-contracts-department-agg/manifest.json": {
-      "bytes": 1897,
+      "bytes": 1898,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "49638ab897dea8285eaf7c3146e3a0f45bba049ba25e037af79f69c932752108",
-      "updated_at": "2026-12-27T21:59:15Z"
+      "sha256": "7109da0e21aec9c13027dfcdd2ab9f4f0728c7198d89122d5b86aa947fe7e465",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-contracts-department-agg/shards/2016.csv": {
+      "bytes": 803,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "dd3b616d4fa061e4c1b0be88bfebb491932bf46f9293b35582389b6e45ea912b",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-contracts-department-agg/shards/2016.json": {
+      "bytes": 1746,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "098196d72f4305f06034f6554c1cc1bff626c18ce7e2fd295197b20cf2f29e7e",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-contracts-department-agg/shards/2017.csv": {
+      "bytes": 8919,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "96b8568625c97d041e5a09de307550c07259e0600dee686cfbb90df5076037a4",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-contracts-department-agg/shards/2017.json": {
+      "bytes": 16292,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "c8dfa20aeb0262dcdbd76deda0bcb3ca1115a83c7dcef2147177e47fc48bfb74",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-contracts-department-agg/shards/2018.csv": {
+      "bytes": 8647,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "65dc87001ccac1c45c152002d83ac1dd8f3d14d6bf639cad2e5ca2dc122a2e01",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-contracts-department-agg/shards/2018.json": {
+      "bytes": 15921,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "c4eb592323698307b4c7c1dd9f936f5a8cb9df79123181aebdfd2398d12b349f",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-contracts-department-agg/shards/2019.csv": {
+      "bytes": 8532,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "aaa91bd4a3a1e46c14689210b34089d7c2f317eef2a644ab3f0cba5fc670b1bc",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-contracts-department-agg/shards/2019.json": {
+      "bytes": 15608,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "08a68b190430b22a25cd697f9da58a221d148f1acfe0a00b4c00a8c42454a46a",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-contracts-department-agg/shards/2020.csv": {
+      "bytes": 8476,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "799c8cb5113a94376cac6a8bc1cb5f66ef737c0d4aafe7d450e5db367368a335",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-contracts-department-agg/shards/2020.json": {
+      "bytes": 15554,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "18712fa1b0c48a7fe334126c6cbb5cadfd53bda3ee02f6a22e5487508a52ebd0",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-contracts-department-agg/shards/2021.csv": {
+      "bytes": 8162,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "1759f1e5f8c53ffeb66f646cf7f91cbf2a23abdeba6a7149dfd07bf0c15342dd",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-contracts-department-agg/shards/2021.json": {
+      "bytes": 14943,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "c7df27ec92833bf0b21c817e58d983f83ab6017139b00e5c81868229133c7d40",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-contracts-department-agg/shards/2022.csv": {
+      "bytes": 8968,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "401c468e9b7c0a2b417373c590b1ab2a45a288b46a24a69b8f45df83689735a7",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-contracts-department-agg/shards/2022.json": {
+      "bytes": 16442,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "79ef449258ce7e24dea343ed6a9d64af944ca621df84580262d6fdde06fec162",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-contracts-department-agg/shards/2023.csv": {
+      "bytes": 9547,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "0a93e970bf58a9ceb6f3237fbe2a0c7310675e5d5cb9772e694414c5d0d823da",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-contracts-department-agg/shards/2023.json": {
+      "bytes": 17516,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "8e953f5b725c5966553097ccbc85696d1d70a55902361cfb50bc820bc8ace7f2",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-contracts-department-agg/shards/2024.csv": {
+      "bytes": 8844,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "b77148a96313416b1c41cb2f2bf5a14e4b74a630645dfecdf78a2145768d7765",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-contracts-department-agg/shards/2024.json": {
+      "bytes": 16219,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "648ca25171e398c5295376b821861ece69f611207323b0ba5497b9435da92671",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-contracts-department-agg/shards/2025.csv": {
+      "bytes": 9385,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "ebdff489022d3117f0ad718dc18c336e72eb711030060b7166b303b0a29fb379",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-contracts-department-agg/shards/2025.json": {
+      "bytes": 17156,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "40bfc6749fa05b26aafc1556b16ba18d47190303a11d4c39b36192eec7e99b11",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-contracts-department-agg/shards/2026.csv": {
+      "bytes": 333,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "5ea8c8d541f1aa4b0481defb27c0954815aed8445da7c58f4adf7926d7161687",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-contracts-department-agg/shards/2026.json": {
+      "bytes": 880,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "13f0bebd27e110e289252f6a17f64a24851bfd295fcc9bc89f9118055ac7da87",
+      "updated_at": "2026-12-27T22:19:33Z"
     },
     "v1/datasets/ca-cra-charities-financial/latest.csv": {
       "bytes": 13983,
@@ -765,6 +957,150 @@
       "sha256": "26755f9948d7c909990f3412a11ae75ee224ceee7c7862a563d5d420bc2dba45",
       "updated_at": "2026-12-27T21:48:53Z"
     },
+    "v1/datasets/ca-ircc-asylum-claims/shards/2015.csv": {
+      "bytes": 494,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "e9975e7ea9245f2feec9bfe6e2073a6480569479196df29bef13752b63b821e0",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-asylum-claims/shards/2015.json": {
+      "bytes": 1539,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "e48412886c9d84c11f4c53d025d7ef34cec7c713cc868edadc47b14cb9693b8c",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-asylum-claims/shards/2016.csv": {
+      "bytes": 534,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "9c6f70e80957db8ca8809c798ba7609293da1e876febedbcb92a2233f86f1e1b",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-asylum-claims/shards/2016.json": {
+      "bytes": 1671,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "9dfa2045c9c337f847fcd1c713d79d062d0858dcab9a7b58297a381d01923d35",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-asylum-claims/shards/2017.csv": {
+      "bytes": 645,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "fbb41545e7289b33bf4139e8a12feba247a578e8a99e27faf3b5bcf7b53a414a",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-asylum-claims/shards/2017.json": {
+      "bytes": 1920,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "e33539a0b757614431d607ec2e6e3f86c09ab1bdf88a5417394bef22bc41ec32",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-asylum-claims/shards/2018.csv": {
+      "bytes": 533,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "5c4f6b139b1730cde87366ac74afe18f724a1bd3c208c9885363fd605959a65f",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-asylum-claims/shards/2018.json": {
+      "bytes": 1624,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "4cdd6993a0a06f814d07c4cabe5992adfcc7a7c49ce34ec16b620098514c8428",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-asylum-claims/shards/2019.csv": {
+      "bytes": 561,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "321d59730e4e40afeeef8092e5d7828c96c7293fb96e0407c4b695acfa387047",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-asylum-claims/shards/2019.json": {
+      "bytes": 1698,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "bf05ad5dff6c16d914e43f1a24d12d869b6b37617e23413d7da6e273f8493307",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-asylum-claims/shards/2020.csv": {
+      "bytes": 482,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "173528fffb0261342635269048cbbee0b532f41ab26f267d81aa5a7902fb3245",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-asylum-claims/shards/2020.json": {
+      "bytes": 1527,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "0374bed1b3ece00880cc376817a59f4901d3bfe2b18de5ada378de0ba6e09a4a",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-asylum-claims/shards/2021.csv": {
+      "bytes": 625,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "e23fead20f7f61f662eeaea8792ccf2d0afce98dada93f8fafcfccf8ef0a7981",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-asylum-claims/shards/2021.json": {
+      "bytes": 1854,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "1404f9f9f1b3b2458c452d9fa76f1ecd35525f1ba3140e133170be2a96a6d63c",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-asylum-claims/shards/2022.csv": {
+      "bytes": 616,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "066f7c2101958bcd87704c9c4669b885ccf60a8b04e332c3ed47543f905071a7",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-asylum-claims/shards/2022.json": {
+      "bytes": 1845,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "a3f48aa64a44626ee288b632d8f1a92c82a463e550a14bbc8c2e1cd2df8e63bc",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-asylum-claims/shards/2023.csv": {
+      "bytes": 630,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "445880ba608ad9b0362b4eb457edb6208f6497545989c714b09613500ff23021",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-asylum-claims/shards/2023.json": {
+      "bytes": 1859,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "1146e926621ecaec5226fcd366ac234c0c18c90a8bc63bc675199a782cc03670",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-asylum-claims/shards/2024.csv": {
+      "bytes": 789,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "0915abc19401d3ef248bad820cf4a59b811d19b3d5d6e807f53f9cc6bb196fa8",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-asylum-claims/shards/2024.json": {
+      "bytes": 2248,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "5d4c7e0eb84bdba489c97bcb2a58018935def16fe7b50c20f0a34b2c0b07b483",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-asylum-claims/shards/2025.csv": {
+      "bytes": 661,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "7872c8d0da33726078ec81e8aa9cf50139a808872be7569fd1c854f1849168bc",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-asylum-claims/shards/2025.json": {
+      "bytes": 1936,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "715496b3945c57676b54169f820daab560c052264a8a2675d980f0eb7abdd163",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-asylum-claims/shards/2026.csv": {
+      "bytes": 670,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "6dd2a62d569e46b98859f6e6591b6b2b8939fa0753fbd6bcff9c5de323a674af",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-asylum-claims/shards/2026.json": {
+      "bytes": 1945,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "c9e32317873c0aaaa21fa438fc2721895998057e61bbb4d4d161177106661b53",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
     "v1/datasets/ca-ircc-pr-citizenship/latest.csv": {
       "bytes": 6946,
       "content_type": "text/csv; charset=utf-8",
@@ -788,6 +1124,150 @@
       "content_type": "application/json; charset=utf-8",
       "sha256": "61a0da269aacc6d8d2cd6c39d5b70f20d0b78f29ac9198fa57481c0c92bade29",
       "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-ircc-pr-citizenship/shards/2015.csv": {
+      "bytes": 554,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "2ec0e608c0fb0d77fea6f1d6a08965471b2b03e1188bf3b1ff20a8279e870036",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-pr-citizenship/shards/2015.json": {
+      "bytes": 1512,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "b23b8ec9c90064dc5cdb51015432ab2923ea8a262bbeb1bb029adc2529972bfb",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-pr-citizenship/shards/2016.csv": {
+      "bytes": 582,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "1670180b5516c1422e6559703e52d01d14fd07d955cab5786a42c75400de8442",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-pr-citizenship/shards/2016.json": {
+      "bytes": 1538,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "8c9aa98cb747eaab6daa82b7958f750de60a5c074900dc6704367cf3361f0ac0",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-pr-citizenship/shards/2017.csv": {
+      "bytes": 604,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "fa9e5a5af41d708e7ee104e3fdd5367ef45ff9824769f71b857383de9166b19f",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-pr-citizenship/shards/2017.json": {
+      "bytes": 1558,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "eba4507eabf893767ee00e611eef811aee394c5376a09026e42f407f8ef36f37",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-pr-citizenship/shards/2018.csv": {
+      "bytes": 608,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "6eae824ddcf24859d9df8a47109a4452ec85c78193e2fc4d32ed9b050e90e634",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-pr-citizenship/shards/2018.json": {
+      "bytes": 1562,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "da599e1cf52a9990f57d0e77e9ff66f68617f9459d17a7786bafde0bcbc111df",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-pr-citizenship/shards/2019.csv": {
+      "bytes": 607,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "0fc4715c94f3ba55a2a2a7f2a1b2d342493b2d24b6bb510296ae6b43dab11b7f",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-pr-citizenship/shards/2019.json": {
+      "bytes": 1561,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "dc308bc4dd342443e70fcf2acc916d667c3ab1655e22d6f2774478b25d48d5af",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-pr-citizenship/shards/2020.csv": {
+      "bytes": 576,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "786e4ea85615efc6ee1c66032a88be5241467d8294b73d94488127bc770f2f90",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-pr-citizenship/shards/2020.json": {
+      "bytes": 1532,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "ced480cc635ec736b24f8d4661483e4ad3408c5a0e1397f00389f7d847238f66",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-pr-citizenship/shards/2021.csv": {
+      "bytes": 560,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "d9ec29f3dafe984b42ed91cd13d01e5fb7e6bdc41a774fd8e558799043557da9",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-pr-citizenship/shards/2021.json": {
+      "bytes": 1518,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "456d91764d152387c477bd27c8ab0bbdefd75f9b5e9c7518ffd57a879447b623",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-pr-citizenship/shards/2022.csv": {
+      "bytes": 588,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "1ca5df080dd4d4b413ef22a317e786ba35095c7e5c57735289227602c620a899",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-pr-citizenship/shards/2022.json": {
+      "bytes": 1544,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "a32af07303d274932d11f18c9479125404acb4222f423b550db7df14b71b9910",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-pr-citizenship/shards/2023.csv": {
+      "bytes": 652,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "924941735cf4f4d32973a4526f446bdce74d1fd6811dfed12ed5dd881950eee3",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-pr-citizenship/shards/2023.json": {
+      "bytes": 1604,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "3f87c88618d7fff1fcbbb7f8055f3fa666ebec782c4283286d77114650594270",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-pr-citizenship/shards/2024.csv": {
+      "bytes": 610,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "d8ecd9bbf1da8db54c5c21860104c912adcd36f81e50c0c0b11daf6baf618946",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-pr-citizenship/shards/2024.json": {
+      "bytes": 1562,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "b4f609afb1db02c050d12d44619255e618af1bc73f2203356c577914e2123b4b",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-pr-citizenship/shards/2025.csv": {
+      "bytes": 616,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "ae692d96a7152554928d173d692b8ad5dbd54a7a1152c3e1ed452ea1695dd414",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-pr-citizenship/shards/2025.json": {
+      "bytes": 1568,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "15aab1e81d7ce3e8da62c01956b13f6d5b448eb622cd0bc8f83e7b4e0945f271",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-pr-citizenship/shards/2026.csv": {
+      "bytes": 598,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "832bfbf8129760053e6c4e8ff50a960fc5fffe7ecbfb82f37669ac7eb7fb07bd",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-pr-citizenship/shards/2026.json": {
+      "bytes": 1554,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "3fddefbcddc784cf4909533bcd76ce205827df66daca5777c34f872ea343f180",
+      "updated_at": "2026-12-27T22:19:33Z"
     },
     "v1/datasets/ca-ircc-pr-province/latest.csv": {
       "bytes": 15962,
@@ -813,6 +1293,126 @@
       "sha256": "4cada55f16066a63bc4bdc1817601a4a34cd5b9d5f2df222c63c1adea60e78d8",
       "updated_at": "2026-12-27T21:48:53Z"
     },
+    "v1/datasets/ca-ircc-pr-province/shards/2017.csv": {
+      "bytes": 1646,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "66e8a3f43c4ba7aa00752e9ce47388215b122ea330beed55af7c08af1fe588b8",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-pr-province/shards/2017.json": {
+      "bytes": 3412,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "54f2317ac79e8d785353fda8f8dd38fac825e8d908cc693f990c3b9a77498d59",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-pr-province/shards/2018.csv": {
+      "bytes": 1617,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "b5e07d2a4b2ee9f8706dea178b90218ceb73d3659d9c639544a488c23ac18368",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-pr-province/shards/2018.json": {
+      "bytes": 3383,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "cd8b87739346e51da1014e01b631688d32703fb0678958a27d3128b964519a4f",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-pr-province/shards/2019.csv": {
+      "bytes": 1609,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "ec0581a5369ef6a08a3343c3f6dccc64a8a1d49bc7923301bf7bfeeda7ad58bf",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-pr-province/shards/2019.json": {
+      "bytes": 3375,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "ed70942dd0a6b66e61ed9edea1f200bba81ea95cd38827763974bef212a78d17",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-pr-province/shards/2020.csv": {
+      "bytes": 1638,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "7306a121a14aebec8293dad4bb25cd05fa9af492ca82bfc3ef2dbba59f17323d",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-pr-province/shards/2020.json": {
+      "bytes": 3404,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "a92c05850ffba76c1317808e4f0a1754916b0a4221b4959ec9976b49ad270d9c",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-pr-province/shards/2021.csv": {
+      "bytes": 1612,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "06ba36915a08a053f1873b47ce93c5c1f8d0958d7e2b8d5f57c4d5cb30388d9e",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-pr-province/shards/2021.json": {
+      "bytes": 3378,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "f834ed0a925784cc4ba9534968a8c2f20ae0dc0255f4a4c811c58e5614824e64",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-pr-province/shards/2022.csv": {
+      "bytes": 1625,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "900c0c415e729fe33bacf8f3b8f1df9a17674ed2954354dd41d231289d866fca",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-pr-province/shards/2022.json": {
+      "bytes": 3391,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "282fc3f8f032b159b01722748491a6f57c3a16f66d9ff570be16e55fdc49c8cb",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-pr-province/shards/2023.csv": {
+      "bytes": 1620,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "299cbb61ba3abce412b9c8f3f5da7dba01a9ccddef55eeef5d23907f93e78928",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-pr-province/shards/2023.json": {
+      "bytes": 3386,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "289034a0ffc2f64c087c68f0bd0ca597d8707c1f24bcc07f058c938617a052f8",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-pr-province/shards/2024.csv": {
+      "bytes": 1621,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "146c2491dfe50ae4503ced5295b0d16a10f5e0abdd7836306d0060bb8bda96c5",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-pr-province/shards/2024.json": {
+      "bytes": 3387,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "c8ba1b2511a32f302cd21ba36fce95a66c762c02dd67750bf5a88951f3fe1c61",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-pr-province/shards/2025.csv": {
+      "bytes": 1616,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "c2bbd01907db9d43c9788fdb06b0c9936d601cbc3a4e9cc7267d30fd44bd3d57",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-pr-province/shards/2025.json": {
+      "bytes": 3382,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "d516a862b87d30162374e9b1261d8b5a91dbb128054a60c47be9dfad56c44ea0",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-pr-province/shards/2026.csv": {
+      "bytes": 1619,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "1952b3c2000245725ce0189b9f33b75d88e05c3b89e6caee7dd41702f498b5eb",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-pr-province/shards/2026.json": {
+      "bytes": 3385,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "e876d65d9c563a244fc7240c5de50b8c2de15c1ae98abbfce4612e1ced797048",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
     "v1/datasets/ca-ircc-study-permits/latest.csv": {
       "bytes": 6610,
       "content_type": "text/csv; charset=utf-8",
@@ -837,6 +1437,150 @@
       "sha256": "3712bb3b6e7cf54f7f6d91f4f0d40abe78eeb7503856cd1578df6e958198b05c",
       "updated_at": "2026-12-27T21:48:53Z"
     },
+    "v1/datasets/ca-ircc-study-permits/shards/2015.csv": {
+      "bytes": 563,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "a770d25d1ae73d20eca05649a282d642de2225967bb9b6fc69ddd1546bbc3464",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-study-permits/shards/2015.json": {
+      "bytes": 1520,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "7172bd56095164f9c3746fd5de79800868462dd9ade2831534b2caf8b438fbd4",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-study-permits/shards/2016.csv": {
+      "bytes": 564,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "858335e890c288e46ab9e2a140c8cf8564144ffb639543d6c9b2c81c3cf9fbf6",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-study-permits/shards/2016.json": {
+      "bytes": 1521,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "dcf1ed9a9784d275d615ac925b27ee67a73b815ddef1341feed2e50494e201b5",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-study-permits/shards/2017.csv": {
+      "bytes": 564,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "0f645cd1356677e805bec43d32bcf698ba180ef623eb83058168bbb856fd9877",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-study-permits/shards/2017.json": {
+      "bytes": 1521,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "6e178398c0c0799cad25e27e55a5eab9bb1b07b7156f7a11e783825cdfda29c3",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-study-permits/shards/2018.csv": {
+      "bytes": 566,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "a8ecdf669c193759d533fa10cc7fbe0fdfe19d1dff3f8b6fd4725e6e05ff1c6c",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-study-permits/shards/2018.json": {
+      "bytes": 1523,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "273be98c0294868034fee9ce1f8797710a6007751224e840f83482421561e2f1",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-study-permits/shards/2019.csv": {
+      "bytes": 586,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "430b24e3821037235633883584dac32f544c7405ce6091fcc3ebd900bdd90174",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-study-permits/shards/2019.json": {
+      "bytes": 1541,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "7039e4e0fa5c4e9a53ef5cee6b15dcb0ced21de6504e0e37155169456dafc1cf",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-study-permits/shards/2020.csv": {
+      "bytes": 549,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "1a87bcee515a3bccb6680e06730d2c05662825b23fb8b820c984ac18e3698786",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-study-permits/shards/2020.json": {
+      "bytes": 1504,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "1bba2972b36c21f1e048a16d0eb8638ac79d969b7bb7008802900fddf59bea96",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-study-permits/shards/2021.csv": {
+      "bytes": 580,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "3fd5bac2574a6a6aa29791a579f992c49dffe7abd398f07c232ae4896dba5746",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-study-permits/shards/2021.json": {
+      "bytes": 1535,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "7af5354e5344e1785849bd5ed1e62cc79dab9919bdc90c5fb0f4887f5a654d6a",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-study-permits/shards/2022.csv": {
+      "bytes": 559,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "52d6a67c59fbe16aeef6f3159864c098fd1c2c65fcd8de8a3e51b48eb6e2a6d9",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-study-permits/shards/2022.json": {
+      "bytes": 1514,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "63be5d4735df30cd46e0f5c01d0bdcde190dc669d74ca273d3b89a7b00f799f6",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-study-permits/shards/2023.csv": {
+      "bytes": 579,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "d9651ed756d3f55ad01fff4665c0e546157a2514efe27afec4a0a9d67847cdb5",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-study-permits/shards/2023.json": {
+      "bytes": 1532,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "f79bfcdafb1739b3280a9a86b70c61cf24a3c4ca8004d566afcd250bf5c4e514",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-study-permits/shards/2024.csv": {
+      "bytes": 587,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "01b18803a729e45d5a5d80e2875cc5709aca90b27aab3b80cf60027eb79a1493",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-study-permits/shards/2024.json": {
+      "bytes": 1538,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "faf9bbeae22967b4e20a8cccd65e7ac2ed22dd2f31cb07e4f1077dd7b39c5317",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-study-permits/shards/2025.csv": {
+      "bytes": 571,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "95bda7d7e66ba48325d1203f8a5959e95d85f499e4398d2cdabf55ceca701cd3",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-study-permits/shards/2025.json": {
+      "bytes": 1524,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "71f1d752a10906c6594fa70f7f44c3a0e4a926a991733375f69ef93e89f1574e",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-study-permits/shards/2026.csv": {
+      "bytes": 551,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "6bf4002b25f4c43e17abb3d26bc17548118f9db978208571987b2e565a58471b",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-study-permits/shards/2026.json": {
+      "bytes": 1506,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "1bac66deb3c1c8cc6e5f3ad4be996c07a719b430e0ccad0a2071ea94ca4e6252",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
     "v1/datasets/ca-ircc-work-permits/latest.csv": {
       "bytes": 14242,
       "content_type": "text/csv; charset=utf-8",
@@ -860,6 +1604,150 @@
       "content_type": "application/json; charset=utf-8",
       "sha256": "3ac212ddc4c24b1542b8ac542b648c82888068dd79fde3361b7b4dbbe4764040",
       "updated_at": "2026-12-27T21:48:53Z"
+    },
+    "v1/datasets/ca-ircc-work-permits/shards/2015.csv": {
+      "bytes": 1182,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "06838898198f999a7a6c88f002cdccca0d8e758c2ca79ed1d086e29b18ced9c2",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-work-permits/shards/2015.json": {
+      "bytes": 2662,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "3c4ce5b17ef19efea25db399fa9d2e9aa4eac4cf2a7697baa15a8de16d892e34",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-work-permits/shards/2016.csv": {
+      "bytes": 1095,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "2b56f217a9396437c18dc80b7b7a5261cc3620b3e4bdf70be75dfb69344db2b2",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-work-permits/shards/2016.json": {
+      "bytes": 2491,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "5775c4264da01922b6e7a07d97e52436373fc54998467d515b2b241dce02b5b6",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-work-permits/shards/2017.csv": {
+      "bytes": 1057,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "aae6b64ba1347cb63f886d36c6245851827340c01e468291edbb8f2dde72021a",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-work-permits/shards/2017.json": {
+      "bytes": 2411,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "3885e0cfa93edc326f4d4f25afeba9521a34856e9050886aaa01a133da9b3db2",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-work-permits/shards/2018.csv": {
+      "bytes": 1144,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "f61f67a1edaf02a2a30d2104433023320f935e99634635f902447706ae3eb61d",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-work-permits/shards/2018.json": {
+      "bytes": 2582,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "5ea8fc694e24c7a51d79337885c4ddf1dee39163f8ccea3e5d8f5678586ade83",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-work-permits/shards/2019.csv": {
+      "bytes": 1207,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "d5ec367957a68ebc9d2c539af797ff4aac8807305227c7e582d750e7fccd478b",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-work-permits/shards/2019.json": {
+      "bytes": 2729,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "a121820ea51962353579b9c52f754f49fe9c52591a1b3a981429ccc228d02c39",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-work-permits/shards/2020.csv": {
+      "bytes": 1202,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "8ba81660d5693a5c7d104e16563e4d9e9c7c6df7c80e74ebbb07a152bb7841f8",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-work-permits/shards/2020.json": {
+      "bytes": 2724,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "2ec7916f3c6a35723299536e1fbecef4a1a310ecdd01687c0c1551a457bc75d0",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-work-permits/shards/2021.csv": {
+      "bytes": 1259,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "0f45e2cf8a5a2809dc5a42033a5b37ab7bf7b8a72f2e1c70b542abf9bf50e6dd",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-work-permits/shards/2021.json": {
+      "bytes": 2781,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "62e6f25744045ea4ecd8d0d530bbed71f1c52e4a298161ab02816e46d41a8fb0",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-work-permits/shards/2022.csv": {
+      "bytes": 1300,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "35455485e9d1cc7d163ec0811c07a5605f64ba7c12da9b33ab1aad72274ceeab",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-work-permits/shards/2022.json": {
+      "bytes": 2822,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "fb0466e88f99daf018456c51365136d95f8915c43f53759746bc12df52c39b64",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-work-permits/shards/2023.csv": {
+      "bytes": 1307,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "c5ac9992df98a1e2075a2c4e6d88bbbc581c6f081f1d4208ad8d00580f611e89",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-work-permits/shards/2023.json": {
+      "bytes": 2829,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "93fe38142c6fd791b08ba2408d6ec1775a5bd3a9ed76d1c11fd76467d32851ca",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-work-permits/shards/2024.csv": {
+      "bytes": 1292,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "a4469815db333d651073269f9d3592744d153db0a00c0328749c93a6050877e9",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-work-permits/shards/2024.json": {
+      "bytes": 2814,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "419d0a3df88dc302138b68d3e05878552c22117238cdd0d3d044d03064bb15f1",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-work-permits/shards/2025.csv": {
+      "bytes": 1253,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "c6345e295464d2b06862f1f85ade64d33721589365f0d5c242bc7f6495d65cbb",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-work-permits/shards/2025.json": {
+      "bytes": 2775,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "24f26f7f701d33b067b8952a07ee9ee5ac8616c27460feb540ebcf301ba534c4",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-ircc-work-permits/shards/2026.csv": {
+      "bytes": 1252,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "55cd4888b3b0f261932a4be584f291139431f54fd61ecc10a801d552f1557703",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-ircc-work-permits/shards/2026.json": {
+      "bytes": 2774,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "f69d1efe6c23e0a135dffd4f64c18245ba4a9e96db0557a74ed06b73bbdc6efb",
+      "updated_at": "2026-12-27T22:19:33Z"
     },
     "v1/datasets/ca-ised-broadband/latest.csv": {
       "bytes": 10494,
@@ -1077,6 +1965,42 @@
       "sha256": "ee3158acc1bc30237ad5d549b2ab2deb9dd3b25f45ddb6ddef1597ddd5ee5540",
       "updated_at": "2026-12-27T21:59:15Z"
     },
+    "v1/datasets/ca-statcan-csi/shards/2023.csv": {
+      "bytes": 11139,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "7a5afbf71f31a81807acacc2376200a52009e67325054b903a1d631a483e94cd",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-statcan-csi/shards/2023.json": {
+      "bytes": 19373,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "ba94464946fa263e5d1d5c7d0204ea0382679ec0499e227b3e057a22332e0a32",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-statcan-csi/shards/2024.csv": {
+      "bytes": 11341,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "8ae43a3dd0cebd0d7642986ef1405634d97c50e0a45b7d0e171908fdfb842ed8",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-statcan-csi/shards/2024.json": {
+      "bytes": 19773,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "e24c237f608d48428ff8cd72d77102ad611c2b8382b7821cb34741c95171df27",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-statcan-csi/shards/2025.csv": {
+      "bytes": 11360,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "7d49fbd8edb6d5d5f121a39fe2433f23293d0c5639c8b05c1ca78fa1a4783fc5",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-statcan-csi/shards/2025.json": {
+      "bytes": 19792,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "092b2ebef6f3854d6d43d9bd18c01833a873ac5e1659dab954602ff9234b7105",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
     "v1/datasets/ca-statcan-housing-starts/latest.csv": {
       "bytes": 13361,
       "content_type": "text/csv; charset=utf-8",
@@ -1100,6 +2024,42 @@
       "content_type": "application/json; charset=utf-8",
       "sha256": "6059f355144c999ff7359add6af16091746fc1c666c313d1269faa0122cbb2a4",
       "updated_at": "2026-12-27T21:59:15Z"
+    },
+    "v1/datasets/ca-statcan-housing-starts/shards/2024.csv": {
+      "bytes": 3394,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "8298a038f1ea8a1ddf9efcd88aca122a16a04221e738cb68407a78b53678f201",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-statcan-housing-starts/shards/2024.json": {
+      "bytes": 7601,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "37c84542ef3ed1b2998fdd46fb5f6ee6da3a18ed780bd9643c966e7c79336eb7",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-statcan-housing-starts/shards/2025.csv": {
+      "bytes": 5231,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "1e631cc1bfbadaa078f94a6799bd8b8784eb7bd58d81e23fc3a5ae3331f29697",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-statcan-housing-starts/shards/2025.json": {
+      "bytes": 11583,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "1ce2339c3f290483ebd7369b4e9dcea5546a23698a30f1385c3f06aab71c2fb0",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-statcan-housing-starts/shards/2026.csv": {
+      "bytes": 4782,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "154b5f445e648709c996db592b20cc37537db994b436c95552722ede1fbd03d1",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-statcan-housing-starts/shards/2026.json": {
+      "bytes": 10627,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "4155b007af88797399c2bc3134cc2fa7d292a6a999e920b727930ad626ae7c48",
+      "updated_at": "2026-12-27T22:19:33Z"
     },
     "v1/datasets/ca-statcan-nhpi/latest.csv": {
       "bytes": 22721,
@@ -1149,6 +2109,90 @@
       "sha256": "3d644b06f1105f8100c073e35b0d2da0f4f7a8260b7191295ca6e019a633b8c9",
       "updated_at": "2026-12-27T21:59:15Z"
     },
+    "v1/datasets/ca-statcan-population/shards/2020.csv": {
+      "bytes": 2215,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "1b31ae15c50b9e39861350a02836780255e7201d380c0e6fd381326e2bfe9540",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-statcan-population/shards/2020.json": {
+      "bytes": 4662,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "368f9742d3656eea1148e98053fee1709911670184cf6e70cd478d8cd1928ac2",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-statcan-population/shards/2021.csv": {
+      "bytes": 2216,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "a25a8724db9e84aa3c25c625367f0fed48105a19f5a0271a89c7fc17272fef05",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-statcan-population/shards/2021.json": {
+      "bytes": 4663,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "bf62dc5eac818041d1bc77b21921fd1c66c824cc5cef72fe6451b294509bed7e",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-statcan-population/shards/2022.csv": {
+      "bytes": 2219,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "86abd1662ad47174d095e47737889ee9027446b508f7204968dea400a2ad6c0b",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-statcan-population/shards/2022.json": {
+      "bytes": 4666,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "b1ad2f3edb409559f45aacb3a221125c7f6579c546971afe980329f227fb6463",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-statcan-population/shards/2023.csv": {
+      "bytes": 2219,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "5300f4d81ead42c8dfdde461726e9de750f5f619a606176343a172dc0ad1dcb3",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-statcan-population/shards/2023.json": {
+      "bytes": 4666,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "5e6ced726b49a4ef6440c28706e2e091cd798c214e2ddae579780575606da338",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-statcan-population/shards/2024.csv": {
+      "bytes": 2219,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "fad83db8aac76f7b1519c009d50bae4cd706665f20a163be9c52572d0b107f53",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-statcan-population/shards/2024.json": {
+      "bytes": 4666,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "f7a0b438699e819f63ae345e18917736b0a0acd933a25cf7515abbca2fb67d2d",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-statcan-population/shards/2025.csv": {
+      "bytes": 2219,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "04aee280a07fb2ea18fca071fa81743dee572439fb2fdd5fd1425509120f4a88",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-statcan-population/shards/2025.json": {
+      "bytes": 4666,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "4a2b48676dd8264d0250a4c770f91b88ae3a6dc0f0a88f1c386f111e300e1e16",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-statcan-population/shards/2026.csv": {
+      "bytes": 2219,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "ad5c5cc6894624af866b64277ad5ce2b5c567d19aaea61d41567e3693584883b",
+      "updated_at": "2026-12-27T22:12:16Z"
+    },
+    "v1/datasets/ca-statcan-population/shards/2026.json": {
+      "bytes": 4666,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "f40b5f2341ff08b0111797baca6c6d58e43f8f327829f822dfb8e736c7433766",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
     "v1/datasets/ca-statcan-rents/latest.csv": {
       "bytes": 19609,
       "content_type": "text/csv; charset=utf-8",
@@ -1172,6 +2216,30 @@
       "content_type": "application/json; charset=utf-8",
       "sha256": "48ba51d12c61794842b913e4a790a28e9b65d632d24f8aca4aa3aa7922fdbd3a",
       "updated_at": "2026-12-27T21:59:15Z"
+    },
+    "v1/datasets/ca-tc-collisions/latest.csv": {
+      "bytes": 6044,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "b16ecad26f28e9335e5be4df1bd1e47a0cb12d245157e684f4e7d034cbd6c52d",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-tc-collisions/latest.json": {
+      "bytes": 21989,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "6f1cbc00eb33128d09939bd3a35e7d4e250b5c58d3548a9aa90ea18fd3268ce6",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-tc-collisions/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "0fcc9d02549a32abc536fd87dca4485ec5b9a5f823c06273e8e2869820ca582d",
+      "updated_at": "2026-12-27T22:19:33Z"
+    },
+    "v1/datasets/ca-tc-collisions/manifest.json": {
+      "bytes": 1954,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "4fbeb6c34a7743cb2b7112d88b17295fddf793c8e804ee317aabba0a1ddb7133",
+      "updated_at": "2026-12-27T22:19:33Z"
     },
     "v1/datasets/ca-tc-vehicle-recalls/latest.csv": {
       "bytes": 11571,
@@ -1582,28 +2650,28 @@
       "updated_at": "2026-12-27T21:02:16Z"
     },
     "v1/datasets/on-public-sector-salary/latest.csv": {
-      "bytes": 11902,
+      "bytes": 26732,
       "content_type": "text/csv; charset=utf-8",
-      "sha256": "987ee8ffb3774e8365d4be6c778c388bdd747ffa1cc747705b62c17d59163923",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "fcc8ab29f71a311f4f68c2f1aaaad4879588f4a375d9d558578993d725f2b9fc",
+      "updated_at": "2026-12-27T22:12:16Z"
     },
     "v1/datasets/on-public-sector-salary/latest.json": {
-      "bytes": 15429,
+      "bytes": 58323,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "236b3b42cccbf0484f6c9ad05d9981a63539dd9a759afe4ef33dae6ef4a8fbb7",
-      "updated_at": "2026-12-27T21:02:16Z"
+      "sha256": "2ddb73ac5cf550bebb30f019fbbab904c9c19891838ae1d8231f53fcaf914dd5",
+      "updated_at": "2026-12-27T22:12:16Z"
     },
     "v1/datasets/on-public-sector-salary/latest.sha256": {
       "bytes": 155,
       "content_type": "text/plain; charset=utf-8",
-      "sha256": "4526d067ac27eb6f1a7235b150e294f9aca686440b74ec016db3cac139223f38",
-      "updated_at": "2026-12-27T21:02:16Z"
+      "sha256": "92094cbecf57bc1bb8368092c56bd7c9a4e2b8fb0cf381a486e5ff14ec74ad2d",
+      "updated_at": "2026-12-27T22:12:16Z"
     },
     "v1/datasets/on-public-sector-salary/manifest.json": {
-      "bytes": 1831,
+      "bytes": 2057,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "e8778c5dafa174682db43bed40b864dd7ceebd7be9afa1f1bf70f961ef476036",
-      "updated_at": "2026-12-27T21:02:16Z"
+      "sha256": "b9095c36a2c4c46d92190ad99fe833dac0d4a9242eba8eefe5978a0c9ea69ac0",
+      "updated_at": "2026-12-27T22:12:16Z"
     },
     "v1/datasets/on-toronto-shelters/latest.csv": {
       "bytes": 11080,
@@ -1752,6 +2820,6 @@
   },
   "schema_version": 1,
   "soft_limit_bytes": 8589934592,
-  "total_bytes": 4006616,
-  "updated_at": "2026-12-27T21:59:15Z"
+  "total_bytes": 5203411,
+  "updated_at": "2026-12-27T22:19:33Z"
 }

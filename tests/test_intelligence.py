@@ -7,6 +7,8 @@ import unittest
 
 from scripts.lib.change_tracker import update_change_artifacts
 from scripts.lib.intelligence import generate_intelligence_artifacts
+from scripts.lib.openapi_spec import build_json_schemas, build_openapi_31
+from scripts.lib.shards import build_all_shards
 
 
 class IntelligenceTests(unittest.TestCase):
@@ -170,6 +172,27 @@ class IntelligenceTests(unittest.TestCase):
             self.assertEqual(hist["summary"]["total_archived_deleted"], 1)
             deleted = json.loads((out_dir / "v1" / "catalog" / "deleted-records.json").read_text(encoding="utf-8"))
             self.assertEqual(deleted["records"][0]["label"], "Bob B")
+
+    def test_shards_and_openapi_builders(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp)
+            self._write_dataset(
+                out_dir,
+                "ca-ircc-pr-province",
+                [
+                    {"year": 2025, "province": "Ontario", "total": 120},
+                    {"year": 2026, "province": "Ontario", "total": 130},
+                ],
+            )
+            stats = build_all_shards(out_dir, "2026-12-27T22:00:00Z", dataset_ids=["ca-ircc-pr-province"])
+            self.assertEqual(stats["total_shards"], 2)
+            idx = json.loads((out_dir / "v1" / "catalog" / "shards-index.json").read_text(encoding="utf-8"))
+            self.assertEqual(idx["summary"]["immutable_shards"], 1)
+            oa = build_openapi_31(["ca-ircc-pr-province"])
+            self.assertEqual(oa["openapi"], "3.1.0")
+            self.assertIn("/v1/datasets/{dataset_id}/shards/{partition}.json", oa["paths"])
+            schemas = build_json_schemas()
+            self.assertEqual(len(schemas), 3)
 
 
 if __name__ == "__main__":

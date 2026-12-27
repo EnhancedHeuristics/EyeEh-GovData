@@ -34,6 +34,16 @@
   ! Cache-Control
   Cache-Control: public, max-age=300, stale-while-revalidate=3600, stale-if-error=86400
 
+/api/openapi.json
+  Content-Type: application/json; charset=utf-8
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400, stale-if-error=86400
+
+/api/schemas/*
+  Content-Type: application/json; charset=utf-8
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400, stale-if-error=86400
+
 /explore/*
   ! Cache-Control
   Cache-Control: public, max-age=300, stale-while-revalidate=3600, stale-if-error=86400

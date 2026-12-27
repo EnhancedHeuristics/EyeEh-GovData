@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://govdata.eyeeh.ca/api/schemas/dataset-manifest.schema.json",
+  "title": "EyeEh GovData Provenance Manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "domain",
+    "tier",
+    "jurisdiction",
+    "license_id",
+    "record_count",
+    "mirrored_at",
+    "artifacts"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "dataset_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "domain": {
+      "type": "string"
+    },
+    "tier": {
+      "type": "string",
+      "enum": [
+        "federal",
+        "provincial",
+        "territorial",
+        "regional",
+        "municipal"
+      ]
+    },
+    "jurisdiction": {
+      "type": "string"
+    },
+    "title_en": {
+      "type": "string"
+    },
+    "title_fr": {
+      "type": "string"
+    },
+    "publisher_en": {
+      "type": "string"
+    },
+    "publisher_fr": {
+      "type": "string"
+    },
+    "license_id": {
+      "type": "string"
+    },
+    "license_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "upstream_portal_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "mirrored_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "record_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "string",
+              "number"
+            ]
+          }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "format",
+          "path",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "format": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    }
+  }
+}

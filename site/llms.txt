@@ -18,6 +18,9 @@
 - Provincial Scorecard JSON: https://govdata-api.eyeeh.ca/v1/catalog/provincial-scorecard.json
 - Deleted Records Archive JSON: https://govdata-api.eyeeh.ca/v1/catalog/deleted-records.json
 - Change History JSON: https://govdata-api.eyeeh.ca/v1/catalog/change-history.json
+- Shards Index JSON: https://govdata-api.eyeeh.ca/v1/catalog/shards-index.json
+- OpenAPI 3.1 Spec: https://govdata.eyeeh.ca/api/openapi.json
+- OpenAPI 3.1 Spec (R2): https://govdata-api.eyeeh.ca/v1/catalog/openapi.json
 - Cross-Canada Comparison: https://govdata.eyeeh.ca/compare/
 - API & SHA-256 Guide: https://govdata.eyeeh.ca/api/
 - Official Portals Directory: https://govdata.eyeeh.ca/portals/
