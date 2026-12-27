@@ -14,6 +14,10 @@
 - Immigration Summary JSON: https://govdata-api.eyeeh.ca/v1/catalog/immigration-summary.json
 - Global Search Index JSON: https://govdata-api.eyeeh.ca/v1/catalog/search-index.json
 - Automated Audit Flags JSON: https://govdata-api.eyeeh.ca/v1/catalog/audit-flags.json
+- Change Ledger & Deleted Records: https://govdata.eyeeh.ca/changes/
+- Provincial Scorecard JSON: https://govdata-api.eyeeh.ca/v1/catalog/provincial-scorecard.json
+- Deleted Records Archive JSON: https://govdata-api.eyeeh.ca/v1/catalog/deleted-records.json
+- Change History JSON: https://govdata-api.eyeeh.ca/v1/catalog/change-history.json
 - Cross-Canada Comparison: https://govdata.eyeeh.ca/compare/
 - API & SHA-256 Guide: https://govdata.eyeeh.ca/api/
 - Official Portals Directory: https://govdata.eyeeh.ca/portals/

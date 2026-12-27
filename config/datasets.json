@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "64 curated Tier-1 mirrored dataset specifications (35 row-level official tables + 29 cross-Canada catalog indexes) covering all 6 domains, 14 jurisdictions (CA + BC-NU), and 8 major cities.",
+  "description": "70 curated Tier-1 mirrored dataset specifications (42 row-level official tables + 28 cross-Canada catalog indexes) covering all 6 domains, 14 jurisdictions (CA + BC-NU), and 8 major cities.",
   "datasets": [
     {
       "dataset_id": "ca-proactive-contracts",
@@ -143,20 +143,21 @@
       "portal_id": "qc-donnees-quebec",
       "license_id": "CC-BY-4.0",
       "cadence": "weekly",
-      "harvester": "ckan_search",
-      "max_records": 100,
-      "max_bytes": 5242880,
-      "upstream_url": "https://www.donneesquebec.ca/recherche/api/3/action/package_search?q=contrats+OR+subventions+OR+SEAO&rows=25",
+      "harvester": "ckan_ocds_json",
+      "resource_match": "hebdo_",
+      "max_records": 250,
+      "max_bytes": 26214400,
+      "upstream_url": "https://www.donneesquebec.ca/recherche/api/3/action/package_search?q=seao+contrats&rows=1",
       "portal_page_url": "https://www.donneesquebec.ca/",
       "allowed_hosts": [
         "www.donneesquebec.ca"
       ],
-      "title_en": "Québec SEAO Contracts & Grants Index",
-      "title_fr": "Index des contrats SEAO et subventions du Québec",
-      "summary_en": "Données Québec CKAN index of public procurement awards, SEAO contract feeds, and grant registries under CC BY 4.0.",
-      "summary_fr": "Index Données Québec des contrats publics SEAO et registres de subventions sous licence CC BY 4.0.",
+      "title_en": "Québec SEAO Public Contract Awards (Weekly OCDS)",
+      "title_fr": "Contrats publics SEAO du Québec (OCDS hebdomadaire)",
+      "summary_en": "Weekly Open Contracting Data Standard (OCDS 1.1) public contract awards harvested from Québec's SEAO feed under CC BY 4.0.",
+      "summary_fr": "Attributions hebdomadaires de contrats publics SEAO du Québec au format OCDS 1.1 sous licence CC BY 4.0.",
       "status": "active",
-      "data_kind": "catalog_index"
+      "data_kind": "row_level"
     },
     {
       "dataset_id": "ca-osfi-frfi",
@@ -1717,6 +1718,196 @@
       "title_fr": "Comptes publics de la CB — Dépenses par compte BTA",
       "summary_en": "Latest British Columbia BTA transaction account expenditure extract published through the BC Data Catalogue datastore.",
       "summary_fr": "Dernier extrait des dépenses par compte BTA de la Colombie-Britannique publié dans le catalogue de données CB.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "ca-statcan-population",
+      "domain": "economy-stats",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-statcan",
+      "license_id": "StatCan-Open",
+      "cadence": "monthly",
+      "harvester": "statcan_csv_zip",
+      "data_kind": "row_level",
+      "max_records": 450,
+      "max_bytes": 5242880,
+      "upstream_url": "https://www150.statcan.gc.ca/n1/tbl/csv/17100009-eng.zip",
+      "portal_page_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710000901",
+      "allowed_hosts": [
+        "www150.statcan.gc.ca"
+      ],
+      "min_ref_date": "2020-01",
+      "sort_by": "ref_date",
+      "sort_desc": true,
+      "title_en": "Statistics Canada Quarterly Population Estimates",
+      "title_fr": "Estimations trimestrielles de la population (Statistique Canada)",
+      "summary_en": "Quarterly population estimates for Canada and all 13 provinces and territories (Table 17-10-0009-01).",
+      "summary_fr": "Estimations trimestrielles de la population pour le Canada et les 13 provinces et territoires (tableau 17-10-0009-01).",
+      "status": "active"
+    },
+    {
+      "dataset_id": "ca-statcan-csi",
+      "domain": "health-environment",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-statcan",
+      "license_id": "StatCan-Open",
+      "cadence": "monthly",
+      "harvester": "statcan_csv_zip",
+      "data_kind": "row_level",
+      "max_records": 500,
+      "max_bytes": 5242880,
+      "upstream_url": "https://www150.statcan.gc.ca/n1/tbl/csv/35100026-eng.zip",
+      "portal_page_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3510002601",
+      "allowed_hosts": [
+        "www150.statcan.gc.ca"
+      ],
+      "filter_in": {
+        "Statistics": [
+          "Crime severity index",
+          "Violent crime severity index",
+          "Non-violent crime severity index"
+        ]
+      },
+      "metric_col": "Statistics",
+      "min_ref_date": "2021",
+      "strip_geo_code": true,
+      "sort_by": "ref_date",
+      "sort_desc": true,
+      "title_en": "Statistics Canada Crime Severity Index (CSI)",
+      "title_fr": "Indice de gravité de la criminalité (Statistique Canada)",
+      "summary_en": "Annual overall, violent, and non-violent Crime Severity Index for Canada, provinces, territories, and CMAs (Table 35-10-0026-01).",
+      "summary_fr": "Indice annuel de gravité de la criminalité global, avec et sans violence par juridiction et RMR (tableau 35-10-0026-01).",
+      "status": "active"
+    },
+    {
+      "dataset_id": "ca-statcan-housing-starts",
+      "domain": "economy-stats",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-statcan",
+      "license_id": "StatCan-Open",
+      "cadence": "monthly",
+      "harvester": "statcan_csv_zip",
+      "data_kind": "row_level",
+      "max_records": 400,
+      "max_bytes": 5242880,
+      "upstream_url": "https://www150.statcan.gc.ca/n1/tbl/csv/34100158-eng.zip",
+      "portal_page_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410015801",
+      "allowed_hosts": [
+        "www150.statcan.gc.ca"
+      ],
+      "min_ref_date": "2022-01",
+      "sort_by": "ref_date",
+      "sort_desc": true,
+      "title_en": "Statistics Canada Monthly Housing Starts (SAAR)",
+      "title_fr": "Mises en chantier résidentielles mensuelles (Statistique Canada)",
+      "summary_en": "Monthly seasonally adjusted annual rate (SAAR) housing starts across Canada and provinces (Table 34-10-0158-01).",
+      "summary_fr": "Taux annuel désaisonnalisé des mises en chantier mensuelles au Canada et par province (tableau 34-10-0158-01).",
+      "status": "active"
+    },
+    {
+      "dataset_id": "ca-statcan-nhpi",
+      "domain": "economy-stats",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-statcan",
+      "license_id": "StatCan-Open",
+      "cadence": "monthly",
+      "harvester": "statcan_csv_zip",
+      "data_kind": "row_level",
+      "max_records": 400,
+      "max_bytes": 5242880,
+      "upstream_url": "https://www150.statcan.gc.ca/n1/tbl/csv/18100205-eng.zip",
+      "portal_page_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810020501",
+      "allowed_hosts": [
+        "www150.statcan.gc.ca"
+      ],
+      "filter_equals": {
+        "New housing price indexes": "Total (house and land)"
+      },
+      "min_ref_date": "2024-01",
+      "sort_by": "ref_date",
+      "sort_desc": true,
+      "title_en": "Statistics Canada New Housing Price Index (NHPI)",
+      "title_fr": "Indice des prix des logements neufs (Statistique Canada)",
+      "summary_en": "Monthly New Housing Price Index (Total house and land) across Canada, provinces, and metro regions (Table 18-10-0205-01).",
+      "summary_fr": "Indice mensuel des prix des logements neufs (maison et terrain) au Canada, provinces et RMR (tableau 18-10-0205-01).",
+      "status": "active"
+    },
+    {
+      "dataset_id": "ca-statcan-rents",
+      "domain": "economy-stats",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-statcan",
+      "license_id": "StatCan-Open",
+      "cadence": "monthly",
+      "harvester": "statcan_csv_zip",
+      "data_kind": "row_level",
+      "max_records": 450,
+      "max_bytes": 5242880,
+      "upstream_url": "https://www150.statcan.gc.ca/n1/tbl/csv/34100133-eng.zip",
+      "portal_page_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410013301",
+      "allowed_hosts": [
+        "www150.statcan.gc.ca"
+      ],
+      "filter_equals": {
+        "Type of structure": "Row and apartment structures of three units and over",
+        "Type of unit": "Two bedroom units"
+      },
+      "min_ref_date": "2024",
+      "sort_by": "ref_date",
+      "sort_desc": true,
+      "title_en": "CMHC / StatCan Average 2-Bedroom Rents by City",
+      "title_fr": "Loyers moyens (2 chambres) par ville — SCHL / StatCan",
+      "summary_en": "Average monthly rents for two-bedroom apartments and row units across Canadian CMAs (Table 34-10-0133-01).",
+      "summary_fr": "Loyers mensuels moyens pour logements de deux chambres dans les RMR canadiennes (tableau 34-10-0133-01).",
+      "status": "active"
+    },
+    {
+      "dataset_id": "ca-contracts-department-agg",
+      "domain": "spending",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-open-canada",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "monthly",
+      "harvester": "ckan_datastore",
+      "data_kind": "row_level",
+      "max_records": 300,
+      "fetch_limit": 700,
+      "max_bytes": 5242880,
+      "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=Proactive+Disclosure+-+Contracts&rows=2",
+      "portal_page_url": "https://open.canada.ca/en/search/contracts",
+      "allowed_hosts": [
+        "open.canada.ca"
+      ],
+      "resource_match": "Aggregated Total",
+      "rename_fields": {
+        "year": "year",
+        "owner_org_title": "department",
+        "contract_goods_number_of": "goods_count",
+        "contracts_goods_original_value": "goods_cad",
+        "contracts_service_original_value": "services_cad",
+        "contracts_construction_original_value": "construction_cad",
+        "acquisition_card_transactions_total_value": "acq_card_cad"
+      },
+      "numeric_fields": [
+        "year",
+        "goods_count",
+        "goods_cad",
+        "services_cad",
+        "construction_cad",
+        "acq_card_cad"
+      ],
+      "sort_by": "acq_card_cad",
+      "sort_desc": true,
+      "title_en": "Federal Department Contract & Acquisition Card Totals",
+      "title_fr": "Totaux annuels des contrats et cartes d'achat par ministère",
+      "summary_en": "Multi-year federal department rollup of goods, services, construction contracts under $10K, and acquisition card spending.",
+      "summary_fr": "Cumul pluriannuel par ministère fédéral des contrats de biens, services, construction et cartes d'achat.",
       "status": "active"
     }
   ]

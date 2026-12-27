@@ -1555,6 +1555,232 @@
       });
   }
 
+  function hydrateCompareScorecard() {
+    var grid = document.getElementById("heatmap-grid");
+    var metricSel = document.getElementById("heatmap-metric");
+    var tbody = document.getElementById("scorecard-tbody");
+    var statusEl = document.getElementById("heatmap-status");
+    if (!grid || !tbody) return;
+
+    var jurRows = [];
+    var fmtMetric = {
+      population: function (v) { return v >= 1e6 ? (v / 1e6).toFixed(2) + "M" : Math.round(v / 1e3) + "k"; },
+      csi_overall: function (v) { return Number(v).toFixed(1); },
+      pr_per_1k: function (v) { return Number(v).toFixed(1); },
+      housing_starts: function (v) { return v >= 1e3 ? (v / 1e3).toFixed(1) + "k" : String(Math.round(v)); },
+      avg_rent_2br_cad: function (v) { return "$" + Math.round(v).toLocaleString("en-CA"); },
+      mp_seats: function (v) { return String(Math.round(v)); },
+      lmia_positions: function (v) { return Number(v).toLocaleString("en-CA"); }
+    };
+
+    function paintHeatmap() {
+      if (!jurRows.length) return;
+      var key = metricSel ? metricSel.value : "population";
+      var byCode = {};
+      var vals = [];
+      for (var i = 0; i < jurRows.length; i += 1) {
+        var row = jurRows[i];
+        byCode[row.code] = row;
+        var v = row[key];
+        if (row.code !== "CA" && v !== null && v !== undefined && !isNaN(Number(v))) vals.push(Number(v));
+      }
+      vals.sort(function (a, b) { return a - b; });
+      var minV = vals.length ? vals[0] : 0;
+      var maxV = vals.length ? vals[vals.length - 1] : 1;
+      var span = maxV - minV || 1;
+      var tiles = grid.querySelectorAll("[data-heat-jur]");
+      for (var t = 0; t < tiles.length; t += 1) {
+        var tile = tiles[t];
+        var code = tile.getAttribute("data-heat-jur");
+        var rec = byCode[code];
+        for (var h = 1; h <= 5; h += 1) tile.classList.remove("heat-" + h);
+        var valSpan = tile.querySelector(".heat-val");
+        if (!rec || rec[key] === null || rec[key] === undefined || isNaN(Number(rec[key]))) {
+          if (valSpan) valSpan.textContent = "—";
+          continue;
+        }
+        var num = Number(rec[key]);
+        if (valSpan) valSpan.textContent = (fmtMetric[key] ? fmtMetric[key](num) : String(num));
+        if (code === "CA") {
+          tile.classList.add("tile-tier-federal");
+        } else {
+          var norm = (num - minV) / span;
+          var bucket = Math.min(5, Math.max(1, Math.floor(norm * 5) + 1));
+          tile.classList.add("heat-" + bucket);
+        }
+      }
+      if (statusEl) {
+        var optLabel = metricSel && metricSel.options[metricSel.selectedIndex] ? metricSel.options[metricSel.selectedIndex].textContent : key;
+        statusEl.textContent = "Showing " + optLabel + " across Canada + 13 provinces/territories.";
+      }
+    }
+
+    if (metricSel) metricSel.addEventListener("change", paintHeatmap);
+
+    window.fetch(API_ORIGIN + "/v1/catalog/provincial-scorecard.json", { method: "GET" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.jurisdictions)) return;
+        jurRows = data.jurisdictions;
+        clearNode(tbody);
+        for (var i = 0; i < jurRows.length; i += 1) {
+          var j = jurRows[i];
+          var tr = document.createElement("tr");
+          var tdJur = document.createElement("td");
+          var a = document.createElement("a");
+          a.href = "/jurisdictions/" + String(j.code || "").toLowerCase() + "/";
+          a.textContent = j.code + " — " + (currentLang() === "fr" ? (j.name_fr || j.name_en) : j.name_en);
+          tdJur.appendChild(a);
+          tr.appendChild(tdJur);
+          var popStr = j.population ? Number(j.population).toLocaleString("en-CA") + (j.pop_yoy_pct !== null && j.pop_yoy_pct !== undefined ? " (" + (j.pop_yoy_pct >= 0 ? "+" : "") + j.pop_yoy_pct + "%)" : "") : "—";
+          var vals = [
+            popStr,
+            j.csi_overall !== null && j.csi_overall !== undefined ? String(j.csi_overall) : "—",
+            j.housing_starts !== null && j.housing_starts !== undefined ? Number(j.housing_starts).toLocaleString("en-CA") : "—",
+            j.avg_rent_2br_cad !== null && j.avg_rent_2br_cad !== undefined ? "$" + Number(j.avg_rent_2br_cad).toLocaleString("en-CA") : "—",
+            j.pr_per_1k !== null && j.pr_per_1k !== undefined ? String(j.pr_per_1k) : "—",
+            String(j.lmia_positions || 0),
+            String(j.mp_seats || 0),
+          ];
+          for (var c = 0; c < vals.length; c += 1) {
+            var td = document.createElement("td");
+            td.textContent = vals[c];
+            tr.appendChild(td);
+          }
+          tbody.appendChild(tr);
+        }
+        paintHeatmap();
+      })
+      .catch(function () {
+        if (statusEl) statusEl.textContent = "Provincial scorecard endpoint is temporarily unavailable.";
+      });
+  }
+
+  function hydrateChanges() {
+    var monBody = document.getElementById("mon-tbody");
+    var delBody = document.getElementById("del-tbody");
+    var runsBody = document.getElementById("runs-tbody");
+    if (!monBody || !delBody) return;
+
+    var qInput = document.getElementById("del-q");
+    var dsSel = document.getElementById("del-ds");
+    var resetBtn = document.getElementById("del-reset");
+    var delStatus = document.getElementById("del-status");
+    var allDeleted = [];
+
+    function renderDeleted() {
+      var q = (qInput ? qInput.value : "").trim().toLowerCase();
+      var ds = dsSel ? dsSel.value : "";
+      var filtered = allDeleted.filter(function (r) {
+        if (ds && r.dataset_id !== ds) return false;
+        if (q) {
+          var hay = ((r.dataset_id || "") + " " + (r.label || "") + " " + (r.detail || "")).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+      clearNode(delBody);
+      if (!filtered.length) {
+        var trE = document.createElement("tr");
+        var tdE = document.createElement("td");
+        tdE.colSpan = 5;
+        tdE.className = "hint-line";
+        tdE.textContent = allDeleted.length
+          ? "No archived records match the current filter."
+          : "Baseline initialized — zero upstream records have been removed since tracking began. Any record removed from a monitored dataset in future sync runs will be preserved here automatically.";
+        trE.appendChild(tdE);
+        delBody.appendChild(trE);
+      } else {
+        for (var i = 0; i < filtered.length; i += 1) {
+          var rec = filtered[i];
+          var tr = document.createElement("tr");
+          var vals = [rec.dataset_id || "—", rec.label || "—", rec.detail || "—", (rec.last_seen_at || "—").slice(0, 10), (rec.detected_at || "—").slice(0, 10)];
+          for (var c = 0; c < vals.length; c += 1) {
+            var td = document.createElement("td");
+            td.textContent = vals[c];
+            tr.appendChild(td);
+          }
+          delBody.appendChild(tr);
+        }
+      }
+      if (delStatus) delStatus.textContent = "Showing " + filtered.length + " of " + allDeleted.length + " archived removed record(s).";
+    }
+
+    var ctrls = [qInput, dsSel];
+    for (var k = 0; k < ctrls.length; k += 1) {
+      if (ctrls[k]) { ctrls[k].addEventListener("input", renderDeleted); ctrls[k].addEventListener("change", renderDeleted); }
+    }
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        if (qInput) qInput.value = "";
+        if (dsSel) dsSel.value = "";
+        renderDeleted();
+      });
+    }
+    var form = document.getElementById("del-filter-form");
+    if (form) form.addEventListener("submit", function (ev) { ev.preventDefault(); renderDeleted(); });
+
+    Promise.all([
+      window.fetch(API_ORIGIN + "/v1/catalog/change-history.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      window.fetch(API_ORIGIN + "/v1/catalog/deleted-records.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+    ]).then(function (pair) {
+      var hist = pair[0];
+      var del = pair[1];
+      var setTxt = function (id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; };
+      if (hist && hist.summary) {
+        setTxt("chg-kpi-datasets", String(hist.summary.monitored_datasets || 0));
+        setTxt("chg-kpi-rows", Number(hist.summary.fingerprinted_rows || 0).toLocaleString("en-CA"));
+        setTxt("chg-kpi-added", String(hist.summary.added_this_run || 0));
+        setTxt("chg-kpi-modified", String(hist.summary.modified_this_run || 0));
+        setTxt("chg-kpi-deleted", String(hist.summary.total_archived_deleted || 0));
+      }
+      if (hist && Array.isArray(hist.monitored)) {
+        clearNode(monBody);
+        for (var i = 0; i < hist.monitored.length; i += 1) {
+          var m = hist.monitored[i];
+          var tr = document.createElement("tr");
+          var vals = [
+            m.dataset_id,
+            Array.isArray(m.key_fields) ? m.key_fields.join(", ") : "—",
+            String(m.rows || 0),
+            String(m.added || 0),
+            String(m.modified || 0),
+            String(m.removed || 0),
+            (m.checked_at || "—").slice(0, 19).replace("T", " "),
+          ];
+          for (var c = 0; c < vals.length; c += 1) {
+            var td = document.createElement("td");
+            td.textContent = vals[c];
+            tr.appendChild(td);
+          }
+          monBody.appendChild(tr);
+          if (dsSel) {
+            var o = document.createElement("option");
+            o.value = m.dataset_id;
+            o.textContent = m.dataset_id;
+            dsSel.appendChild(o);
+          }
+        }
+      }
+      if (runsBody && hist && Array.isArray(hist.runs)) {
+        clearNode(runsBody);
+        for (var ri = 0; ri < hist.runs.length; ri += 1) {
+          var rn = hist.runs[ri];
+          var rtr = document.createElement("tr");
+          var rvals = [(rn.run_at || "—").slice(0, 19).replace("T", " "), String(rn.monitored_datasets || 0), String(rn.fingerprinted_rows || 0), String(rn.added || 0), String(rn.modified || 0), String(rn.removed || 0)];
+          for (var rc = 0; rc < rvals.length; rc += 1) {
+            var rtd = document.createElement("td");
+            rtd.textContent = rvals[rc];
+            rtr.appendChild(rtd);
+          }
+          runsBody.appendChild(rtr);
+        }
+      }
+      allDeleted = del && Array.isArray(del.records) ? del.records : [];
+      renderDeleted();
+    });
+  }
+
   function hydrateInsights() {
     if (!document.getElementById("insight-macro")) return;
 
@@ -1775,6 +2001,36 @@
         }
       })
       .catch(function () { /* ignore offline */ });
+
+    window.fetch(API_ORIGIN + "/v1/catalog/provincial-scorecard.json", { method: "GET" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !Array.isArray(d.jurisdictions)) return;
+        var ca = null;
+        for (var i = 0; i < d.jurisdictions.length; i += 1) {
+          if (d.jurisdictions[i].code === "CA") { ca = d.jurisdictions[i]; break; }
+        }
+        var setTxt = function (id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; };
+        if (ca) {
+          if (ca.population) setTxt("ins-pop", Number(ca.population).toLocaleString("en-CA"));
+          if (ca.pop_date) setTxt("ins-pop-d", "As of " + ca.pop_date + (ca.pop_yoy_pct !== null ? " (" + (ca.pop_yoy_pct >= 0 ? "+" : "") + ca.pop_yoy_pct + "% YoY)" : ""));
+          if (ca.csi_overall !== null && ca.csi_overall !== undefined) setTxt("ins-csi", String(ca.csi_overall));
+          if (ca.csi_year) setTxt("ins-csi-d", "Year " + ca.csi_year + " (StatCan)");
+          if (ca.housing_starts !== null && ca.housing_starts !== undefined) setTxt("ins-hs", Number(ca.housing_starts).toLocaleString("en-CA"));
+          if (ca.housing_starts_date) setTxt("ins-hs-d", "As of " + ca.housing_starts_date + " SAAR");
+          if (ca.nhpi_index !== null && ca.nhpi_index !== undefined) setTxt("ins-nhpi", String(ca.nhpi_index));
+          if (ca.nhpi_date) setTxt("ins-nhpi-d", "As of " + ca.nhpi_date + " (2016-12=100)");
+        }
+        var rentCities = Array.isArray(d.top_rent_cities) ? d.top_rent_cities.slice(0, 12) : [];
+        renderSvgBarChart(
+          document.getElementById("ins-rent-chart"),
+          rentCities.map(function (c) {
+            return { label: c.city, value: Number(c.rent_cad || 0), display: "$" + Number(c.rent_cad || 0).toLocaleString("en-CA") + "/mo" };
+          }),
+          30
+        );
+      })
+      .catch(function () { /* ignore offline */ });
   }
 
   applyTheme(readPref(THEME_KEY, "system"));
@@ -1791,5 +2047,7 @@
   hydrateFederatedPortals();
   hydrateParliament();
   hydrateImmigration();
+  hydrateCompareScorecard();
+  hydrateChanges();
   hydrateInsights();
 })();

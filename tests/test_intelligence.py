@@ -5,6 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
+from scripts.lib.change_tracker import update_change_artifacts
 from scripts.lib.intelligence import generate_intelligence_artifacts
 
 
@@ -103,7 +104,19 @@ class IntelligenceTests(unittest.TestCase):
             prev_catalog = {"datasets": [{"dataset_id": "ca-recalls-safety", "record_count": 1, "sha256_json": "old"}]}
 
             sizes = generate_intelligence_artifacts(out_dir, catalog_items, "2026-12-27T20:05:00Z", prev_catalog=prev_catalog)
-            self.assertEqual(set(sizes.keys()), {"parliament-dossiers.json", "immigration-summary.json", "search-index.json", "audit-flags.json"})
+            self.assertEqual(
+                set(sizes.keys()),
+                {
+                    "parliament-dossiers.json",
+                    "immigration-summary.json",
+                    "search-index.json",
+                    "audit-flags.json",
+                    "provincial-scorecard.json",
+                    "change-baseline.json",
+                    "deleted-records.json",
+                    "change-history.json",
+                },
+            )
 
             parl = json.loads((out_dir / "v1" / "catalog" / "parliament-dossiers.json").read_text(encoding="utf-8"))
             self.assertEqual(parl["summary"]["total_mps"], 3)
@@ -124,6 +137,39 @@ class IntelligenceTests(unittest.TestCase):
             self.assertEqual(audit["mp_outliers"][0]["name"], "Sam Roy")
             self.assertEqual(audit["high_gov_charities"][0]["gov_share_pct"], 90.0)
             self.assertEqual(audit["summary"]["changes_detected"], 2)
+
+            sc = json.loads((out_dir / "v1" / "catalog" / "provincial-scorecard.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(sc["jurisdictions"]), 14)
+
+    def test_change_tracker_archives_deleted_records(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp)
+            self._write_dataset(
+                out_dir,
+                "ca-hoc-members",
+                [
+                    {"person_id": "1", "name": "Alice A", "constituency": "Riding 1", "province": "ON"},
+                    {"person_id": "2", "name": "Bob B", "constituency": "Riding 2", "province": "BC"},
+                ],
+            )
+            update_change_artifacts(out_dir, "2026-12-27T01:00:00Z", allow_remote_seed=False)
+            # Second run: Bob removed, Alice modified, Carol added
+            self._write_dataset(
+                out_dir,
+                "ca-hoc-members",
+                [
+                    {"person_id": "1", "name": "Alice A Updated", "constituency": "Riding 1", "province": "ON"},
+                    {"person_id": "3", "name": "Carol C", "constituency": "Riding 3", "province": "AB"},
+                ],
+            )
+            update_change_artifacts(out_dir, "2026-12-28T01:00:00Z", allow_remote_seed=False)
+            hist = json.loads((out_dir / "v1" / "catalog" / "change-history.json").read_text(encoding="utf-8"))
+            self.assertEqual(hist["summary"]["added_this_run"], 1)
+            self.assertEqual(hist["summary"]["modified_this_run"], 1)
+            self.assertEqual(hist["summary"]["removed_this_run"], 1)
+            self.assertEqual(hist["summary"]["total_archived_deleted"], 1)
+            deleted = json.loads((out_dir / "v1" / "catalog" / "deleted-records.json").read_text(encoding="utf-8"))
+            self.assertEqual(deleted["records"][0]["label"], "Bob B")
 
 
 if __name__ == "__main__":

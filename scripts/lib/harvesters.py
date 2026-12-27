@@ -30,6 +30,8 @@ ALLOWED_HARVESTERS = frozenset(
         "ckan_datastore",
         "ckan_json_resource",
         "ckan_xlsx_latest",
+        "ckan_ocds_json",
+        "statcan_csv_zip",
         "direct_csv",
         "hoc_mp_expenses",
         "ircc_tsv_rollup",
@@ -1606,6 +1608,188 @@ def _harvest_ckan_xlsx_latest(
     )
 
 
+def _harvest_statcan_csv_zip(
+    dataset: dict[str, Any],
+    opener: urllib.request.OpenerDirector | None = None,
+) -> HarvestResult:
+    res = fetch_bytes_quarantined(
+        dataset["upstream_url"],
+        dataset["allowed_hosts"],
+        max_bytes=int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    if res.status != 200:
+        raise RuntimeError(f"HTTP {res.status} fetching StatCan ZIP {dataset['upstream_url']}")
+    min_ref = str(dataset.get("min_ref_date") or "").strip()
+    filter_eq: dict[str, str] = {
+        str(k).strip(): str(v).strip() for k, v in (dataset.get("filter_equals") or {}).items()
+    }
+    filter_in: dict[str, set[str]] = {
+        str(k).strip(): {str(x).strip() for x in vals}
+        for k, vals in (dataset.get("filter_in") or {}).items()
+    }
+    metric_col = str(dataset.get("metric_col") or "").strip()
+    strip_geo = bool(dataset.get("strip_geo_code", False))
+
+    records: list[dict[str, Any]] = []
+    with zipfile.ZipFile(io.BytesIO(res.body)) as zf:
+        csv_names = [
+            n for n in zf.namelist()
+            if n.lower().endswith(".csv") and "metadata" not in n.lower()
+        ]
+        if not csv_names:
+            raise RuntimeError("StatCan ZIP contains no data CSV member")
+        with zf.open(csv_names[0]) as stream:
+            reader = csv.DictReader(io.TextIOWrapper(stream, encoding="utf-8-sig", errors="replace"))
+            for row in reader:
+                if not isinstance(row, dict):
+                    continue
+                ref = str(row.get("REF_DATE") or "").strip()
+                if min_ref and ref < min_ref:
+                    continue
+                skip = False
+                for fk, fval in filter_eq.items():
+                    if str(row.get(fk) or "").strip() != fval:
+                        skip = True
+                        break
+                if skip:
+                    continue
+                for fk, allowed in filter_in.items():
+                    if str(row.get(fk) or "").strip() not in allowed:
+                        skip = True
+                        break
+                if skip:
+                    continue
+                val = _parse_number(row.get("VALUE"))
+                if val is None:
+                    continue
+                geo = strip_html(str(row.get("GEO") or "").strip(), max_len=120)
+                if strip_geo:
+                    geo = re.sub(r"\s*\[\d+\]\s*$", "", geo)
+                rec: dict[str, Any] = {"ref_date": ref, "geo": geo}
+                if metric_col:
+                    rec["metric"] = strip_html(str(row.get(metric_col) or "").strip(), max_len=80)
+                rec["uom"] = strip_html(str(row.get("UOM") or "").strip(), max_len=48)
+                rec["value"] = val
+                records.append(rec)
+
+    sort_by = str(dataset.get("sort_by") or "ref_date")
+    sort_desc = bool(dataset.get("sort_desc", True))
+    if sort_by == "ref_date" and sort_desc:
+        records.sort(key=lambda r: (str(r.get("geo") or ""), str(r.get("metric") or "")))
+        records.sort(key=lambda r: str(r.get("ref_date") or ""), reverse=True)
+    elif sort_by == "value":
+        records.sort(key=lambda r: float(r.get("value") or 0.0), reverse=sort_desc)
+    else:
+        records.sort(key=lambda r: str(r.get(sort_by) or ""), reverse=sort_desc)
+
+    limit = int(dataset.get("max_records", 450))
+    records = records[:limit]
+    fields = [{"name": "ref_date", "type": "string"}, {"name": "geo", "type": "string"}]
+    if metric_col:
+        fields.append({"name": "metric", "type": "string"})
+    fields.extend([{"name": "uom", "type": "string"}, {"name": "value", "type": "number"}])
+    return HarvestResult(
+        records=records,
+        fields=fields,
+        upstream_etag=res.etag,
+        upstream_last_modified=res.last_modified,
+    )
+
+
+def _harvest_ckan_ocds_json(
+    dataset: dict[str, Any],
+    opener: urllib.request.OpenerDirector | None = None,
+) -> HarvestResult:
+    payload, _, _ = _fetch_json(
+        dataset["upstream_url"],
+        dataset["allowed_hosts"],
+        int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    res_obj = (payload or {}).get("result") or {}
+    pkgs = res_obj.get("results") if isinstance(res_obj.get("results"), list) else [res_obj]
+    needle = str(dataset.get("resource_match") or "").lower()
+    json_url = ""
+    for pkg in pkgs:
+        if not isinstance(pkg, dict):
+            continue
+        for r in pkg.get("resources") or []:
+            if not isinstance(r, dict):
+                continue
+            if str(r.get("format") or "").strip().upper() != "JSON":
+                continue
+            cand = str(r.get("url") or "").strip()
+            name_low = str(r.get("name") or "").lower()
+            if cand and (not needle or needle in name_low or needle in cand.lower()):
+                json_url = cand
+                break
+        if json_url:
+            break
+    if not json_url:
+        raise RuntimeError(f"No matching OCDS JSON resource ({needle or 'JSON'}) found in CKAN response")
+    if json_url.startswith("/"):
+        json_url = urllib.parse.urljoin(dataset["upstream_url"], json_url)
+    validate_public_https_url(json_url, allowed_hosts=dataset["allowed_hosts"], label="ocds_json_url")
+    data, etag, last_mod = _fetch_json(
+        json_url,
+        dataset["allowed_hosts"],
+        int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    releases = (data or {}).get("releases") or [] if isinstance(data, dict) else []
+    records: list[dict[str, Any]] = []
+    for rel in releases:
+        if not isinstance(rel, dict):
+            continue
+        awards = [a for a in (rel.get("awards") or []) if isinstance(a, dict)]
+        best_amt: float | None = None
+        best_supplier = ""
+        for aw in awards:
+            amt = _parse_number((aw.get("value") or {}).get("amount"))
+            if amt is not None and (best_amt is None or float(amt) > best_amt):
+                best_amt = float(amt)
+                sup_list = aw.get("suppliers") or []
+                if sup_list and isinstance(sup_list[0], dict):
+                    best_supplier = strip_html(str(sup_list[0].get("name") or "").strip(), max_len=140)
+        if best_amt is None or best_amt <= 0:
+            continue
+        buyer_name = strip_html(str((rel.get("buyer") or {}).get("name") or "").strip(), max_len=140)
+        title = strip_html(str((rel.get("tender") or {}).get("title") or "").strip(), max_len=180)
+        tags = rel.get("tag") or []
+        tag_str = ", ".join(strip_html(str(t), max_len=40) for t in tags[:3]) if isinstance(tags, list) else ""
+        records.append(
+            {
+                "ocid": strip_html(str(rel.get("ocid") or "").strip(), max_len=48),
+                "date": str(rel.get("date") or "")[:10],
+                "buyer": buyer_name,
+                "supplier": best_supplier or "Unspecified",
+                "title": title,
+                "tag": tag_str,
+                "amount_cad": round(best_amt, 2),
+            }
+        )
+    records.sort(key=lambda r: float(r.get("amount_cad") or 0.0), reverse=True)
+    limit = int(dataset.get("max_records", 250))
+    records = records[:limit]
+    fields = [
+        {"name": "ocid", "type": "string"},
+        {"name": "date", "type": "string"},
+        {"name": "buyer", "type": "string"},
+        {"name": "supplier", "type": "string"},
+        {"name": "title", "type": "string"},
+        {"name": "tag", "type": "string"},
+        {"name": "amount_cad", "type": "number"},
+    ]
+    return HarvestResult(
+        records=records,
+        fields=fields,
+        upstream_etag=etag,
+        upstream_last_modified=last_mod,
+        note=f"OCDS resource: {json_url}",
+    )
+
+
 _HARVESTER_MAP: dict[
     str, Callable[[dict[str, Any], urllib.request.OpenerDirector | None], HarvestResult]
 ] = {
@@ -1615,6 +1799,8 @@ _HARVESTER_MAP: dict[
     "ckan_datastore": _harvest_ckan_datastore,
     "ckan_json_resource": _harvest_ckan_json_resource,
     "ckan_xlsx_latest": _harvest_ckan_xlsx_latest,
+    "ckan_ocds_json": _harvest_ckan_ocds_json,
+    "statcan_csv_zip": _harvest_statcan_csv_zip,
     "direct_csv": _harvest_direct_csv,
     "hoc_mp_expenses": _harvest_hoc_mp_expenses,
     "ircc_tsv_rollup": _harvest_ircc_tsv_rollup,

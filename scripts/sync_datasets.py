@@ -252,12 +252,12 @@ def main(argv: list[str] | None = None) -> int:
                     return 1
 
         catalog_items = _write_catalog_and_feed(out_dir, datasets_cfg, licenses_by_id, now_iso)
-        intel_sizes = generate_intelligence_artifacts(out_dir, catalog_items, now_iso, prev_catalog=prev_catalog)
+        intel_sizes = generate_intelligence_artifacts(out_dir, catalog_items, now_iso, prev_catalog=prev_catalog, allow_remote_seed=True)
         print(f"sync_datasets summary: succeeded={succeeded} failed={failures}")
         print("intelligence artifacts: " + ", ".join(f"{k}={v}B" for k, v in intel_sizes.items()))
     elif args.rebuild_intelligence:
         catalog_items = _write_catalog_and_feed(out_dir, datasets_cfg, licenses_by_id, now_iso)
-        intel_sizes = generate_intelligence_artifacts(out_dir, catalog_items, now_iso, prev_catalog=prev_catalog)
+        intel_sizes = generate_intelligence_artifacts(out_dir, catalog_items, now_iso, prev_catalog=prev_catalog, allow_remote_seed=True)
         print("intelligence rebuilt: " + ", ".join(f"{k}={v}B" for k, v in intel_sizes.items()))
 
     if args.publish_r2:

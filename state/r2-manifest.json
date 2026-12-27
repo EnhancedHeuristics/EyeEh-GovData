@@ -4,16 +4,34 @@
   "hard_limit_bytes": 9126805504,
   "objects": {
     "feeds/updates.xml": {
-      "bytes": 33241,
+      "bytes": 36561,
       "content_type": "application/atom+xml; charset=utf-8",
-      "sha256": "043fa0e380cbd93668c7952634f81e3696b193847dec1015235d6f41dc0ec123",
-      "updated_at": "2026-12-27T21:48:53Z"
+      "sha256": "142b11bc2802a8ad258dcd0b2450de58f2e9bda488bf659ddb51a20eb3160cf9",
+      "updated_at": "2026-12-27T21:59:15Z"
     },
     "v1/catalog/audit-flags.json": {
-      "bytes": 3085,
+      "bytes": 2994,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "9f280112997c08852af4dbc26bc46f2a6aa5d92c1cf81f09884238e1498617ed",
-      "updated_at": "2026-12-27T21:48:53Z"
+      "sha256": "a6e7c95f8b2e79df4ecc5783034db9e4e3ac546e908016943b52afdf72666176",
+      "updated_at": "2026-12-27T21:59:15Z"
+    },
+    "v1/catalog/change-baseline.json": {
+      "bytes": 378586,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "00431353a84b70afff761154c532d732d73676e7e5a095dc790eb0379ac965eb",
+      "updated_at": "2026-12-27T21:59:15Z"
+    },
+    "v1/catalog/change-history.json": {
+      "bytes": 3438,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "6e1e6e923bbb8af942306e270625fc27bb1669667466062e29987f2393740923",
+      "updated_at": "2026-12-27T21:59:15Z"
+    },
+    "v1/catalog/deleted-records.json": {
+      "bytes": 124,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "f7ac66221c21ff5f1742cb80622c32034c63d083f658d81462aec05d3ab6012b",
+      "updated_at": "2026-12-27T21:59:15Z"
     },
     "v1/catalog/federated-portals.json": {
       "bytes": 71831,
@@ -24,26 +42,32 @@
     "v1/catalog/immigration-summary.json": {
       "bytes": 26637,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "229863841ef6e76a9169273eeca0c00b7bddb9ca494f00321a53f7881d66f47d",
-      "updated_at": "2026-12-27T21:48:53Z"
+      "sha256": "17af020967bc09c9e41d1d78e86bd411b1002d00b6b2de50ff0abfae276ad964",
+      "updated_at": "2026-12-27T21:59:15Z"
     },
     "v1/catalog/index.json": {
-      "bytes": 72678,
+      "bytes": 79703,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "9a728799d74ef3767da74fd5cae7e841e5808aa4df4ae10479566b60ccc24f2d",
-      "updated_at": "2026-12-27T21:48:53Z"
+      "sha256": "77505403b2b2eabd9766b749660cf1e78ff848faee98e350e22fa72b10702d45",
+      "updated_at": "2026-12-27T21:59:15Z"
     },
     "v1/catalog/parliament-dossiers.json": {
       "bytes": 129917,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "2528d0139551e78a2e348713187d78db156fc7df2bbcf9925898d2b8db02e40e",
-      "updated_at": "2026-12-27T21:48:53Z"
+      "sha256": "59cee0f541eb7c45eef7aa1fc6333f4a37e6038e6add6b1c589c8127ed22ba35",
+      "updated_at": "2026-12-27T21:59:15Z"
+    },
+    "v1/catalog/provincial-scorecard.json": {
+      "bytes": 7277,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "de5cc883d56cb5df1ef3e41d26f0c35b13a29b34e2f8506a28dc64b4b48ef068",
+      "updated_at": "2026-12-27T21:59:15Z"
     },
     "v1/catalog/search-index.json": {
-      "bytes": 147684,
+      "bytes": 161339,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "797db6359e8bb458f253706a81b5389984c24ca4f3f45f280200584f6e4c27a2",
-      "updated_at": "2026-12-27T21:48:53Z"
+      "sha256": "26ebdffa412fd324b2a28006827123267d41665c9952fd426c7e6909749efdea",
+      "updated_at": "2026-12-27T21:59:15Z"
     },
     "v1/datasets/ab-calgary-building-permits/latest.csv": {
       "bytes": 12641,
@@ -404,6 +428,30 @@
       "content_type": "application/json; charset=utf-8",
       "sha256": "c23399d2812c4bb5f314517145b2b591a0d9344669638b9754b12bc1675ee4ae",
       "updated_at": "2026-12-27T21:02:16Z"
+    },
+    "v1/datasets/ca-contracts-department-agg/latest.csv": {
+      "bytes": 34014,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "faf13ba59f012b8504e897556a9087fd150ca1f9666f80435e1c0db2cbbcbb37",
+      "updated_at": "2026-12-27T21:59:15Z"
+    },
+    "v1/datasets/ca-contracts-department-agg/latest.json": {
+      "bytes": 64014,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "2268bb9f2d74f5b852dd1b97f2a3ca7da6df3553e3e136c9cd3a899f54edbf54",
+      "updated_at": "2026-12-27T21:59:15Z"
+    },
+    "v1/datasets/ca-contracts-department-agg/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "23b3752c98e8e3a2efa32bf3570ae0f05cb4b80934805451fb7a157405ddb0dc",
+      "updated_at": "2026-12-27T21:59:15Z"
+    },
+    "v1/datasets/ca-contracts-department-agg/manifest.json": {
+      "bytes": 1897,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "49638ab897dea8285eaf7c3146e3a0f45bba049ba25e037af79f69c932752108",
+      "updated_at": "2026-12-27T21:59:15Z"
     },
     "v1/datasets/ca-cra-charities-financial/latest.csv": {
       "bytes": 13983,
@@ -1005,6 +1053,126 @@
       "sha256": "546b3a9543ac6d2568ff57dc9ad96f9fc6392a4276efd609f8243c842edfaf7f",
       "updated_at": "2026-12-27T21:02:16Z"
     },
+    "v1/datasets/ca-statcan-csi/latest.csv": {
+      "bytes": 33780,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "f04f06afe7db76636bf840a86000da165250b644f31eee4568354e7cd24d1ab5",
+      "updated_at": "2026-12-27T21:59:15Z"
+    },
+    "v1/datasets/ca-statcan-csi/latest.json": {
+      "bytes": 58291,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "b23110c5848005ab6ae8f7799e7eed4421908e0c6764e2a9fb2bf53788fc415a",
+      "updated_at": "2026-12-27T21:59:15Z"
+    },
+    "v1/datasets/ca-statcan-csi/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "b94969492808db9a1dcb25e3b228934dbde7c88de2fec314071b65b28f4cbac1",
+      "updated_at": "2026-12-27T21:59:15Z"
+    },
+    "v1/datasets/ca-statcan-csi/manifest.json": {
+      "bytes": 1811,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "ee3158acc1bc30237ad5d549b2ab2deb9dd3b25f45ddb6ddef1597ddd5ee5540",
+      "updated_at": "2026-12-27T21:59:15Z"
+    },
+    "v1/datasets/ca-statcan-housing-starts/latest.csv": {
+      "bytes": 13361,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "51dc044a569d44e7f2e55493107f933010382841ce9ae3f8fb768d7dc48d8f26",
+      "updated_at": "2026-12-27T21:59:15Z"
+    },
+    "v1/datasets/ca-statcan-housing-starts/latest.json": {
+      "bytes": 29210,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "8d38cb053a25e2641cab7ef6d30182fc7cefba01ef6007280ac4f4fc4603fe2b",
+      "updated_at": "2026-12-27T21:59:15Z"
+    },
+    "v1/datasets/ca-statcan-housing-starts/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "084345d1932e94f4b72e32580ab66fe72dd6509aacb23336fbaeaf449059a60a",
+      "updated_at": "2026-12-27T21:59:15Z"
+    },
+    "v1/datasets/ca-statcan-housing-starts/manifest.json": {
+      "bytes": 1787,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "6059f355144c999ff7359add6af16091746fc1c666c313d1269faa0122cbb2a4",
+      "updated_at": "2026-12-27T21:59:15Z"
+    },
+    "v1/datasets/ca-statcan-nhpi/latest.csv": {
+      "bytes": 22721,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "1c0f77a45a14bf355856876b423846be7ff1a8cab903e6857cd7adaa566125db",
+      "updated_at": "2026-12-27T21:59:15Z"
+    },
+    "v1/datasets/ca-statcan-nhpi/latest.json": {
+      "bytes": 37220,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "145e8c97b7cff129e88a95b08531191bed49e2c4cdf9eee1410c81130d4dc656",
+      "updated_at": "2026-12-27T21:59:15Z"
+    },
+    "v1/datasets/ca-statcan-nhpi/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "6c6b985a2c7c93296566bb2081588d7f60162e07f450cac290dfd72a98dd8909",
+      "updated_at": "2026-12-27T21:59:15Z"
+    },
+    "v1/datasets/ca-statcan-nhpi/manifest.json": {
+      "bytes": 1763,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "cd32425e5e00e48bfdca6ec620819db96d76145695cb4e8fdb82f756fe0366e4",
+      "updated_at": "2026-12-27T21:59:15Z"
+    },
+    "v1/datasets/ca-statcan-population/latest.csv": {
+      "bytes": 15388,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "d4cae384ba8edac61e70ebe362ee142c589bda0fae1462cbab07612c347ac74d",
+      "updated_at": "2026-12-27T21:59:15Z"
+    },
+    "v1/datasets/ca-statcan-population/latest.json": {
+      "bytes": 30921,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "06c64471f31f0f5b70b75b2ef5c8094003674ca263514ab41d57e14bab5ea707",
+      "updated_at": "2026-12-27T21:59:15Z"
+    },
+    "v1/datasets/ca-statcan-population/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "f09f46469a3bf5708d1f80e0d1acd6bcb8e9b1dac6a9015ee155e70465adcb9c",
+      "updated_at": "2026-12-27T21:59:15Z"
+    },
+    "v1/datasets/ca-statcan-population/manifest.json": {
+      "bytes": 1770,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "3d644b06f1105f8100c073e35b0d2da0f4f7a8260b7191295ca6e019a633b8c9",
+      "updated_at": "2026-12-27T21:59:15Z"
+    },
+    "v1/datasets/ca-statcan-rents/latest.csv": {
+      "bytes": 19609,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "75eac33504a761dad2c089b5eea21d0af0034376be598819d6ab2916e29a57c0",
+      "updated_at": "2026-12-27T21:59:15Z"
+    },
+    "v1/datasets/ca-statcan-rents/latest.json": {
+      "bytes": 36499,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "d48d985ce23e2648fca9a57259a6e8e11abf138c86d2cfeaf067145f3c93ef08",
+      "updated_at": "2026-12-27T21:59:15Z"
+    },
+    "v1/datasets/ca-statcan-rents/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "a9ff2befb3aace34d2705a44a7c2409307340263cb9f2c1375e102ecd66c2519",
+      "updated_at": "2026-12-27T21:59:15Z"
+    },
+    "v1/datasets/ca-statcan-rents/manifest.json": {
+      "bytes": 1737,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "48ba51d12c61794842b913e4a790a28e9b65d632d24f8aca4aa3aa7922fdbd3a",
+      "updated_at": "2026-12-27T21:59:15Z"
+    },
     "v1/datasets/ca-tc-vehicle-recalls/latest.csv": {
       "bytes": 11571,
       "content_type": "text/csv; charset=utf-8",
@@ -1510,28 +1678,28 @@
       "updated_at": "2026-12-27T21:02:16Z"
     },
     "v1/datasets/qc-seao-contracts/latest.csv": {
-      "bytes": 4769,
+      "bytes": 55678,
       "content_type": "text/csv; charset=utf-8",
-      "sha256": "1828831e6fa16b8823481f75a7dcdf4adc5e0e19b09b39fd83b731be55a6088f",
-      "updated_at": "2026-12-27T20:50:58Z"
+      "sha256": "317399a5e508f86b6ceda98b47493c12413b056018fe7d80716a08ee426d5e4a",
+      "updated_at": "2026-12-27T21:59:15Z"
     },
     "v1/datasets/qc-seao-contracts/latest.json": {
-      "bytes": 6300,
+      "bytes": 74192,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "d629cb23e8916efa2b781cb96c85bbc3c6c03b5c3b20290b39f03800f92720e4",
-      "updated_at": "2026-12-27T21:02:16Z"
+      "sha256": "39a7cd2dd070fb68379607cbe233bdb40b448ac9bee52b9cdca20e7aaa4d24c6",
+      "updated_at": "2026-12-27T21:59:15Z"
     },
     "v1/datasets/qc-seao-contracts/latest.sha256": {
       "bytes": 155,
       "content_type": "text/plain; charset=utf-8",
-      "sha256": "29deb2c5669d26eaf9af3f9375bcfc40422f8ed3a170d979d192f14f1129363a",
-      "updated_at": "2026-12-27T21:02:16Z"
+      "sha256": "61adb002de141cb4be3e159bb46fddff994f1e2e84bedcbdbc6f155ead7414f6",
+      "updated_at": "2026-12-27T21:59:15Z"
     },
     "v1/datasets/qc-seao-contracts/manifest.json": {
-      "bytes": 1809,
+      "bytes": 1878,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "d708bb383e936eb1b65518ff56a9580779f36ece9400f8cbe810f22d2f887d56",
-      "updated_at": "2026-12-27T21:02:16Z"
+      "sha256": "8cb4e1cd376499d0f340c4cad8144ceccc202f522869a3d59ae6b42657231fcd",
+      "updated_at": "2026-12-27T21:59:15Z"
     },
     "v1/datasets/sk-geohub-catalog/latest.csv": {
       "bytes": 15444,
@@ -1584,6 +1752,6 @@
   },
   "schema_version": 1,
   "soft_limit_bytes": 8589934592,
-  "total_bytes": 3067689,
-  "updated_at": "2026-12-27T21:48:53Z"
+  "total_bytes": 4006616,
+  "updated_at": "2026-12-27T21:59:15Z"
 }

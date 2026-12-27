@@ -1165,3 +1165,47 @@ h3 {
 .dossier-panel {
   border-left: 4px solid var(--accent);
 }
+
+/* Wave 6: Interactive Canada Metric Heat-Map Ramp (Zero inline styles) */
+.heatmap-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.7rem 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.heat-swatch {
+  display: inline-block;
+  width: 16px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid var(--border-strong);
+}
+
+.heat-1 { background: #dbeafe; border-color: #60a5fa; color: #1e3a8a; }
+.heat-2 { background: #93c5fd; border-color: #3b82f6; color: #1e3a8a; }
+.heat-3 { background: #fde68a; border-color: #d97706; color: #78350f; }
+.heat-4 { background: #fdba74; border-color: #ea580c; color: #7c2d12; }
+.heat-5 { background: #fca5a5; border-color: #b70011; color: #7f1d1d; }
+
+.heat-1 .carto-meta, .heat-2 .carto-meta, .heat-3 .carto-meta, .heat-4 .carto-meta, .heat-5 .carto-meta {
+  color: inherit;
+  font-weight: 700;
+}
+
+:root[data-theme="dark"] .heat-1 { background: #1e3a5f; border-color: #60a5fa; color: #dbeafe; }
+:root[data-theme="dark"] .heat-2 { background: #1d4ed8; border-color: #93c5fd; color: #eff6ff; }
+:root[data-theme="dark"] .heat-3 { background: #78350f; border-color: #f59e0b; color: #fef3c7; }
+:root[data-theme="dark"] .heat-4 { background: #9a3412; border-color: #fb923c; color: #ffedd5; }
+:root[data-theme="dark"] .heat-5 { background: #7f1d1d; border-color: #f87171; color: #fee2e2; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .heat-1 { background: #1e3a5f; border-color: #60a5fa; color: #dbeafe; }
+  :root:not([data-theme="light"]) .heat-2 { background: #1d4ed8; border-color: #93c5fd; color: #eff6ff; }
+  :root:not([data-theme="light"]) .heat-3 { background: #78350f; border-color: #f59e0b; color: #fef3c7; }
+  :root:not([data-theme="light"]) .heat-4 { background: #9a3412; border-color: #fb923c; color: #ffedd5; }
+  :root:not([data-theme="light"]) .heat-5 { background: #7f1d1d; border-color: #f87171; color: #fee2e2; }
+}

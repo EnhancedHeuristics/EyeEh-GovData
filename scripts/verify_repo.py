@@ -35,6 +35,7 @@ REQUIRED_ROOT_FILES = (
     "state/r2-manifest.json",
     "scripts/lib/__init__.py",
     "scripts/lib/fetch_quarantine.py",
+    "scripts/lib/change_tracker.py",
     "scripts/lib/harvesters.py",
     "scripts/lib/intelligence.py",
     "scripts/lib/normalize.py",

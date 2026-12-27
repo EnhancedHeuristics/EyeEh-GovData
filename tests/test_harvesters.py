@@ -325,6 +325,73 @@ class HarvestersTests(unittest.TestCase):
         self.assertEqual(len(r_ds2.records), 1)
         self.assertEqual(r_ds2.records[0]["bn"], "222")
 
+    def test_wave6_harvesters(self) -> None:
+        # 1. statcan_csv_zip with filter_in, min_ref_date, strip_geo_code
+        zbuf = io.BytesIO()
+        with zipfile.ZipFile(zbuf, "w") as zf:
+            zf.writestr("35100026_MetaData.csv", "dummy")
+            zf.writestr(
+                "35100026.csv",
+                "REF_DATE,GEO,Statistics,UOM,VALUE\n"
+                "2020,Ontario [35],Crime severity index,Index,55.0\n"
+                "2025,Ontario [35],Crime severity index,Index,58.2\n"
+                "2025,Alberta [48],Other metric,Index,99.9\n"
+                "2025,Yukon [60],Crime severity index,Index,..\n",
+            )
+        r_stc = harvest_dataset(
+            _spec(
+                "statcan_csv_zip",
+                "https://www150.statcan.gc.ca/n1/tbl/csv/35100026-eng.zip",
+                "www150.statcan.gc.ca",
+                filter_in={"Statistics": ["Crime severity index"]},
+                metric_col="Statistics",
+                min_ref_date="2021",
+                strip_geo_code=True,
+                sort_by="ref_date",
+                sort_desc=True,
+            ),
+            opener=_FakeOpener([zbuf.getvalue()]),  # type: ignore[arg-type]
+        )
+        self.assertEqual(len(r_stc.records), 1)
+        self.assertEqual(r_stc.records[0]["geo"], "Ontario")
+        self.assertEqual(r_stc.records[0]["value"], 58.2)
+
+        # 2. ckan_ocds_json extracting highest-value award per release
+        ocds_pkg = {"result": {"results": [{"resources": [
+            {"format": "JSON", "name": "hebdo_2026.json", "url": "https://www.donneesquebec.ca/hebdo_2026.json"}
+        ]}]}}
+        ocds_data = {"releases": [
+            {
+                "ocid": "ocds-1",
+                "date": "2026-12-16T09:00:00-05:00",
+                "tag": ["award"],
+                "buyer": {"name": "Ville de Montréal"},
+                "tender": {"title": "Snow removal"},
+                "awards": [{"value": {"amount": 50000.5}, "suppliers": [{"name": "Entreprise A"}]}],
+            },
+            {
+                "ocid": "ocds-2",
+                "date": "2026-12-17T09:00:00-05:00",
+                "tag": ["contract"],
+                "buyer": {"name": "Ville de Québec"},
+                "tender": {"title": "Bridge painting"},
+                "awards": [{"value": {"amount": 120000.0}, "suppliers": [{"name": "Entreprise B"}]}],
+            },
+        ]}
+        r_ocds = harvest_dataset(
+            _spec(
+                "ckan_ocds_json",
+                "https://www.donneesquebec.ca/recherche/api/3/action/package_search?q=seao",
+                "www.donneesquebec.ca",
+                resource_match="hebdo_",
+            ),
+            opener=_FakeOpener([json.dumps(ocds_pkg).encode("utf-8"), json.dumps(ocds_data).encode("utf-8")]),  # type: ignore[arg-type]
+        )
+        self.assertEqual(len(r_ocds.records), 2)
+        self.assertEqual(r_ocds.records[0]["ocid"], "ocds-2")
+        self.assertEqual(r_ocds.records[0]["supplier"], "Entreprise B")
+        self.assertEqual(r_ocds.records[0]["amount_cad"], 120000.0)
+
 
 if __name__ == "__main__":
     unittest.main()

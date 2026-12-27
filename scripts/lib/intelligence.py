@@ -11,7 +11,44 @@ import statistics
 from typing import Any
 import unicodedata
 
+from scripts.lib.change_tracker import update_change_artifacts
 from scripts.lib.normalize import canonical_json_bytes
+
+_JUR_CODE_MAP = {
+    "canada": "CA",
+    "british columbia": "BC",
+    "alberta": "AB",
+    "saskatchewan": "SK",
+    "manitoba": "MB",
+    "ontario": "ON",
+    "quebec": "QC",
+    "new brunswick": "NB",
+    "nova scotia": "NS",
+    "prince edward island": "PE",
+    "newfoundland and labrador": "NL",
+    "yukon": "YT",
+    "northwest territories": "NT",
+    "nunavut": "NU",
+}
+
+_JUR_NAMES = {
+    "CA": ("Canada", "Canada"),
+    "BC": ("British Columbia", "Colombie-Britannique"),
+    "AB": ("Alberta", "Alberta"),
+    "SK": ("Saskatchewan", "Saskatchewan"),
+    "MB": ("Manitoba", "Manitoba"),
+    "ON": ("Ontario", "Ontario"),
+    "QC": ("Québec", "Québec"),
+    "NB": ("New Brunswick", "Nouveau-Brunswick"),
+    "NS": ("Nova Scotia", "Nouvelle-Écosse"),
+    "PE": ("Prince Edward Island", "Île-du-Prince-Édouard"),
+    "NL": ("Newfoundland and Labrador", "Terre-Neuve-et-Labrador"),
+    "YT": ("Yukon", "Yukon"),
+    "NT": ("Northwest Territories", "Territoires du Nord-Ouest"),
+    "NU": ("Nunavut", "Nunavut"),
+}
+
+_JUR_ORDER = ("CA", "BC", "AB", "SK", "MB", "ON", "QC", "NB", "NS", "PE", "NL", "YT", "NT", "NU")
 
 _DASH_RE = re.compile(r"[\u2010-\u2015\u2212]+")
 _NON_ALNUM_RE = re.compile(r"[^a-z0-9]+")
@@ -375,6 +412,39 @@ def build_search_index(
             }
         )
 
+    seao_rows, _ = _load_staged_records(out_dir, "qc-seao-contracts")
+    for r in seao_rows[:60]:
+        sup = str(r.get("supplier") or "").strip()
+        if not sup or sup.lower() in seen_rec:
+            continue
+        seen_rec.add(sup.lower())
+        items.append(
+            {
+                "kind": "recipient",
+                "title": sup,
+                "subtitle": f"QC SEAO · {r.get('buyer', '')}",
+                "jur": "QC",
+                "href": "/explore/?dataset=qc-seao-contracts",
+            }
+        )
+
+    dept_rows, _ = _load_staged_records(out_dir, "ca-contracts-department-agg")
+    seen_dept: set[str] = set()
+    for r in dept_rows[:60]:
+        dept = str(r.get("department") or "").strip()
+        if not dept or dept.lower() in seen_dept:
+            continue
+        seen_dept.add(dept.lower())
+        items.append(
+            {
+                "kind": "recipient",
+                "title": dept,
+                "subtitle": f"Federal Dept Rollup · {r.get('year', '')}",
+                "jur": "CA",
+                "href": "/explore/?dataset=ca-contracts-department-agg",
+            }
+        )
+
     return {
         "schema_version": 1,
         "generated_at": generated_at,
@@ -498,13 +568,213 @@ def build_audit_flags(
     }
 
 
+def _map_jur_code(geo: str) -> str | None:
+    nk = _norm_key(geo)
+    if nk in _JUR_CODE_MAP:
+        return _JUR_CODE_MAP[nk]
+    return None
+
+
+def _map_rent_prov(geo: str) -> str | None:
+    low = geo.lower()
+    if "ottawa-gatineau" in low:
+        return "QC" if "quebec part" in low else "ON"
+    if "," in geo:
+        suffix = _norm_key(geo.rsplit(",", 1)[1])
+        if suffix in _JUR_CODE_MAP and _JUR_CODE_MAP[suffix] != "CA":
+            return _JUR_CODE_MAP[suffix]
+    return _map_jur_code(geo)
+
+
+def build_provincial_scorecard(
+    out_dir: Path,
+    parl: dict[str, Any],
+    generated_at: str,
+) -> dict[str, Any]:
+    pop_rows, _ = _load_staged_records(out_dir, "ca-statcan-population")
+    csi_rows, _ = _load_staged_records(out_dir, "ca-statcan-csi")
+    hs_rows, _ = _load_staged_records(out_dir, "ca-statcan-housing-starts")
+    nhpi_rows, _ = _load_staged_records(out_dir, "ca-statcan-nhpi")
+    rent_rows, _ = _load_staged_records(out_dir, "ca-statcan-rents")
+    pr_rows, _ = _load_staged_records(out_dir, "ca-ircc-pr-province")
+    lmia_rows, _ = _load_staged_records(out_dir, "ca-esdc-lmia-positive")
+
+    cards: dict[str, dict[str, Any]] = {
+        code: {
+            "code": code,
+            "name_en": _JUR_NAMES[code][0],
+            "name_fr": _JUR_NAMES[code][1],
+            "population": None,
+            "pop_date": None,
+            "pop_yoy_pct": None,
+            "csi_overall": None,
+            "csi_violent": None,
+            "csi_non_violent": None,
+            "csi_year": None,
+            "housing_starts": None,
+            "housing_starts_date": None,
+            "nhpi_index": None,
+            "nhpi_date": None,
+            "avg_rent_2br_cad": None,
+            "rent_year": None,
+            "pr_latest": None,
+            "pr_per_1k": None,
+            "lmia_positions": 0,
+            "mp_seats": 0,
+            "mp_avg_spend_cad": None,
+        }
+        for code in _JUR_ORDER
+    }
+
+    # Population + YoY%
+    pop_series: dict[str, list[tuple[str, float]]] = {}
+    for r in pop_rows:
+        code = _map_jur_code(str(r.get("geo") or ""))
+        if not code or not isinstance(r.get("value"), (int, float)):
+            continue
+        pop_series.setdefault(code, []).append((str(r.get("ref_date") or ""), float(r["value"])))
+    for code, pts in pop_series.items():
+        pts.sort(key=lambda x: x[0])
+        cur_d, cur_v = pts[-1]
+        cards[code]["population"] = int(round(cur_v))
+        cards[code]["pop_date"] = cur_d
+        # Compare roughly 4 quarters earlier (same month prior year)
+        prev_yr = str(int(cur_d[:4]) - 1) + cur_d[4:] if len(cur_d) >= 4 and cur_d[:4].isdigit() else ""
+        prev_match = next((v for d, v in pts if d == prev_yr), None)
+        if prev_match and prev_match > 0:
+            cards[code]["pop_yoy_pct"] = round(((cur_v - prev_match) / prev_match) * 100.0, 2)
+
+    # CSI (latest year per jurisdiction)
+    csi_latest: dict[tuple[str, str], tuple[str, float]] = {}
+    for r in csi_rows:
+        code = _map_jur_code(str(r.get("geo") or ""))
+        metric = str(r.get("metric") or "").lower()
+        val = r.get("value")
+        ref = str(r.get("ref_date") or "")
+        if not code or not isinstance(val, (int, float)) or not ref:
+            continue
+        key = (code, metric)
+        if key not in csi_latest or ref > csi_latest[key][0]:
+            csi_latest[key] = (ref, float(val))
+    for (code, metric), (ref, val) in csi_latest.items():
+        cards[code]["csi_year"] = ref
+        if metric == "crime severity index":
+            cards[code]["csi_overall"] = round(val, 1)
+        elif metric == "violent crime severity index":
+            cards[code]["csi_violent"] = round(val, 1)
+        elif metric == "non-violent crime severity index":
+            cards[code]["csi_non_violent"] = round(val, 1)
+
+    # Housing starts (latest month)
+    hs_latest: dict[str, tuple[str, float]] = {}
+    for r in hs_rows:
+        code = _map_jur_code(str(r.get("geo") or ""))
+        if not code or not isinstance(r.get("value"), (int, float)):
+            continue
+        ref = str(r.get("ref_date") or "")
+        if code not in hs_latest or ref > hs_latest[code][0]:
+            hs_latest[code] = (ref, float(r["value"]))
+    for code, (ref, val) in hs_latest.items():
+        # StatCan Table 34-10-0158-01 reports SAAR housing starts with SCALAR_FACTOR="thousands"
+        cards[code]["housing_starts"] = int(round(val * 1000))
+        cards[code]["housing_starts_date"] = ref
+
+    # NHPI (latest month)
+    nhpi_latest: dict[str, tuple[str, float]] = {}
+    for r in nhpi_rows:
+        code = _map_jur_code(str(r.get("geo") or ""))
+        if not code or not isinstance(r.get("value"), (int, float)):
+            continue
+        ref = str(r.get("ref_date") or "")
+        if code not in nhpi_latest or ref > nhpi_latest[code][0]:
+            nhpi_latest[code] = (ref, float(r["value"]))
+    for code, (ref, val) in nhpi_latest.items():
+        cards[code]["nhpi_index"] = round(val, 1)
+        cards[code]["nhpi_date"] = ref
+
+    # Rents (2BR latest year average per province + top cities)
+    latest_rent_yr = max((str(r.get("ref_date") or "") for r in rent_rows), default="")
+    rent_by_prov: dict[str, list[float]] = {}
+    city_rents: list[dict[str, Any]] = []
+    seen_city: set[str] = set()
+    for r in rent_rows:
+        ref = str(r.get("ref_date") or "")
+        if latest_rent_yr and ref != latest_rent_yr:
+            continue
+        val = r.get("value")
+        geo = str(r.get("geo") or "").strip()
+        if not isinstance(val, (int, float)) or not geo or geo in seen_city:
+            continue
+        seen_city.add(geo)
+        city_rents.append({"city": geo, "rent_cad": int(round(float(val))), "year": ref})
+        pcode = _map_rent_prov(geo)
+        if pcode:
+            rent_by_prov.setdefault(pcode, []).append(float(val))
+        rent_by_prov.setdefault("CA", []).append(float(val))
+    for code, vals in rent_by_prov.items():
+        if vals:
+            cards[code]["avg_rent_2br_cad"] = int(round(sum(vals) / len(vals)))
+            cards[code]["rent_year"] = latest_rent_yr
+    city_rents.sort(key=lambda x: -x["rent_cad"])
+
+    # PR admissions latest year & per 1,000
+    pr_yr = max((int(r["year"]) for r in pr_rows if isinstance(r.get("year"), (int, float))), default=0)
+    pr_totals: dict[str, int] = {}
+    for r in pr_rows:
+        if r.get("year") != pr_yr:
+            continue
+        code = _map_jur_code(str(r.get("province") or ""))
+        if not code:
+            continue
+        tot = int(round(float(r.get("total") or 0)))
+        pr_totals[code] = pr_totals.get(code, 0) + tot
+        pr_totals["CA"] = pr_totals.get("CA", 0) + tot
+    for code, tot in pr_totals.items():
+        cards[code]["pr_latest"] = tot
+        pop = cards[code]["population"]
+        if isinstance(pop, int) and pop > 0:
+            cards[code]["pr_per_1k"] = round((tot / pop) * 1000.0, 2)
+
+    # LMIA positions from latest extract
+    for r in lmia_rows:
+        code = _map_jur_code(str(r.get("province") or ""))
+        pos = int(round(float(r.get("approved_positions") or 0)))
+        if code:
+            cards[code]["lmia_positions"] += pos
+        cards["CA"]["lmia_positions"] += pos
+
+    # MP seats & average spend from parliament dossiers
+    prov_spend: dict[str, list[float]] = {}
+    for m in parl.get("members") or []:
+        code = _map_jur_code(str(m.get("province") or ""))
+        if not code:
+            continue
+        cards[code]["mp_seats"] += 1
+        cards["CA"]["mp_seats"] += 1
+        if isinstance(m.get("total_cad"), (int, float)) and m["total_cad"] > 0:
+            prov_spend.setdefault(code, []).append(float(m["total_cad"]))
+            prov_spend.setdefault("CA", []).append(float(m["total_cad"]))
+    for code, svals in prov_spend.items():
+        if svals:
+            cards[code]["mp_avg_spend_cad"] = round(sum(svals) / len(svals), 2)
+
+    return {
+        "schema_version": 1,
+        "generated_at": generated_at,
+        "jurisdictions": [cards[c] for c in _JUR_ORDER],
+        "top_rent_cities": city_rents[:15],
+    }
+
+
 def generate_intelligence_artifacts(
     out_dir: Path,
     catalog_items: list[dict[str, Any]],
     generated_at: str,
     prev_catalog: dict[str, Any] | None = None,
+    *,
+    allow_remote_seed: bool = False,
 ) -> dict[str, int]:
-    """Write all 4 Wave 5 static intelligence JSON indexes under v1/catalog/."""
+    """Write all Wave 5/6 static intelligence and change-tracking JSONs under v1/catalog/."""
     cat_dir = out_dir / "v1" / "catalog"
     cat_dir.mkdir(parents=True, exist_ok=True)
 
@@ -512,6 +782,7 @@ def generate_intelligence_artifacts(
     imm = build_immigration_summary(out_dir, generated_at)
     sidx = build_search_index(out_dir, catalog_items, parl, imm, generated_at)
     audit = build_audit_flags(out_dir, catalog_items, prev_catalog, parl, generated_at)
+    scorecard = build_provincial_scorecard(out_dir, parl, generated_at)
 
     sizes: dict[str, int] = {}
     for name, obj in (
@@ -519,8 +790,12 @@ def generate_intelligence_artifacts(
         ("immigration-summary.json", imm),
         ("search-index.json", sidx),
         ("audit-flags.json", audit),
+        ("provincial-scorecard.json", scorecard),
     ):
         raw = canonical_json_bytes(obj)
         (cat_dir / name).write_bytes(raw)
         sizes[name] = len(raw)
+
+    chg_sizes = update_change_artifacts(out_dir, generated_at, allow_remote_seed=allow_remote_seed)
+    sizes.update(chg_sizes)
     return sizes

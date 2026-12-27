@@ -13,8 +13,8 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SITE_ORIGIN = "https://govdata.eyeeh.ca"
 API_ORIGIN = "https://govdata-api.eyeeh.ca"
-SCRIPT_VERSION = "7"
-CSS_VERSION = "7"
+SCRIPT_VERSION = "8"
+CSS_VERSION = "8"
 
 BRAND_SVG = (
     '<svg class="brand-mark" width="44" height="28" viewBox="0 0 44 28" aria-hidden="true" focusable="false">'
@@ -70,9 +70,10 @@ def _render_header(active_nav: str, *, include_controls: bool = True) -> str:
         ("parliament", "/parliament/", "Parliament", "Parlement"),
         ("immigration", "/immigration/", "Immigration", "Immigration"),
         ("insights", "/insights/", "Insights", "Analyses"),
+        ("changes", "/changes/", "Changes", "Changements"),
         ("explore", "/explore/", "Explore", "Explorer"),
         ("jurisdictions", "/jurisdictions/", "Jurisdictions", "Juridictions"),
-        ("portals", "/portals/", "Portals", "Portails"),
+        ("compare", "/compare/", "Compare", "Comparer"),
         ("api", "/api/", "API", "API"),
         ("about", "/about/", "About", "À propos"),
     ]
@@ -136,6 +137,10 @@ def _render_footer() -> str:
         f'{_bi("No user accounts, no tracking cookies, and no personal data collection. Cookieless aggregate analytics only.", "Aucun compte utilisateur, aucun témoin de suivi et aucune collecte de données personnelles. Mesures agrégées sans témoin uniquement.")}'
         "</p>"
         '<p class="footer-links">'
+        '<a href="/portals/" data-en="Official Portals" data-fr="Portails officiels">Official Portals</a>'
+        '<span aria-hidden="true">&middot;</span>'
+        '<a href="/changes/" data-en="Change & Deleted-Record Ledger" data-fr="Changements et suppressions">Change &amp; Deleted-Record Ledger</a>'
+        '<span aria-hidden="true">&middot;</span>'
         '<a href="/compare/" data-en="Compare Jurisdictions" data-fr="Comparer les juridictions">Compare Jurisdictions</a>'
         '<span aria-hidden="true">&middot;</span>'
         '<a href="/api/" data-en="Static API Docs" data-fr="Documentation API">Static API Docs</a>'
@@ -531,8 +536,8 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         '<div class="banner-body">'
         '<span class="status-glyph" aria-hidden="true">&#9670;</span>'
         "<div>"
-        f'{_bi("Wave 5 — Parliament & 343-MP Dossiers, Immigration/LMIA Hub, Live 2026 Recalls & Global Search", "Vague 5 — Parlement et 343 députés, immigration/EIMT, rappels 2026 et recherche globale", tag="p", cls="banner-title")}'
-        f'{_bi("Mirrored JSON/CSV datasets, entity dossiers, audit flags, and SHA-256 provenance manifests are served from govdata-api.eyeeh.ca with zero Cloudflare Workers and zero tracking cookies.", "Les jeux JSON/CSV, dossiers d\u2019entités, alertes d\u2019audit et manifestes SHA-256 sont servis depuis govdata-api.eyeeh.ca sans Worker Cloudflare ni témoin de suivi.", tag="p", cls="banner-detail")}'
+        f'{_bi("Wave 6 — StatCan Scorecard Heat-Map, Québec SEAO Awards, Change & Deleted-Record Ledger", "Vague 6 — Carte thermique StatCan, contrats SEAO et registre des changements", tag="p", cls="banner-title")}'
+        f'{_bi("Live normalized datasets, SHA-256 provenance manifests, entity dossiers, and persistent deleted-record tracking on govdata-api.eyeeh.ca — zero Workers, zero cookies.", "Jeux normalisés en direct, manifestes SHA-256, dossiers d\u2019entités et suivi persistant des suppressions sur govdata-api.eyeeh.ca — sans Worker ni témoin.", tag="p", cls="banner-detail")}'
         "</div></div></section>"
         '<section class="hero">'
         f'{_bi("Open Canadian Government Data", "Données ouvertes des gouvernements canadiens", tag="h1", cls="page-heading")}'
@@ -747,10 +752,64 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
             f'<td>{portal_counts.get(j["code"], 0)}P / <a href="/explore/?jur={_e(j["code"])}">{dataset_counts.get(j["code"], 0)}D</a></td>'
             "</tr>"
         )
+    heatmap_tiles = []
+    for jur in jurisdictions:
+        code = jur["code"]
+        slug = jur["slug"]
+        row = int(jur["cartogram_row"])
+        col = int(jur["cartogram_col"])
+        pos_cls = f"tile-r{row}-c{col}"
+        heatmap_tiles.append(
+            f'<a class="carto-tile {pos_cls} heatmap-tile" href="/jurisdictions/{_e(slug)}/" '
+            f'data-heat-jur="{_e(code)}" data-en-title="{_e(jur["name_en"])}" data-fr-title="{_e(jur["name_fr"])}">'
+            f'<span class="carto-code">{_e(code)}</span>'
+            f'<span class="carto-meta heat-val">—</span>'
+            "</a>"
+        )
     compare_body = (
-        f'<h1>{_bi("Cross-Canada Open-Data Comparison Matrix", "Matrice comparative des données ouvertes au Canada")}</h1>'
-        f'<p class="hero-lead">{_bi("Compare federal Canada and all 13 provinces and territories side by side across open-data portals, API protocols, licences, access-to-information statutes, legislatures, and statistical agencies.", "Comparez côte à côte le fédéral et les 13 provinces et territoires : portails, protocoles API, licences, lois d\u2019accès, assemblées législatives et agences statistiques.")}</p>'
+        f'<h1>{_bi("Cross-Canada Open-Data & Socio-Economic Comparison", "Comparaison socio-économique et données ouvertes au Canada")}</h1>'
+        f'<p class="hero-lead">{_bi("Explore the interactive Canada metric heat-map and live provincial scorecard powered by Statistics Canada, IRCC, ESDC, and House of Commons feeds, plus the legal/open-data matrix for all 14 jurisdictions.", "Explorez la carte thermique interactive et le tableau de bord provincial alimentés par Statistique Canada, IRCC, EDSC et la Chambre des communes, ainsi que la matrice légale des 14 juridictions.")}</p>'
+        '<section id="heatmap-section" class="card section-block" aria-labelledby="heatmap-h">'
+        '<div class="section-header-row">'
+        f'<h2 id="heatmap-h">{_bi("Interactive Canada Metric Heat-Map", "Carte thermique interactive du Canada")}</h2>'
+        '<div class="chart-picker-label">'
+        f'<label for="heatmap-metric">{_bi("Metric", "Indicateur")}</label>'
+        '<select id="heatmap-metric">'
+        '<option value="population" data-en="Population (StatCan)" data-fr="Population (StatCan)">Population (StatCan)</option>'
+        '<option value="csi_overall" data-en="Crime Severity Index (CSI)" data-fr="Indice de gravité de la criminalité">Crime Severity Index (CSI)</option>'
+        '<option value="pr_per_1k" data-en="PR Admissions per 1,000" data-fr="RP par 1 000 habitants">PR Admissions per 1,000</option>'
+        '<option value="housing_starts" data-en="Housing Starts (SAAR)" data-fr="Mises en chantier">Housing Starts (SAAR)</option>'
+        '<option value="avg_rent_2br_cad" data-en="Avg 2BR Rent (CAD)" data-fr="Loyer moyen 2 ch. ($ CA)">Avg 2BR Rent (CAD)</option>'
+        '<option value="mp_seats" data-en="Federal MP Seats" data-fr="Sièges de députés fédéraux">Federal MP Seats</option>'
+        '<option value="lmia_positions" data-en="Top LMIA Positions" data-fr="Postes EIMT (top)">Top LMIA Positions</option>'
+        '</select>'
+        '</div></div>'
+        f'<div id="heatmap-grid" class="cartogram-grid" role="group" aria-label="Canada Metric Heat-Map">{"".join(heatmap_tiles)}</div>'
+        '<p class="heatmap-legend">'
+        f'<span class="heat-swatch heat-1" aria-hidden="true"></span> {_bi("Lowest", "Bas")} '
+        '<span class="heat-swatch heat-2" aria-hidden="true"></span> '
+        '<span class="heat-swatch heat-3" aria-hidden="true"></span> '
+        '<span class="heat-swatch heat-4" aria-hidden="true"></span> '
+        f'<span class="heat-swatch heat-5" aria-hidden="true"></span> {_bi("Highest", "Élevé")} '
+        f'&middot; <a href="{API_ORIGIN}/v1/catalog/provincial-scorecard.json" rel="noopener noreferrer">provincial-scorecard.json</a>'
+        '</p>'
+        '<p id="heatmap-status" class="hint-line" aria-live="polite">Loading provincial scorecard...</p>'
+        '</section>'
+        '<section class="card section-block" aria-labelledby="scorecard-h">'
+        f'<h2 id="scorecard-h">{_bi("Live Provincial & Territorial Scorecard", "Tableau de bord provincial et territorial")}</h2>'
+        '<div class="table-wrap"><table id="scorecard-table" class="data-table"><thead><tr>'
+        f'<th scope="col">{_bi("Jurisdiction", "Juridiction")}</th>'
+        f'<th scope="col">{_bi("Population (YoY%)", "Population (Var. %)")}</th>'
+        f'<th scope="col">{_bi("CSI", "IGC")}</th>'
+        f'<th scope="col">{_bi("Housing Starts", "Mises en chantier")}</th>'
+        f'<th scope="col">{_bi("Avg 2BR Rent", "Loyer 2 ch.")}</th>'
+        f'<th scope="col">{_bi("PR / 1k", "RP / 1 000")}</th>'
+        f'<th scope="col">{_bi("LMIA Pos.", "EIMT")}</th>'
+        f'<th scope="col">{_bi("MPs", "Députés")}</th>'
+        '</tr></thead><tbody id="scorecard-tbody"></tbody></table></div>'
+        '</section>'
         '<section class="card search-panel" aria-label="Comparison filters">'
+        f'<h2>{_bi("Open-Data Legal & Protocol Matrix", "Matrice légale et protocoles de données ouvertes")}</h2>'
         '<form id="compare-filter-form" class="filter-bar">'
         '<div class="field-group">'
         f'<label for="compare-q">{_bi("Search", "Rechercher")}</label>'
@@ -841,6 +900,9 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         f'<tr><td><a href="{API_ORIGIN}/v1/catalog/immigration-summary.json" rel="noopener noreferrer"><code>/v1/catalog/immigration-summary.json</code></a></td><td>JSON</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Annual IRCC PR, study permit, IMP work permit, asylum trends, and latest ESDC positive LMIA rollups.", "Tendances annuelles IRCC (RP, études, travail PMI, asile) et employeurs EIMT positive d\u2019EDSC.")}</td></tr>'
         f'<tr><td><a href="{API_ORIGIN}/v1/catalog/search-index.json" rel="noopener noreferrer"><code>/v1/catalog/search-index.json</code></a></td><td>JSON</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Compact client-side global search index covering datasets, MPs, ridings, bills, LMIA employers, recipients, and charities.", "Index global léger couvrant jeux, députés, circonscriptions, projets de loi, EIMT, bénéficiaires et organismes.")}</td></tr>'
         f'<tr><td><a href="{API_ORIGIN}/v1/catalog/audit-flags.json" rel="noopener noreferrer"><code>/v1/catalog/audit-flags.json</code></a></td><td>JSON</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Automated change ledger, MP spending outliers vs. median, top government-funded charities, and freshness checks.", "Journal des changements, écarts de dépenses des députés, organismes financés et vérifications de fraîcheur.")}</td></tr>'
+        f'<tr><td><a href="{API_ORIGIN}/v1/catalog/provincial-scorecard.json" rel="noopener noreferrer"><code>/v1/catalog/provincial-scorecard.json</code></a></td><td>JSON</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Canada + 13 P/T scorecard joining StatCan population, CSI crime index, housing starts, NHPI, 2BR rents, IRCC PR/1k, LMIA, and MP seats.", "Tableau de bord CA + 13 P/T jumelant population, IGC, mises en chantier, IPLN, loyers, RP/1 000, EIMT et sièges.")}</td></tr>'
+        f'<tr><td><a href="{API_ORIGIN}/v1/catalog/deleted-records.json" rel="noopener noreferrer"><code>/v1/catalog/deleted-records.json</code></a></td><td>JSON</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Cumulative archive of upstream records removed from monitored official datasets between sync runs.", "Archive cumulative des enregistrements officiels retirés entre deux synchronisations.")}</td></tr>'
+        f'<tr><td><a href="{API_ORIGIN}/v1/catalog/change-history.json" rel="noopener noreferrer"><code>/v1/catalog/change-history.json</code></a></td><td>JSON</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Record-level diff counts (added, modified, removed) across 12 monitored high-scrutiny datasets.", "Statistiques d\u2019ajouts, modifications et suppressions sur 12 jeux de données surveillés.")}</td></tr>'
         f'<tr><td><code>/v1/datasets/&lt;id&gt;/manifest.json</code></td><td>JSON</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Provenance manifest: upstream URL, ETag, open licence, EN/FR attribution, and SHA-256 artifacts.", "Manifeste de provenance : URL source, ETag, licence ouverte, attribution EN/FR et empreintes SHA-256.")}</td></tr>'
         f'<tr><td><code>/v1/datasets/&lt;id&gt;/latest.json</code></td><td>JSON</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Normalized records array paired with column schema metadata.", "Tableau d\u2019enregistrements normalisés avec le schéma des colonnes.")}</td></tr>'
         f'<tr><td><code>/v1/datasets/&lt;id&gt;/latest.csv</code></td><td>CSV (UTF-8 LF)</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Direct spreadsheet and DuckDB/Pandas-ready CSV extract.", "Extraction CSV prête pour tableurs, DuckDB et Pandas.")}</td></tr>'
@@ -949,7 +1011,9 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         '</section>'
         '<section id="insight-audit" class="card section-block" aria-labelledby="ins-audit-h">'
         f'<div class="section-header-row"><h2 id="ins-audit-h">{_bi("5. Automated Audit Flags, Spending Outliers & Change Ledger", "5. Alertes d\u2019audit automatisées, écarts de dépenses et journal des changements")}</h2>'
-        f'<a class="btn btn-secondary btn-small" href="{API_ORIGIN}/v1/catalog/audit-flags.json" rel="noopener noreferrer">audit-flags.json</a></div>'
+        f'<div class="banner-actions">'
+        f'<a class="btn btn-primary btn-small" href="/changes/">{_bi("Open Change & Deleted-Record Ledger", "Registre des changements")}</a>'
+        f'<a class="btn btn-secondary btn-small" href="{API_ORIGIN}/v1/catalog/audit-flags.json" rel="noopener noreferrer">audit-flags.json</a></div></div>'
         '<p id="ins-audit-summary" class="hint-line">Loading automated audit checks...</p>'
         '<div class="two-col-grid">'
         '<div>'
@@ -963,6 +1027,17 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         '</div>'
         f'<h3>{_bi("Freshness & Dataset Change Checks", "Vérifications de fraîcheur et changements")}</h3>'
         '<ul id="ins-audit-freshness" class="clean-list"></ul>'
+        '</section>'
+        '<section id="insight-statcan" class="card section-block" aria-labelledby="ins-stc-h">'
+        f'<div class="section-header-row"><h2 id="ins-stc-h">{_bi("6. Housing, Population & Public Safety (Statistics Canada Live)", "6. Logement, population et sécurité publique (Statistique Canada)")}</h2>'
+        f'<a class="btn btn-secondary btn-small" href="/compare/">{_bi("Open Canada Heat-Map", "Carte thermique")}</a></div>'
+        '<div class="pulse-strip">'
+        f'<a class="pulse-card" href="/explore/?dataset=ca-statcan-population"><span class="kpi-label">{_bi("Canada Population", "Population du Canada")}</span><span id="ins-pop" class="pulse-value">—</span><span id="ins-pop-d" class="pulse-sub">StatCan 17-10-0009</span></a>'
+        f'<a class="pulse-card" href="/explore/?dataset=ca-statcan-csi"><span class="kpi-label">{_bi("Canada Crime Severity (CSI)", "IGC Canada")}</span><span id="ins-csi" class="pulse-value">—</span><span id="ins-csi-d" class="pulse-sub">StatCan 35-10-0026</span></a>'
+        f'<a class="pulse-card" href="/explore/?dataset=ca-statcan-housing-starts"><span class="kpi-label">{_bi("Housing Starts (SAAR)", "Mises en chantier")}</span><span id="ins-hs" class="pulse-value">—</span><span id="ins-hs-d" class="pulse-sub">StatCan 34-10-0158</span></a>'
+        f'<a class="pulse-card" href="/explore/?dataset=ca-statcan-nhpi"><span class="kpi-label">{_bi("New Housing Price Index", "IPLN Canada")}</span><span id="ins-nhpi" class="pulse-value">—</span><span id="ins-nhpi-d" class="pulse-sub">StatCan 18-10-0205</span></a>'
+        '</div>'
+        f'<div class="chart-wrap insights-chart-wrap"><h3 class="chart-title">{_bi("Top 12 Highest Average 2-Bedroom Rents by Canadian City (CAD / mo)", "12 villes canadiennes aux loyers 2 chambres les plus élevés ($ CA / mois)")}</h3><div id="ins-rent-chart"></div></div>'
         '</section>'
     )
     out["insights/index.html"] = _render_page(
@@ -1131,6 +1206,73 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         canonical_path="/immigration/",
         active_nav="immigration",
         body_html=immigration_body,
+    )
+
+    # New: Change & Deleted-Record Archive (/changes/)
+    changes_body = (
+        f'<h1>{_bi("Upstream Change Ledger & Deleted Records Archive", "Registre des changements et archive des suppressions")}</h1>'
+        f'<p class="hero-lead">{_bi("Deterministic SHA-256 primary-key snapshotting across 12 high-scrutiny official datasets detects added, modified, and removed government records between sync runs — archiving vanished rows publicly without a backend database.", "L\u2019empreinte SHA-256 déterministe sur 12 jeux officiels clés détecte les ajouts, modifications et suppressions d\u2019enregistrements entre deux synchronisations.")}</p>'
+        '<div class="pulse-strip">'
+        f'<div class="pulse-card"><span class="kpi-label">{_bi("Monitored Datasets", "Jeux surveillés")}</span><span id="chg-kpi-datasets" class="pulse-value">—</span><span class="pulse-sub">Primary-key SHA-256</span></div>'
+        f'<div class="pulse-card"><span class="kpi-label">{_bi("Fingerprinted Rows", "Lignes suivies")}</span><span id="chg-kpi-rows" class="pulse-value">—</span><span class="pulse-sub">Active baseline</span></div>'
+        f'<div class="pulse-card"><span class="kpi-label">{_bi("Added (Latest Run)", "Ajouts (dernier cycle)")}</span><span id="chg-kpi-added" class="pulse-value">—</span><span class="pulse-sub">New keys seen</span></div>'
+        f'<div class="pulse-card"><span class="kpi-label">{_bi("Modified (Latest Run)", "Modifiés (dernier cycle)")}</span><span id="chg-kpi-modified" class="pulse-value">—</span><span class="pulse-sub">Row hash changed</span></div>'
+        f'<div class="pulse-card"><span class="kpi-label">{_bi("Archived Removed Rows", "Lignes archivées retirées")}</span><span id="chg-kpi-deleted" class="pulse-value">—</span><span class="pulse-sub">Cumulative archive</span></div>'
+        '</div>'
+        '<section class="card section-block" aria-labelledby="del-h">'
+        f'<div class="section-header-row"><h2 id="del-h">{_bi("Archived Deleted / Removed Upstream Records", "Enregistrements officiels retirés / archivés")}</h2>'
+        f'<a class="btn btn-secondary btn-small" href="{API_ORIGIN}/v1/catalog/deleted-records.json" rel="noopener noreferrer">deleted-records.json</a></div>'
+        '<form id="del-filter-form" class="filter-bar">'
+        '<div class="field-group">'
+        f'<label for="del-q">{_bi("Search archived records", "Rechercher dans les archives")}</label>'
+        '<input id="del-q" type="search" placeholder="Vendor, bill, recall, MP...">'
+        '</div>'
+        '<div class="field-group">'
+        f'<label for="del-ds">{_bi("Dataset", "Jeu de données")}</label>'
+        '<select id="del-ds"><option value="" data-en="All monitored datasets" data-fr="Tous les jeux surveillés">All monitored datasets</option></select>'
+        '</div>'
+        f'<button type="button" id="del-reset" class="btn btn-secondary">{_bi("Reset", "Réinitialiser")}</button>'
+        '</form>'
+        '<p id="del-status" class="hint-line" aria-live="polite">Loading deleted-records archive...</p>'
+        '<div class="table-wrap"><table id="del-table" class="data-table"><thead><tr>'
+        f'<th scope="col">{_bi("Dataset", "Jeu")}</th>'
+        f'<th scope="col">{_bi("Record Label", "Libellé")}</th>'
+        f'<th scope="col">{_bi("Details", "Détails")}</th>'
+        f'<th scope="col">{_bi("Last Seen", "Dernière vue")}</th>'
+        f'<th scope="col">{_bi("Detected", "Détecté")}</th>'
+        '</tr></thead><tbody id="del-tbody"></tbody></table></div>'
+        '</section>'
+        '<section class="card section-block" aria-labelledby="mon-h">'
+        f'<div class="section-header-row"><h2 id="mon-h">{_bi("Monitored High-Scrutiny Datasets", "Jeux de données surveillés")}</h2>'
+        f'<a class="btn btn-secondary btn-small" href="{API_ORIGIN}/v1/catalog/change-history.json" rel="noopener noreferrer">change-history.json</a></div>'
+        '<div class="table-wrap"><table id="mon-table" class="data-table"><thead><tr>'
+        f'<th scope="col">{_bi("Dataset", "Jeu")}</th>'
+        f'<th scope="col">{_bi("Primary Key Fields", "Clés primaires")}</th>'
+        f'<th scope="col">{_bi("Rows", "Lignes")}</th>'
+        f'<th scope="col">{_bi("Added", "Ajouts")}</th>'
+        f'<th scope="col">{_bi("Modified", "Modifiés")}</th>'
+        f'<th scope="col">{_bi("Removed", "Retirés")}</th>'
+        f'<th scope="col">{_bi("Checked (UTC)", "Vérifié (UTC)")}</th>'
+        '</tr></thead><tbody id="mon-tbody"></tbody></table></div>'
+        '</section>'
+        '<section class="card section-block" aria-labelledby="runs-h">'
+        f'<h2 id="runs-h">{_bi("Recent Change-Tracking Runs", "Historique des vérifications")}</h2>'
+        '<div class="table-wrap"><table id="runs-table" class="data-table"><thead><tr>'
+        f'<th scope="col">{_bi("Run Time (UTC)", "Date (UTC)")}</th>'
+        f'<th scope="col">{_bi("Datasets", "Jeux")}</th>'
+        f'<th scope="col">{_bi("Rows", "Lignes")}</th>'
+        f'<th scope="col">{_bi("Added", "Ajouts")}</th>'
+        f'<th scope="col">{_bi("Modified", "Modifiés")}</th>'
+        f'<th scope="col">{_bi("Removed", "Retirés")}</th>'
+        '</tr></thead><tbody id="runs-tbody"></tbody></table></div>'
+        '</section>'
+    )
+    out["changes/index.html"] = _render_page(
+        title="Upstream Change Ledger & Deleted Records | EyeEh GovData",
+        description="Track added, modified, and removed official Canadian government records detected across monitored EyeEh GovData snapshots.",
+        canonical_path="/changes/",
+        active_nav="changes",
+        body_html=changes_body,
     )
 
     # Explore page (/explore/)
@@ -1409,6 +1551,10 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         f"- Immigration Summary JSON: {API_ORIGIN}/v1/catalog/immigration-summary.json\n"
         f"- Global Search Index JSON: {API_ORIGIN}/v1/catalog/search-index.json\n"
         f"- Automated Audit Flags JSON: {API_ORIGIN}/v1/catalog/audit-flags.json\n"
+        f"- Change Ledger & Deleted Records: {SITE_ORIGIN}/changes/\n"
+        f"- Provincial Scorecard JSON: {API_ORIGIN}/v1/catalog/provincial-scorecard.json\n"
+        f"- Deleted Records Archive JSON: {API_ORIGIN}/v1/catalog/deleted-records.json\n"
+        f"- Change History JSON: {API_ORIGIN}/v1/catalog/change-history.json\n"
         f"- Cross-Canada Comparison: {SITE_ORIGIN}/compare/\n"
         f"- API & SHA-256 Guide: {SITE_ORIGIN}/api/\n"
         f"- Official Portals Directory: {SITE_ORIGIN}/portals/\n"
@@ -1455,6 +1601,8 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         "/parliament/*\n  ! Cache-Control\n"
         f"  Cache-Control: {cache_mut}\n\n"
         "/immigration/*\n  ! Cache-Control\n"
+        f"  Cache-Control: {cache_mut}\n\n"
+        "/changes/*\n  ! Cache-Control\n"
         f"  Cache-Control: {cache_mut}\n\n"
         "/portals/*\n  ! Cache-Control\n"
         f"  Cache-Control: {cache_mut}\n\n"
