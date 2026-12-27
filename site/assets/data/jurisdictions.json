@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "description": "Federal (CA) plus all 13 Canadian provinces and territories with tile-cartogram grid positions.",
+  "jurisdictions": [
+    {
+      "code": "CA",
+      "slug": "ca",
+      "tier": "federal",
+      "name_en": "Canada (Federal)",
+      "name_fr": "Canada (Fédéral)",
+      "cartogram_row": 1,
+      "cartogram_col": 1,
+      "primary_portal_id": "ca-open-canada"
+    },
+    {
+      "code": "YT",
+      "slug": "yt",
+      "tier": "territorial",
+      "name_en": "Yukon",
+      "name_fr": "Yukon",
+      "cartogram_row": 1,
+      "cartogram_col": 2,
+      "primary_portal_id": "yt-open-gov"
+    },
+    {
+      "code": "NT",
+      "slug": "nt",
+      "tier": "territorial",
+      "name_en": "Northwest Territories",
+      "name_fr": "Territoires du Nord-Ouest",
+      "cartogram_row": 1,
+      "cartogram_col": 3,
+      "primary_portal_id": "nt-geomatics"
+    },
+    {
+      "code": "NU",
+      "slug": "nu",
+      "tier": "territorial",
+      "name_en": "Nunavut",
+      "name_fr": "Nunavut",
+      "cartogram_row": 1,
+      "cartogram_col": 4,
+      "primary_portal_id": "nu-stats"
+    },
+    {
+      "code": "BC",
+      "slug": "bc",
+      "tier": "provincial",
+      "name_en": "British Columbia",
+      "name_fr": "Colombie-Britannique",
+      "cartogram_row": 2,
+      "cartogram_col": 1,
+      "primary_portal_id": "bc-data-catalogue"
+    },
+    {
+      "code": "AB",
+      "slug": "ab",
+      "tier": "provincial",
+      "name_en": "Alberta",
+      "name_fr": "Alberta",
+      "cartogram_row": 2,
+      "cartogram_col": 2,
+      "primary_portal_id": "ab-open-gov"
+    },
+    {
+      "code": "SK",
+      "slug": "sk",
+      "tier": "provincial",
+      "name_en": "Saskatchewan",
+      "name_fr": "Saskatchewan",
+      "cartogram_row": 2,
+      "cartogram_col": 3,
+      "primary_portal_id": "sk-geohub"
+    },
+    {
+      "code": "MB",
+      "slug": "mb",
+      "tier": "provincial",
+      "name_en": "Manitoba",
+      "name_fr": "Manitoba",
+      "cartogram_row": 2,
+      "cartogram_col": 4,
+      "primary_portal_id": "mb-geoportal"
+    },
+    {
+      "code": "ON",
+      "slug": "on",
+      "tier": "provincial",
+      "name_en": "Ontario",
+      "name_fr": "Ontario",
+      "cartogram_row": 2,
+      "cartogram_col": 5,
+      "primary_portal_id": "on-data-catalogue"
+    },
+    {
+      "code": "QC",
+      "slug": "qc",
+      "tier": "provincial",
+      "name_en": "Québec",
+      "name_fr": "Québec",
+      "cartogram_row": 2,
+      "cartogram_col": 6,
+      "primary_portal_id": "qc-donnees-quebec"
+    },
+    {
+      "code": "NB",
+      "slug": "nb",
+      "tier": "provincial",
+      "name_en": "New Brunswick",
+      "name_fr": "Nouveau-Brunswick",
+      "cartogram_row": 3,
+      "cartogram_col": 6,
+      "primary_portal_id": "nb-geonb"
+    },
+    {
+      "code": "NS",
+      "slug": "ns",
+      "tier": "provincial",
+      "name_en": "Nova Scotia",
+      "name_fr": "Nouvelle-Écosse",
+      "cartogram_row": 3,
+      "cartogram_col": 7,
+      "primary_portal_id": "ns-open-data"
+    },
+    {
+      "code": "PE",
+      "slug": "pe",
+      "tier": "provincial",
+      "name_en": "Prince Edward Island",
+      "name_fr": "Île-du-Prince-Édouard",
+      "cartogram_row": 2,
+      "cartogram_col": 7,
+      "primary_portal_id": "pe-open-data"
+    },
+    {
+      "code": "NL",
+      "slug": "nl",
+      "tier": "provincial",
+      "name_en": "Newfoundland and Labrador",
+      "name_fr": "Terre-Neuve-et-Labrador",
+      "cartogram_row": 1,
+      "cartogram_col": 7,
+      "primary_portal_id": "nl-open-data"
+    }
+  ]
+}

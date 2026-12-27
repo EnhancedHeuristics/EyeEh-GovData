@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "zone": "eyeeh.ca",
+  "site_host": "govdata.eyeeh.ca",
+  "api_host": "govdata-api.eyeeh.ca",
+  "pages_project": "eyeeh-govdata",
+  "r2_bucket": "eyeeh-govdata-snapshots",
+  "geo_policy": "CA_only",
+  "universal_ssl_single_level": true,
+  "r2_custom_domain_min_tls": "1.3",
+  "r2_dev_disabled": true,
+  "smart_tiered_cache": true,
+  "api_allowed_methods": ["GET", "HEAD", "OPTIONS"],
+  "api_allowed_prefixes": [
+    "/v1/catalog/",
+    "/v1/datasets/",
+    "/v1/manifests/",
+    "/feeds/"
+  ],
+  "cache_control_mutable": "public, max-age=300, stale-while-revalidate=3600, stale-if-error=86400",
+  "cache_control_immutable_shard": "public, max-age=86400, stale-while-revalidate=604800, stale-if-error=604800",
+  "waf_rule_slots_budget": 5,
+  "waf_integration_notes": [
+    "Respect the eyeeh.ca zone Free-plan 5-rule custom WAF cap (ceh_waf_1..5).",
+    "Extend ceh_waf_1 with a govdata-api.eyeeh.ca branch allowing only GET/HEAD/OPTIONS on /v1/catalog/, /v1/datasets/, /v1/manifests/, and /feeds/ (blocking traversal and unknown paths with 0 R2 Class B reads).",
+    "Extend ceh_waf_5 to enforce Canada-only access on govdata.eyeeh.ca and govdata-api.eyeeh.ca while exempting /region-unavailable/, /assets/css/*, /robots.txt, /sitemap.xml, and /.well-known/*.",
+    "Extend ceh_hdr_2, ceh_rw_eyeeh_strip_qs, and ceh_cache_eyeeh_data (edge_ttl.mode: respect_origin) to include govdata-api.eyeeh.ca.",
+    "Always export a live ruleset backup and run cf rulesets entrypoint replace --validate-only before applying any zone update."
+  ],
+  "ceh_waf_1_govdata_api_branch": "(http.host eq \"govdata-api.eyeeh.ca\" and (not (http.request.method in {\"GET\" \"HEAD\" \"OPTIONS\"}) or http.request.uri.path contains \"..\" or not (starts_with(http.request.uri.path, \"/v1/catalog/\") or starts_with(http.request.uri.path, \"/v1/datasets/\") or starts_with(http.request.uri.path, \"/v1/manifests/\") or starts_with(http.request.uri.path, \"/feeds/\"))))"
+}

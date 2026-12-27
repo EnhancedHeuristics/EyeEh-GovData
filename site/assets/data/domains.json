@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "description": "Six canonical Canadian open government data domains for EyeEh GovData.",
+  "domains": [
+    {
+      "slug": "spending",
+      "name_en": "Public Spending, Contracts & Grants",
+      "name_fr": "Dépenses publiques, contrats et subventions",
+      "short_en": "Spending & Contracts",
+      "short_fr": "Dépenses et contrats",
+      "summary_en": "Federal proactive disclosure contracts, grants and contributions, public accounts, provincial transfer payments, salary disclosures, and municipal procurement awards.",
+      "summary_fr": "Contrats fédéraux publiés de façon proactive, subventions et contributions, comptes publics, paiements de transfert provinciaux, rémunérations et appels d'offres municipaux.",
+      "tiers": [
+        "federal",
+        "provincial",
+        "territorial",
+        "municipal"
+      ]
+    },
+    {
+      "slug": "registries",
+      "name_en": "Business, Charity & Regulator Registries",
+      "name_fr": "Registres d'entreprises, d'organismes et de régulateurs",
+      "short_en": "Registries",
+      "short_fr": "Registres",
+      "summary_en": "Open corporate registries (CBCA), CRA registered charities, OSFI federally regulated institutions, Bank of Canada RPAA payment providers, BC OrgBook, and Québec AMP RENA.",
+      "summary_fr": "Registres corporatifs ouverts (LCSA), organismes de bienfaisance de l'ARC, institutions sous réglementation fédérale (BSIF), fournisseurs de paiement (LPAP), OrgBook CB et RENA du Québec.",
+      "tiers": [
+        "federal",
+        "provincial",
+        "territorial",
+        "municipal"
+      ]
+    },
+    {
+      "slug": "legislation",
+      "name_en": "Legislation, Parliament & Gazettes",
+      "name_fr": "Législation, Parlement et gazettes officielles",
+      "short_en": "Legislation & Bills",
+      "short_fr": "Lois et projets de loi",
+      "summary_en": "Parliament of Canada LEGISinfo bills and votes, Justice Laws consolidated XML indexes, Canada Gazette metadata, and provincial legislative trackers.",
+      "summary_fr": "Projets de loi et votes LEGISinfo du Parlement du Canada, index XML des lois fédérales, métadonnées de la Gazette du Canada et suivis législatifs provinciaux.",
+      "tiers": [
+        "federal",
+        "provincial",
+        "territorial",
+        "municipal"
+      ]
+    },
+    {
+      "slug": "health-environment",
+      "name_en": "Health, Safety Recalls & Environment",
+      "name_fr": "Santé, rappels de sécurité et environnement",
+      "short_en": "Health & Environment",
+      "short_fr": "Santé et environnement",
+      "summary_en": "Health Canada and CFIA recalls, Drug Product Database extracts, Transport Canada vehicle safety recalls, ECCC pollutant inventories, water advisories, and local food inspections.",
+      "summary_fr": "Rappels de Santé Canada et de l'ACIA, base de données sur les produits pharmaceutiques, rappels de véhicules de Transports Canada, inventaire des polluants (INRP) et inspections alimentaires.",
+      "tiers": [
+        "federal",
+        "provincial",
+        "territorial",
+        "municipal"
+      ]
+    },
+    {
+      "slug": "economy-stats",
+      "name_en": "Statistics, Demographics & Economy",
+      "name_fr": "Statistiques, démographie et économie",
+      "short_en": "Economy & Stats",
+      "short_fr": "Économie et stats",
+      "summary_en": "Statistics Canada WDS indicator cubes (CPI, labour force, population, GDP), Bank of Canada Valet rates and FX series, housing data, and provincial statistical bureaus.",
+      "summary_fr": "Indicateurs de Statistique Canada (IPC, population active, population, PIB), séries de taux et change Valet de la Banque du Canada, habitation et instituts statistiques provinciaux.",
+      "tiers": [
+        "federal",
+        "provincial",
+        "territorial",
+        "municipal"
+      ]
+    },
+    {
+      "slug": "regional-municipal",
+      "name_en": "Regional & Municipal Open Data",
+      "name_fr": "Données ouvertes régionales et municipales",
+      "short_en": "Regional & Municipal",
+      "short_fr": "Régional et municipal",
+      "summary_en": "Federated municipal and regional open-data catalogs across Canada's major cities including Toronto, Montréal, Vancouver, Calgary, Edmonton, Ottawa, Winnipeg, and Halifax.",
+      "summary_fr": "Catalogues fédérés de données ouvertes municipales et régionales incluant Toronto, Montréal, Vancouver, Calgary, Edmonton, Ottawa, Winnipeg et Halifax.",
+      "tiers": [
+        "regional",
+        "municipal"
+      ]
+    }
+  ]
+}

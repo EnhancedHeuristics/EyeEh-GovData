@@ -1,0 +1,937 @@
+{
+  "schema_version": 1,
+  "api_origin": "https://govdata-api.eyeeh.ca",
+  "site_origin": "https://govdata.eyeeh.ca",
+  "counts": {
+    "domains": 6,
+    "jurisdictions": 14,
+    "portals": 27,
+    "datasets": 18,
+    "licenses": 25
+  },
+  "domains": [
+    {
+      "slug": "spending",
+      "name_en": "Public Spending, Contracts & Grants",
+      "name_fr": "Dépenses publiques, contrats et subventions",
+      "short_en": "Spending & Contracts",
+      "short_fr": "Dépenses et contrats",
+      "summary_en": "Federal proactive disclosure contracts, grants and contributions, public accounts, provincial transfer payments, salary disclosures, and municipal procurement awards.",
+      "summary_fr": "Contrats fédéraux publiés de façon proactive, subventions et contributions, comptes publics, paiements de transfert provinciaux, rémunérations et appels d'offres municipaux.",
+      "tiers": [
+        "federal",
+        "provincial",
+        "territorial",
+        "municipal"
+      ]
+    },
+    {
+      "slug": "registries",
+      "name_en": "Business, Charity & Regulator Registries",
+      "name_fr": "Registres d'entreprises, d'organismes et de régulateurs",
+      "short_en": "Registries",
+      "short_fr": "Registres",
+      "summary_en": "Open corporate registries (CBCA), CRA registered charities, OSFI federally regulated institutions, Bank of Canada RPAA payment providers, BC OrgBook, and Québec AMP RENA.",
+      "summary_fr": "Registres corporatifs ouverts (LCSA), organismes de bienfaisance de l'ARC, institutions sous réglementation fédérale (BSIF), fournisseurs de paiement (LPAP), OrgBook CB et RENA du Québec.",
+      "tiers": [
+        "federal",
+        "provincial",
+        "territorial",
+        "municipal"
+      ]
+    },
+    {
+      "slug": "legislation",
+      "name_en": "Legislation, Parliament & Gazettes",
+      "name_fr": "Législation, Parlement et gazettes officielles",
+      "short_en": "Legislation & Bills",
+      "short_fr": "Lois et projets de loi",
+      "summary_en": "Parliament of Canada LEGISinfo bills and votes, Justice Laws consolidated XML indexes, Canada Gazette metadata, and provincial legislative trackers.",
+      "summary_fr": "Projets de loi et votes LEGISinfo du Parlement du Canada, index XML des lois fédérales, métadonnées de la Gazette du Canada et suivis législatifs provinciaux.",
+      "tiers": [
+        "federal",
+        "provincial",
+        "territorial",
+        "municipal"
+      ]
+    },
+    {
+      "slug": "health-environment",
+      "name_en": "Health, Safety Recalls & Environment",
+      "name_fr": "Santé, rappels de sécurité et environnement",
+      "short_en": "Health & Environment",
+      "short_fr": "Santé et environnement",
+      "summary_en": "Health Canada and CFIA recalls, Drug Product Database extracts, Transport Canada vehicle safety recalls, ECCC pollutant inventories, water advisories, and local food inspections.",
+      "summary_fr": "Rappels de Santé Canada et de l'ACIA, base de données sur les produits pharmaceutiques, rappels de véhicules de Transports Canada, inventaire des polluants (INRP) et inspections alimentaires.",
+      "tiers": [
+        "federal",
+        "provincial",
+        "territorial",
+        "municipal"
+      ]
+    },
+    {
+      "slug": "economy-stats",
+      "name_en": "Statistics, Demographics & Economy",
+      "name_fr": "Statistiques, démographie et économie",
+      "short_en": "Economy & Stats",
+      "short_fr": "Économie et stats",
+      "summary_en": "Statistics Canada WDS indicator cubes (CPI, labour force, population, GDP), Bank of Canada Valet rates and FX series, housing data, and provincial statistical bureaus.",
+      "summary_fr": "Indicateurs de Statistique Canada (IPC, population active, population, PIB), séries de taux et change Valet de la Banque du Canada, habitation et instituts statistiques provinciaux.",
+      "tiers": [
+        "federal",
+        "provincial",
+        "territorial",
+        "municipal"
+      ]
+    },
+    {
+      "slug": "regional-municipal",
+      "name_en": "Regional & Municipal Open Data",
+      "name_fr": "Données ouvertes régionales et municipales",
+      "short_en": "Regional & Municipal",
+      "short_fr": "Régional et municipal",
+      "summary_en": "Federated municipal and regional open-data catalogs across Canada's major cities including Toronto, Montréal, Vancouver, Calgary, Edmonton, Ottawa, Winnipeg, and Halifax.",
+      "summary_fr": "Catalogues fédérés de données ouvertes municipales et régionales incluant Toronto, Montréal, Vancouver, Calgary, Edmonton, Ottawa, Winnipeg et Halifax.",
+      "tiers": [
+        "regional",
+        "municipal"
+      ]
+    }
+  ],
+  "jurisdictions": [
+    {
+      "code": "CA",
+      "slug": "ca",
+      "tier": "federal",
+      "name_en": "Canada (Federal)",
+      "name_fr": "Canada (Fédéral)",
+      "cartogram_row": 1,
+      "cartogram_col": 1,
+      "primary_portal_id": "ca-open-canada"
+    },
+    {
+      "code": "YT",
+      "slug": "yt",
+      "tier": "territorial",
+      "name_en": "Yukon",
+      "name_fr": "Yukon",
+      "cartogram_row": 1,
+      "cartogram_col": 2,
+      "primary_portal_id": "yt-open-gov"
+    },
+    {
+      "code": "NT",
+      "slug": "nt",
+      "tier": "territorial",
+      "name_en": "Northwest Territories",
+      "name_fr": "Territoires du Nord-Ouest",
+      "cartogram_row": 1,
+      "cartogram_col": 3,
+      "primary_portal_id": "nt-geomatics"
+    },
+    {
+      "code": "NU",
+      "slug": "nu",
+      "tier": "territorial",
+      "name_en": "Nunavut",
+      "name_fr": "Nunavut",
+      "cartogram_row": 1,
+      "cartogram_col": 4,
+      "primary_portal_id": "nu-stats"
+    },
+    {
+      "code": "BC",
+      "slug": "bc",
+      "tier": "provincial",
+      "name_en": "British Columbia",
+      "name_fr": "Colombie-Britannique",
+      "cartogram_row": 2,
+      "cartogram_col": 1,
+      "primary_portal_id": "bc-data-catalogue"
+    },
+    {
+      "code": "AB",
+      "slug": "ab",
+      "tier": "provincial",
+      "name_en": "Alberta",
+      "name_fr": "Alberta",
+      "cartogram_row": 2,
+      "cartogram_col": 2,
+      "primary_portal_id": "ab-open-gov"
+    },
+    {
+      "code": "SK",
+      "slug": "sk",
+      "tier": "provincial",
+      "name_en": "Saskatchewan",
+      "name_fr": "Saskatchewan",
+      "cartogram_row": 2,
+      "cartogram_col": 3,
+      "primary_portal_id": "sk-geohub"
+    },
+    {
+      "code": "MB",
+      "slug": "mb",
+      "tier": "provincial",
+      "name_en": "Manitoba",
+      "name_fr": "Manitoba",
+      "cartogram_row": 2,
+      "cartogram_col": 4,
+      "primary_portal_id": "mb-geoportal"
+    },
+    {
+      "code": "ON",
+      "slug": "on",
+      "tier": "provincial",
+      "name_en": "Ontario",
+      "name_fr": "Ontario",
+      "cartogram_row": 2,
+      "cartogram_col": 5,
+      "primary_portal_id": "on-data-catalogue"
+    },
+    {
+      "code": "QC",
+      "slug": "qc",
+      "tier": "provincial",
+      "name_en": "Québec",
+      "name_fr": "Québec",
+      "cartogram_row": 2,
+      "cartogram_col": 6,
+      "primary_portal_id": "qc-donnees-quebec"
+    },
+    {
+      "code": "NB",
+      "slug": "nb",
+      "tier": "provincial",
+      "name_en": "New Brunswick",
+      "name_fr": "Nouveau-Brunswick",
+      "cartogram_row": 3,
+      "cartogram_col": 6,
+      "primary_portal_id": "nb-geonb"
+    },
+    {
+      "code": "NS",
+      "slug": "ns",
+      "tier": "provincial",
+      "name_en": "Nova Scotia",
+      "name_fr": "Nouvelle-Écosse",
+      "cartogram_row": 3,
+      "cartogram_col": 7,
+      "primary_portal_id": "ns-open-data"
+    },
+    {
+      "code": "PE",
+      "slug": "pe",
+      "tier": "provincial",
+      "name_en": "Prince Edward Island",
+      "name_fr": "Île-du-Prince-Édouard",
+      "cartogram_row": 2,
+      "cartogram_col": 7,
+      "primary_portal_id": "pe-open-data"
+    },
+    {
+      "code": "NL",
+      "slug": "nl",
+      "tier": "provincial",
+      "name_en": "Newfoundland and Labrador",
+      "name_fr": "Terre-Neuve-et-Labrador",
+      "cartogram_row": 1,
+      "cartogram_col": 7,
+      "primary_portal_id": "nl-open-data"
+    }
+  ],
+  "portals": [
+    {
+      "portal_id": "ca-open-canada",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "name_en": "Open Government Portal (Canada)",
+      "name_fr": "Portail du gouvernement ouvert (Canada)",
+      "authority_en": "Treasury Board of Canada Secretariat",
+      "authority_fr": "Secrétariat du Conseil du Trésor du Canada",
+      "protocol": "ckan_v3",
+      "portal_url": "https://open.canada.ca/en/open-data",
+      "license_id": "OGL-Canada-2.0",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "ca-statcan",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "name_en": "Statistics Canada Web Data Service",
+      "name_fr": "Service de données Web de Statistique Canada",
+      "authority_en": "Statistics Canada",
+      "authority_fr": "Statistique Canada",
+      "protocol": "rest_json",
+      "portal_url": "https://www.statcan.gc.ca/en/start",
+      "license_id": "StatCan-Open",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "ca-bankofcanada",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "name_en": "Bank of Canada Valet & RPAA APIs",
+      "name_fr": "API Valet et LPAP de la Banque du Canada",
+      "authority_en": "Bank of Canada",
+      "authority_fr": "Banque du Canada",
+      "protocol": "rest_json",
+      "portal_url": "https://www.bankofcanada.ca/valet/docs",
+      "license_id": "BoC-Open",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "ca-parl-legisinfo",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "name_en": "Parliament of Canada LEGISinfo",
+      "name_fr": "LEGISinfo du Parlement du Canada",
+      "authority_en": "Parliament of Canada",
+      "authority_fr": "Parlement du Canada",
+      "protocol": "rest_json",
+      "portal_url": "https://www.parl.ca/legisinfo/en/bills",
+      "license_id": "SI-97-5-Federal-Law",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "ca-justice-laws",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "name_en": "Justice Laws Website (Consolidated Acts & Regulations)",
+      "name_fr": "Site Web de la législation (Lois et règlements codifiés)",
+      "authority_en": "Department of Justice Canada",
+      "authority_fr": "Ministère de la Justice Canada",
+      "protocol": "xml_git",
+      "portal_url": "https://laws-lois.justice.gc.ca/eng/",
+      "license_id": "SI-97-5-Federal-Law",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "ca-recalls",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "name_en": "Recalls and Safety Alerts (Canada)",
+      "name_fr": "Rappels et avis de sécurité (Canada)",
+      "authority_en": "Health Canada, CFIA, Transport Canada & ECCC",
+      "authority_fr": "Santé Canada, ACIA, Transports Canada et ECCC",
+      "protocol": "rest_json",
+      "portal_url": "https://recalls-rappels.canada.ca/en",
+      "license_id": "OGL-Canada-2.0",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "bc-data-catalogue",
+      "tier": "provincial",
+      "jurisdiction": "BC",
+      "name_en": "BC Data Catalogue",
+      "name_fr": "Catalogue de données de la Colombie-Britannique",
+      "authority_en": "Government of British Columbia",
+      "authority_fr": "Gouvernement de la Colombie-Britannique",
+      "protocol": "ckan_v3",
+      "portal_url": "https://catalogue.data.gov.bc.ca/",
+      "license_id": "OGL-BC-2.0",
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "portal_id": "ab-open-gov",
+      "tier": "provincial",
+      "jurisdiction": "AB",
+      "name_en": "Open Government Portal (Alberta)",
+      "name_fr": "Portail du gouvernement ouvert (Alberta)",
+      "authority_en": "Government of Alberta",
+      "authority_fr": "Gouvernement de l'Alberta",
+      "protocol": "ckan_v3",
+      "portal_url": "https://open.alberta.ca/opendata",
+      "license_id": "OGL-Alberta-2.1",
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "portal_id": "sk-geohub",
+      "tier": "provincial",
+      "jurisdiction": "SK",
+      "name_en": "Saskatchewan GeoHub & Open Data",
+      "name_fr": "GeoHub et données ouvertes de la Saskatchewan",
+      "authority_en": "Government of Saskatchewan",
+      "authority_fr": "Gouvernement de la Saskatchewan",
+      "protocol": "arcgis_hub",
+      "portal_url": "https://geohub.saskatchewan.ca/",
+      "license_id": "OGL-Saskatchewan-1.0",
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "portal_id": "mb-geoportal",
+      "tier": "provincial",
+      "jurisdiction": "MB",
+      "name_en": "Manitoba Geoportal",
+      "name_fr": "Géoportail du Manitoba",
+      "authority_en": "Government of Manitoba",
+      "authority_fr": "Gouvernement du Manitoba",
+      "protocol": "arcgis_hub",
+      "portal_url": "https://geoportal.gov.mb.ca/",
+      "license_id": "OGL-Manitoba-1.0",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "on-data-catalogue",
+      "tier": "provincial",
+      "jurisdiction": "ON",
+      "name_en": "Ontario Data Catalogue",
+      "name_fr": "Catalogue de données de l'Ontario",
+      "authority_en": "Government of Ontario",
+      "authority_fr": "Gouvernement de l'Ontario",
+      "protocol": "ckan_v3",
+      "portal_url": "https://data.ontario.ca/",
+      "license_id": "OGL-Ontario-1.0",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "qc-donnees-quebec",
+      "tier": "provincial",
+      "jurisdiction": "QC",
+      "name_en": "Données Québec",
+      "name_fr": "Données Québec",
+      "authority_en": "Gouvernement du Québec & Participating Cities",
+      "authority_fr": "Gouvernement du Québec et villes participantes",
+      "protocol": "ckan_v3",
+      "portal_url": "https://www.donneesquebec.ca/",
+      "license_id": "CC-BY-4.0",
+      "languages": [
+        "fr",
+        "en"
+      ]
+    },
+    {
+      "portal_id": "nb-geonb",
+      "tier": "provincial",
+      "jurisdiction": "NB",
+      "name_en": "GeoNB Open Data",
+      "name_fr": "Données ouvertes GéoNB",
+      "authority_en": "Service New Brunswick",
+      "authority_fr": "Service Nouveau-Brunswick",
+      "protocol": "arcgis_hub",
+      "portal_url": "https://geonb.snb.ca/geonb/",
+      "license_id": "OGL-NB-1.0",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "ns-open-data",
+      "tier": "provincial",
+      "jurisdiction": "NS",
+      "name_en": "Nova Scotia Open Data Portal",
+      "name_fr": "Portail de données ouvertes de la Nouvelle-Écosse",
+      "authority_en": "Government of Nova Scotia",
+      "authority_fr": "Gouvernement de la Nouvelle-Écosse",
+      "protocol": "socrata_soda",
+      "portal_url": "https://data.novascotia.ca/",
+      "license_id": "OGL-NS-1.0",
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "portal_id": "pe-open-data",
+      "tier": "provincial",
+      "jurisdiction": "PE",
+      "name_en": "Prince Edward Island Open Data",
+      "name_fr": "Données ouvertes de l'Île-du-Prince-Édouard",
+      "authority_en": "Government of Prince Edward Island",
+      "authority_fr": "Gouvernement de l'Île-du-Prince-Édouard",
+      "protocol": "socrata_soda",
+      "portal_url": "https://data.princeedwardisland.ca/",
+      "license_id": "OGL-PEI-1.0",
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "portal_id": "nl-open-data",
+      "tier": "provincial",
+      "jurisdiction": "NL",
+      "name_en": "Open Data Newfoundland and Labrador",
+      "name_fr": "Données ouvertes de Terre-Neuve-et-Labrador",
+      "authority_en": "Government of Newfoundland and Labrador",
+      "authority_fr": "Gouvernement de Terre-Neuve-et-Labrador",
+      "protocol": "ckan_v3",
+      "portal_url": "https://opendata.gov.nl.ca/",
+      "license_id": "OGL-NL-1.0",
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "portal_id": "yt-open-gov",
+      "tier": "territorial",
+      "jurisdiction": "YT",
+      "name_en": "Open Yukon",
+      "name_fr": "Yukon ouvert",
+      "authority_en": "Government of Yukon",
+      "authority_fr": "Gouvernement du Yukon",
+      "protocol": "ckan_v3",
+      "portal_url": "https://open.yukon.ca/",
+      "license_id": "OGL-Yukon-1.0",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "nt-geomatics",
+      "tier": "territorial",
+      "jurisdiction": "NT",
+      "name_en": "NWT Centre for Geomatics",
+      "name_fr": "Centre de géomatique des TNO",
+      "authority_en": "Government of the Northwest Territories",
+      "authority_fr": "Gouvernement des Territoires du Nord-Ouest",
+      "protocol": "arcgis_hub",
+      "portal_url": "https://www.geomatics.gov.nt.ca/",
+      "license_id": "OGL-NWT-1.0",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "nu-stats",
+      "tier": "territorial",
+      "jurisdiction": "NU",
+      "name_en": "Nunavut Bureau of Statistics",
+      "name_fr": "Bureau de la statistique du Nunavut",
+      "authority_en": "Government of Nunavut",
+      "authority_fr": "Gouvernement du Nunavut",
+      "protocol": "csv_tables",
+      "portal_url": "https://www.gov.nu.ca/en/stats",
+      "license_id": "OGL-Nunavut-1.0",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "muni-toronto",
+      "tier": "municipal",
+      "jurisdiction": "ON",
+      "name_en": "City of Toronto Open Data",
+      "name_fr": "Données ouvertes de la Ville de Toronto",
+      "authority_en": "City of Toronto",
+      "authority_fr": "Ville de Toronto",
+      "protocol": "ckan_v3",
+      "portal_url": "https://open.toronto.ca/",
+      "license_id": "OGL-Toronto-1.0",
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "portal_id": "muni-montreal",
+      "tier": "municipal",
+      "jurisdiction": "QC",
+      "name_en": "Ville de Montréal (via Données Québec)",
+      "name_fr": "Ville de Montréal (via Données Québec)",
+      "authority_en": "Ville de Montréal",
+      "authority_fr": "Ville de Montréal",
+      "protocol": "ckan_v3",
+      "portal_url": "https://donnees.montreal.ca/",
+      "license_id": "CC-BY-4.0",
+      "languages": [
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "muni-vancouver",
+      "tier": "municipal",
+      "jurisdiction": "BC",
+      "name_en": "City of Vancouver Open Data",
+      "name_fr": "Données ouvertes de la Ville de Vancouver",
+      "authority_en": "City of Vancouver",
+      "authority_fr": "Ville de Vancouver",
+      "protocol": "opendatasoft",
+      "portal_url": "https://opendata.vancouver.ca/",
+      "license_id": "OGL-Vancouver-1.0",
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "portal_id": "muni-calgary",
+      "tier": "municipal",
+      "jurisdiction": "AB",
+      "name_en": "Open Calgary",
+      "name_fr": "Données ouvertes de Calgary",
+      "authority_en": "City of Calgary",
+      "authority_fr": "Ville de Calgary",
+      "protocol": "socrata_soda",
+      "portal_url": "https://data.calgary.ca/",
+      "license_id": "OGL-Calgary-1.0",
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "portal_id": "muni-edmonton",
+      "tier": "municipal",
+      "jurisdiction": "AB",
+      "name_en": "City of Edmonton Open Data",
+      "name_fr": "Données ouvertes de la Ville d'Edmonton",
+      "authority_en": "City of Edmonton",
+      "authority_fr": "Ville d'Edmonton",
+      "protocol": "socrata_soda",
+      "portal_url": "https://data.edmonton.ca/",
+      "license_id": "OGL-Edmonton-1.0",
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "portal_id": "muni-ottawa",
+      "tier": "municipal",
+      "jurisdiction": "ON",
+      "name_en": "Open Ottawa",
+      "name_fr": "Ottawa ouvert",
+      "authority_en": "City of Ottawa",
+      "authority_fr": "Ville d'Ottawa",
+      "protocol": "arcgis_hub",
+      "portal_url": "https://open.ottawa.ca/",
+      "license_id": "OGL-Ottawa-1.0",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "muni-winnipeg",
+      "tier": "municipal",
+      "jurisdiction": "MB",
+      "name_en": "City of Winnipeg Open Data",
+      "name_fr": "Données ouvertes de la Ville de Winnipeg",
+      "authority_en": "City of Winnipeg",
+      "authority_fr": "Ville de Winnipeg",
+      "protocol": "socrata_soda",
+      "portal_url": "https://data.winnipeg.ca/",
+      "license_id": "OGL-Winnipeg-1.0",
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "portal_id": "muni-halifax",
+      "tier": "municipal",
+      "jurisdiction": "NS",
+      "name_en": "Halifax Open Data Catalogue",
+      "name_fr": "Catalogue de données ouvertes d'Halifax",
+      "authority_en": "Halifax Regional Municipality",
+      "authority_fr": "Municipalité régionale d'Halifax",
+      "protocol": "arcgis_hub",
+      "portal_url": "https://catalogue-hrm.opendata.arcgis.com/",
+      "license_id": "OGL-Halifax-1.0",
+      "languages": [
+        "en"
+      ]
+    }
+  ],
+  "datasets": [
+    {
+      "dataset_id": "ca-proactive-contracts",
+      "domain": "spending",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-open-canada",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "weekly",
+      "portal_page_url": "https://open.canada.ca/en/search/contracts",
+      "title_en": "Federal Proactive Disclosure — Contracts",
+      "title_fr": "Divulgation proactive fédérale — Contrats",
+      "summary_en": "Normalized index of Government of Canada contracts over $10,000 CAD published via Open Canada CKAN.",
+      "summary_fr": "Index normalisé des contrats du gouvernement du Canada de plus de 10 000 $ CA publiés sur Gouvernement ouvert.",
+      "status": "planned_wave1"
+    },
+    {
+      "dataset_id": "ca-proactive-grants",
+      "domain": "spending",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-open-canada",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "weekly",
+      "portal_page_url": "https://open.canada.ca/en/search/grants",
+      "title_en": "Federal Proactive Disclosure — Grants & Contributions",
+      "title_fr": "Divulgation proactive fédérale — Subventions et contributions",
+      "summary_en": "Federal grants and contributions disclosures over $25,000 CAD normalized by department, recipient, and fiscal year.",
+      "summary_fr": "Divulgations fédérales de subventions et contributions de plus de 25 000 $ CA normalisées par ministère et exercice.",
+      "status": "planned_wave1"
+    },
+    {
+      "dataset_id": "on-public-sector-salary",
+      "domain": "spending",
+      "tier": "provincial",
+      "jurisdiction": "ON",
+      "portal_id": "on-data-catalogue",
+      "license_id": "OGL-Ontario-1.0",
+      "cadence": "monthly",
+      "portal_page_url": "https://data.ontario.ca/dataset/public-sector-salary-disclosure",
+      "title_en": "Ontario Public Sector Salary Disclosure (Aggregate)",
+      "title_fr": "Divulgation des traitements du secteur public de l'Ontario (agrégé)",
+      "summary_en": "Annual sector-level and employer-level summary extracts of Ontario Public Sector Salary Disclosure releases.",
+      "summary_fr": "Résumés annuels par secteur et employeur des divulgations salariales publiques de l'Ontario.",
+      "status": "planned_wave1"
+    },
+    {
+      "dataset_id": "ca-osfi-frfi",
+      "domain": "registries",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-open-canada",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "weekly",
+      "portal_page_url": "https://open.canada.ca/en/open-data",
+      "title_en": "OSFI Federally Regulated Financial Institutions",
+      "title_fr": "Institutions financières fédérales réglementées par le BSIF",
+      "summary_en": "Open roster of banks, trust/loan companies, and federally regulated insurers published by OSFI via Open Canada.",
+      "summary_fr": "Liste ouverte des banques, sociétés de fiducie et assureurs sous réglementation fédérale publiée par le BSIF.",
+      "status": "planned_wave1"
+    },
+    {
+      "dataset_id": "ca-boc-rpaa-psp",
+      "domain": "registries",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-bankofcanada",
+      "license_id": "BoC-Open",
+      "cadence": "weekly",
+      "portal_page_url": "https://www.bankofcanada.ca/core-functions/retail-payments-supervision/psp-registry/",
+      "title_en": "Bank of Canada RPAA Payment Service Providers",
+      "title_fr": "Registre des fournisseurs de services de paiement (LPAP)",
+      "summary_en": "Public registry snapshot of retail payment service providers registered under the Retail Payment Activities Act.",
+      "summary_fr": "Instantané du registre public des fournisseurs de services de paiement inscrits en vertu de la LPAP.",
+      "status": "planned_wave1"
+    },
+    {
+      "dataset_id": "qc-amp-rena",
+      "domain": "registries",
+      "tier": "provincial",
+      "jurisdiction": "QC",
+      "portal_id": "qc-donnees-quebec",
+      "license_id": "CC-BY-4.0",
+      "cadence": "weekly",
+      "portal_page_url": "https://www.donneesquebec.ca/",
+      "title_en": "Québec RENA — Ineligible Public Contractors",
+      "title_fr": "RENA du Québec — Entreprises non admissibles aux contrats publics",
+      "summary_en": "Official register of enterprises ineligible for Québec public contracts published under CC BY 4.0.",
+      "summary_fr": "Registre officiel des entreprises non admissibles aux contrats publics du Québec sous licence CC BY 4.0.",
+      "status": "planned_wave1"
+    },
+    {
+      "dataset_id": "ca-parl-bills",
+      "domain": "legislation",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-parl-legisinfo",
+      "license_id": "SI-97-5-Federal-Law",
+      "cadence": "daily",
+      "portal_page_url": "https://www.parl.ca/legisinfo/en/bills",
+      "title_en": "Parliament of Canada — Active Bills (LEGISinfo)",
+      "title_fr": "Parlement du Canada — Projets de loi actifs (LEGISinfo)",
+      "summary_en": "Structured JSON feed of current federal bills, sponsors, parliamentary stages, and Royal Assent dates.",
+      "summary_fr": "Flux JSON structuré des projets de loi fédéraux, parrains, étapes parlementaires et sanctions royales.",
+      "status": "planned_wave1"
+    },
+    {
+      "dataset_id": "ca-justice-acts-index",
+      "domain": "legislation",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-justice-laws",
+      "license_id": "SI-97-5-Federal-Law",
+      "cadence": "monthly",
+      "portal_page_url": "https://laws-lois.justice.gc.ca/eng/",
+      "title_en": "Consolidated Federal Acts & Regulations Index",
+      "title_fr": "Index des lois et règlements fédéraux codifiés",
+      "summary_en": "Metadata index of consolidated federal statutes and regulations published by Justice Canada.",
+      "summary_fr": "Index des métadonnées des lois et règlements fédéraux codifiés publiés par Justice Canada.",
+      "status": "planned_wave1"
+    },
+    {
+      "dataset_id": "ca-gazette-catalog",
+      "domain": "legislation",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-open-canada",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "weekly",
+      "portal_page_url": "https://open.canada.ca/en/open-data",
+      "title_en": "Canada Gazette Open Data Metadata Index",
+      "title_fr": "Index des métadonnées ouvertes de la Gazette du Canada",
+      "summary_en": "Catalog index of Canada Gazette open datasets, statutory notices, and regulatory publication feeds.",
+      "summary_fr": "Index des ensembles de données ouvertes, avis statutaires et publications réglementaires de la Gazette du Canada.",
+      "status": "planned_wave1"
+    },
+    {
+      "dataset_id": "ca-recalls-safety",
+      "domain": "health-environment",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-recalls",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "daily",
+      "portal_page_url": "https://recalls-rappels.canada.ca/en",
+      "title_en": "Canada Recalls & Safety Alerts Feed",
+      "title_fr": "Flux des rappels et avis de sécurité du Canada",
+      "summary_en": "Daily normalized advisories covering food, health products, consumer items, and vehicle recalls.",
+      "summary_fr": "Avis quotidiens normalisés couvrant les aliments, produits de santé, biens de consommation et véhicules.",
+      "status": "planned_wave1"
+    },
+    {
+      "dataset_id": "ca-eccc-npri",
+      "domain": "health-environment",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-open-canada",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "monthly",
+      "portal_page_url": "https://open.canada.ca/en/open-data",
+      "title_en": "National Pollutant Release Inventory (NPRI Summary)",
+      "title_fr": "Inventaire national des rejets de polluants (résumé INRP)",
+      "summary_en": "Facility-level pollutant release summaries by province, sector, and substance class from ECCC.",
+      "summary_fr": "Résumés des rejets de polluants par installation, province, secteur et substance d'ECCC.",
+      "status": "planned_wave1"
+    },
+    {
+      "dataset_id": "on-dinesafe-metadata",
+      "domain": "health-environment",
+      "tier": "municipal",
+      "jurisdiction": "ON",
+      "portal_id": "muni-toronto",
+      "license_id": "OGL-Toronto-1.0",
+      "cadence": "weekly",
+      "portal_page_url": "https://open.toronto.ca/dataset/dinesafe/",
+      "title_en": "Toronto DineSafe Food Inspection Snapshot",
+      "title_fr": "Instantané des inspections alimentaires DineSafe de Toronto",
+      "summary_en": "Normalized metadata and inspection summary slices for Toronto public food safety inspections.",
+      "summary_fr": "Métadonnées normalisées et synthèses des inspections municipales de salubrité alimentaire à Toronto.",
+      "status": "planned_wave1"
+    },
+    {
+      "dataset_id": "ca-boc-valet-rates",
+      "domain": "economy-stats",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-bankofcanada",
+      "license_id": "BoC-Open",
+      "cadence": "daily",
+      "portal_page_url": "https://www.bankofcanada.ca/valet/docs",
+      "title_en": "Bank of Canada Policy Rate & USD/CAD FX (90-Day)",
+      "title_fr": "Taux directeur et taux de change USD/CAD de la Banque du Canada",
+      "summary_en": "Daily Bank of Canada Valet observations for the target overnight policy rate and USD/CAD exchange rate.",
+      "summary_fr": "Observations quotidiennes Valet de la Banque du Canada pour le taux directeur et le change USD/CAD.",
+      "status": "planned_wave1"
+    },
+    {
+      "dataset_id": "ca-statcan-cpi",
+      "domain": "economy-stats",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-statcan",
+      "license_id": "StatCan-Open",
+      "cadence": "monthly",
+      "portal_page_url": "https://www.statcan.gc.ca/en/start",
+      "title_en": "Statistics Canada Changed Cubes & Key Indicators",
+      "title_fr": "Cubes modifiés et indicateurs clés de Statistique Canada",
+      "summary_en": "Monthly metadata and headline indicator feed from Statistics Canada Web Data Service.",
+      "summary_fr": "Métadonnées mensuelles et indicateurs principaux du Service de données Web de Statistique Canada.",
+      "status": "planned_wave1"
+    },
+    {
+      "dataset_id": "ns-open-indicators",
+      "domain": "economy-stats",
+      "tier": "provincial",
+      "jurisdiction": "NS",
+      "portal_id": "ns-open-data",
+      "license_id": "OGL-NS-1.0",
+      "cadence": "weekly",
+      "portal_page_url": "https://data.novascotia.ca/",
+      "title_en": "Nova Scotia Open Data Economic & Public Catalog",
+      "title_fr": "Catalogue économique et public de la Nouvelle-Écosse",
+      "summary_en": "Catalog snapshot of provincial Nova Scotia datasets harvested via the Socrata Discovery API.",
+      "summary_fr": "Instantané du catalogue de données provinciales de la Nouvelle-Écosse via l'API Socrata.",
+      "status": "planned_wave1"
+    },
+    {
+      "dataset_id": "muni-vancouver-catalog",
+      "domain": "regional-municipal",
+      "tier": "municipal",
+      "jurisdiction": "BC",
+      "portal_id": "muni-vancouver",
+      "license_id": "OGL-Vancouver-1.0",
+      "cadence": "weekly",
+      "portal_page_url": "https://opendata.vancouver.ca/",
+      "title_en": "City of Vancouver Federated Dataset Index",
+      "title_fr": "Index fédéré des données de la Ville de Vancouver",
+      "summary_en": "Federated OpenDataSoft v2.1 catalog snapshot covering permits, zoning, transit, and civic services.",
+      "summary_fr": "Instantané du catalogue OpenDataSoft v2.1 couvrant permis, zonage, transport et services civiques.",
+      "status": "planned_wave1"
+    },
+    {
+      "dataset_id": "muni-calgary-catalog",
+      "domain": "regional-municipal",
+      "tier": "municipal",
+      "jurisdiction": "AB",
+      "portal_id": "muni-calgary",
+      "license_id": "OGL-Calgary-1.0",
+      "cadence": "weekly",
+      "portal_page_url": "https://data.calgary.ca/",
+      "title_en": "City of Calgary Federated Dataset Index",
+      "title_fr": "Index fédéré des données de la Ville de Calgary",
+      "summary_en": "Federated Socrata catalog snapshot of Calgary civic datasets, infrastructure, and 311 metrics.",
+      "summary_fr": "Instantané Socrata des données civiques, infrastructures et indicateurs 311 de Calgary.",
+      "status": "planned_wave1"
+    },
+    {
+      "dataset_id": "muni-ottawa-catalog",
+      "domain": "regional-municipal",
+      "tier": "municipal",
+      "jurisdiction": "ON",
+      "portal_id": "muni-ottawa",
+      "license_id": "OGL-Ottawa-1.0",
+      "cadence": "weekly",
+      "portal_page_url": "https://open.ottawa.ca/",
+      "title_en": "City of Ottawa DCAT-US Open Data Index",
+      "title_fr": "Index DCAT-US des données ouvertes d'Ottawa",
+      "summary_en": "Bilingual federated ArcGIS Hub DCAT-US catalog snapshot for the City of Ottawa.",
+      "summary_fr": "Instantané bilingue DCAT-US du catalogue ArcGIS Hub de la Ville d'Ottawa.",
+      "status": "planned_wave1"
+    }
+  ]
+}

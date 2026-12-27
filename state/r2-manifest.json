@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "bucket": "eyeeh-govdata-snapshots",
+  "api_origin": "https://govdata-api.eyeeh.ca",
+  "soft_limit_bytes": 8589934592,
+  "hard_limit_bytes": 9126805504,
+  "total_bytes": 0,
+  "updated_at": null,
+  "objects": {}
+}

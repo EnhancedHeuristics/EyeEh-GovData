@@ -1,0 +1,10 @@
+# EyeEh GovData
+
+> Open, free, Canada-only explorer for official Canadian federal, provincial, territorial, and municipal government open data.
+
+- Site: https://govdata.eyeeh.ca/
+- Static API (Wave 1): https://govdata-api.eyeeh.ca/v1/
+- Dataset Explorer: https://govdata.eyeeh.ca/explore/
+- Official Portals Directory: https://govdata.eyeeh.ca/portals/
+- Methodology & Open Licences: https://govdata.eyeeh.ca/about/
+- Repository: https://github.com/TitanHold/EyeEh-GovData

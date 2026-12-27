@@ -1,0 +1,424 @@
+{
+  "schema_version": 1,
+  "portals": [
+    {
+      "portal_id": "ca-open-canada",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "name_en": "Open Government Portal (Canada)",
+      "name_fr": "Portail du gouvernement ouvert (Canada)",
+      "authority_en": "Treasury Board of Canada Secretariat",
+      "authority_fr": "Secrétariat du Conseil du Trésor du Canada",
+      "protocol": "ckan_v3",
+      "portal_url": "https://open.canada.ca/en/open-data",
+      "license_id": "OGL-Canada-2.0",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "ca-statcan",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "name_en": "Statistics Canada Web Data Service",
+      "name_fr": "Service de données Web de Statistique Canada",
+      "authority_en": "Statistics Canada",
+      "authority_fr": "Statistique Canada",
+      "protocol": "rest_json",
+      "portal_url": "https://www.statcan.gc.ca/en/start",
+      "license_id": "StatCan-Open",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "ca-bankofcanada",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "name_en": "Bank of Canada Valet & RPAA APIs",
+      "name_fr": "API Valet et LPAP de la Banque du Canada",
+      "authority_en": "Bank of Canada",
+      "authority_fr": "Banque du Canada",
+      "protocol": "rest_json",
+      "portal_url": "https://www.bankofcanada.ca/valet/docs",
+      "license_id": "BoC-Open",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "ca-parl-legisinfo",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "name_en": "Parliament of Canada LEGISinfo",
+      "name_fr": "LEGISinfo du Parlement du Canada",
+      "authority_en": "Parliament of Canada",
+      "authority_fr": "Parlement du Canada",
+      "protocol": "rest_json",
+      "portal_url": "https://www.parl.ca/legisinfo/en/bills",
+      "license_id": "SI-97-5-Federal-Law",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "ca-justice-laws",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "name_en": "Justice Laws Website (Consolidated Acts & Regulations)",
+      "name_fr": "Site Web de la législation (Lois et règlements codifiés)",
+      "authority_en": "Department of Justice Canada",
+      "authority_fr": "Ministère de la Justice Canada",
+      "protocol": "xml_git",
+      "portal_url": "https://laws-lois.justice.gc.ca/eng/",
+      "license_id": "SI-97-5-Federal-Law",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "ca-recalls",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "name_en": "Recalls and Safety Alerts (Canada)",
+      "name_fr": "Rappels et avis de sécurité (Canada)",
+      "authority_en": "Health Canada, CFIA, Transport Canada & ECCC",
+      "authority_fr": "Santé Canada, ACIA, Transports Canada et ECCC",
+      "protocol": "rest_json",
+      "portal_url": "https://recalls-rappels.canada.ca/en",
+      "license_id": "OGL-Canada-2.0",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "bc-data-catalogue",
+      "tier": "provincial",
+      "jurisdiction": "BC",
+      "name_en": "BC Data Catalogue",
+      "name_fr": "Catalogue de données de la Colombie-Britannique",
+      "authority_en": "Government of British Columbia",
+      "authority_fr": "Gouvernement de la Colombie-Britannique",
+      "protocol": "ckan_v3",
+      "portal_url": "https://catalogue.data.gov.bc.ca/",
+      "license_id": "OGL-BC-2.0",
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "portal_id": "ab-open-gov",
+      "tier": "provincial",
+      "jurisdiction": "AB",
+      "name_en": "Open Government Portal (Alberta)",
+      "name_fr": "Portail du gouvernement ouvert (Alberta)",
+      "authority_en": "Government of Alberta",
+      "authority_fr": "Gouvernement de l'Alberta",
+      "protocol": "ckan_v3",
+      "portal_url": "https://open.alberta.ca/opendata",
+      "license_id": "OGL-Alberta-2.1",
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "portal_id": "sk-geohub",
+      "tier": "provincial",
+      "jurisdiction": "SK",
+      "name_en": "Saskatchewan GeoHub & Open Data",
+      "name_fr": "GeoHub et données ouvertes de la Saskatchewan",
+      "authority_en": "Government of Saskatchewan",
+      "authority_fr": "Gouvernement de la Saskatchewan",
+      "protocol": "arcgis_hub",
+      "portal_url": "https://geohub.saskatchewan.ca/",
+      "license_id": "OGL-Saskatchewan-1.0",
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "portal_id": "mb-geoportal",
+      "tier": "provincial",
+      "jurisdiction": "MB",
+      "name_en": "Manitoba Geoportal",
+      "name_fr": "Géoportail du Manitoba",
+      "authority_en": "Government of Manitoba",
+      "authority_fr": "Gouvernement du Manitoba",
+      "protocol": "arcgis_hub",
+      "portal_url": "https://geoportal.gov.mb.ca/",
+      "license_id": "OGL-Manitoba-1.0",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "on-data-catalogue",
+      "tier": "provincial",
+      "jurisdiction": "ON",
+      "name_en": "Ontario Data Catalogue",
+      "name_fr": "Catalogue de données de l'Ontario",
+      "authority_en": "Government of Ontario",
+      "authority_fr": "Gouvernement de l'Ontario",
+      "protocol": "ckan_v3",
+      "portal_url": "https://data.ontario.ca/",
+      "license_id": "OGL-Ontario-1.0",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "qc-donnees-quebec",
+      "tier": "provincial",
+      "jurisdiction": "QC",
+      "name_en": "Données Québec",
+      "name_fr": "Données Québec",
+      "authority_en": "Gouvernement du Québec & Participating Cities",
+      "authority_fr": "Gouvernement du Québec et villes participantes",
+      "protocol": "ckan_v3",
+      "portal_url": "https://www.donneesquebec.ca/",
+      "license_id": "CC-BY-4.0",
+      "languages": [
+        "fr",
+        "en"
+      ]
+    },
+    {
+      "portal_id": "nb-geonb",
+      "tier": "provincial",
+      "jurisdiction": "NB",
+      "name_en": "GeoNB Open Data",
+      "name_fr": "Données ouvertes GéoNB",
+      "authority_en": "Service New Brunswick",
+      "authority_fr": "Service Nouveau-Brunswick",
+      "protocol": "arcgis_hub",
+      "portal_url": "https://geonb.snb.ca/geonb/",
+      "license_id": "OGL-NB-1.0",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "ns-open-data",
+      "tier": "provincial",
+      "jurisdiction": "NS",
+      "name_en": "Nova Scotia Open Data Portal",
+      "name_fr": "Portail de données ouvertes de la Nouvelle-Écosse",
+      "authority_en": "Government of Nova Scotia",
+      "authority_fr": "Gouvernement de la Nouvelle-Écosse",
+      "protocol": "socrata_soda",
+      "portal_url": "https://data.novascotia.ca/",
+      "license_id": "OGL-NS-1.0",
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "portal_id": "pe-open-data",
+      "tier": "provincial",
+      "jurisdiction": "PE",
+      "name_en": "Prince Edward Island Open Data",
+      "name_fr": "Données ouvertes de l'Île-du-Prince-Édouard",
+      "authority_en": "Government of Prince Edward Island",
+      "authority_fr": "Gouvernement de l'Île-du-Prince-Édouard",
+      "protocol": "socrata_soda",
+      "portal_url": "https://data.princeedwardisland.ca/",
+      "license_id": "OGL-PEI-1.0",
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "portal_id": "nl-open-data",
+      "tier": "provincial",
+      "jurisdiction": "NL",
+      "name_en": "Open Data Newfoundland and Labrador",
+      "name_fr": "Données ouvertes de Terre-Neuve-et-Labrador",
+      "authority_en": "Government of Newfoundland and Labrador",
+      "authority_fr": "Gouvernement de Terre-Neuve-et-Labrador",
+      "protocol": "ckan_v3",
+      "portal_url": "https://opendata.gov.nl.ca/",
+      "license_id": "OGL-NL-1.0",
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "portal_id": "yt-open-gov",
+      "tier": "territorial",
+      "jurisdiction": "YT",
+      "name_en": "Open Yukon",
+      "name_fr": "Yukon ouvert",
+      "authority_en": "Government of Yukon",
+      "authority_fr": "Gouvernement du Yukon",
+      "protocol": "ckan_v3",
+      "portal_url": "https://open.yukon.ca/",
+      "license_id": "OGL-Yukon-1.0",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "nt-geomatics",
+      "tier": "territorial",
+      "jurisdiction": "NT",
+      "name_en": "NWT Centre for Geomatics",
+      "name_fr": "Centre de géomatique des TNO",
+      "authority_en": "Government of the Northwest Territories",
+      "authority_fr": "Gouvernement des Territoires du Nord-Ouest",
+      "protocol": "arcgis_hub",
+      "portal_url": "https://www.geomatics.gov.nt.ca/",
+      "license_id": "OGL-NWT-1.0",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "nu-stats",
+      "tier": "territorial",
+      "jurisdiction": "NU",
+      "name_en": "Nunavut Bureau of Statistics",
+      "name_fr": "Bureau de la statistique du Nunavut",
+      "authority_en": "Government of Nunavut",
+      "authority_fr": "Gouvernement du Nunavut",
+      "protocol": "csv_tables",
+      "portal_url": "https://www.gov.nu.ca/en/stats",
+      "license_id": "OGL-Nunavut-1.0",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "muni-toronto",
+      "tier": "municipal",
+      "jurisdiction": "ON",
+      "name_en": "City of Toronto Open Data",
+      "name_fr": "Données ouvertes de la Ville de Toronto",
+      "authority_en": "City of Toronto",
+      "authority_fr": "Ville de Toronto",
+      "protocol": "ckan_v3",
+      "portal_url": "https://open.toronto.ca/",
+      "license_id": "OGL-Toronto-1.0",
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "portal_id": "muni-montreal",
+      "tier": "municipal",
+      "jurisdiction": "QC",
+      "name_en": "Ville de Montréal (via Données Québec)",
+      "name_fr": "Ville de Montréal (via Données Québec)",
+      "authority_en": "Ville de Montréal",
+      "authority_fr": "Ville de Montréal",
+      "protocol": "ckan_v3",
+      "portal_url": "https://donnees.montreal.ca/",
+      "license_id": "CC-BY-4.0",
+      "languages": [
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "muni-vancouver",
+      "tier": "municipal",
+      "jurisdiction": "BC",
+      "name_en": "City of Vancouver Open Data",
+      "name_fr": "Données ouvertes de la Ville de Vancouver",
+      "authority_en": "City of Vancouver",
+      "authority_fr": "Ville de Vancouver",
+      "protocol": "opendatasoft",
+      "portal_url": "https://opendata.vancouver.ca/",
+      "license_id": "OGL-Vancouver-1.0",
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "portal_id": "muni-calgary",
+      "tier": "municipal",
+      "jurisdiction": "AB",
+      "name_en": "Open Calgary",
+      "name_fr": "Données ouvertes de Calgary",
+      "authority_en": "City of Calgary",
+      "authority_fr": "Ville de Calgary",
+      "protocol": "socrata_soda",
+      "portal_url": "https://data.calgary.ca/",
+      "license_id": "OGL-Calgary-1.0",
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "portal_id": "muni-edmonton",
+      "tier": "municipal",
+      "jurisdiction": "AB",
+      "name_en": "City of Edmonton Open Data",
+      "name_fr": "Données ouvertes de la Ville d'Edmonton",
+      "authority_en": "City of Edmonton",
+      "authority_fr": "Ville d'Edmonton",
+      "protocol": "socrata_soda",
+      "portal_url": "https://data.edmonton.ca/",
+      "license_id": "OGL-Edmonton-1.0",
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "portal_id": "muni-ottawa",
+      "tier": "municipal",
+      "jurisdiction": "ON",
+      "name_en": "Open Ottawa",
+      "name_fr": "Ottawa ouvert",
+      "authority_en": "City of Ottawa",
+      "authority_fr": "Ville d'Ottawa",
+      "protocol": "arcgis_hub",
+      "portal_url": "https://open.ottawa.ca/",
+      "license_id": "OGL-Ottawa-1.0",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "portal_id": "muni-winnipeg",
+      "tier": "municipal",
+      "jurisdiction": "MB",
+      "name_en": "City of Winnipeg Open Data",
+      "name_fr": "Données ouvertes de la Ville de Winnipeg",
+      "authority_en": "City of Winnipeg",
+      "authority_fr": "Ville de Winnipeg",
+      "protocol": "socrata_soda",
+      "portal_url": "https://data.winnipeg.ca/",
+      "license_id": "OGL-Winnipeg-1.0",
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "portal_id": "muni-halifax",
+      "tier": "municipal",
+      "jurisdiction": "NS",
+      "name_en": "Halifax Open Data Catalogue",
+      "name_fr": "Catalogue de données ouvertes d'Halifax",
+      "authority_en": "Halifax Regional Municipality",
+      "authority_fr": "Municipalité régionale d'Halifax",
+      "protocol": "arcgis_hub",
+      "portal_url": "https://catalogue-hrm.opendata.arcgis.com/",
+      "license_id": "OGL-Halifax-1.0",
+      "languages": [
+        "en"
+      ]
+    }
+  ]
+}

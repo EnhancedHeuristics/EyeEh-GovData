@@ -1,0 +1,13 @@
+node_modules/
+.wrangler/
+.cf/
+.cloudflare/
+.dev.vars*
+.env*
+dist/
+output/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db

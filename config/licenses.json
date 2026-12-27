@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "description": "Approved open-licence allowlist for EyeEh GovData Tier-1 mirroring (Invariant G3). Only entries with mirror_allowed=true may be mirrored directly.",
+  "licenses": [
+    {
+      "license_id": "OGL-Canada-2.0",
+      "name_en": "Open Government Licence — Canada (2.0)",
+      "name_fr": "Licence du gouvernement ouvert — Canada (2.0)",
+      "jurisdiction": "CA",
+      "url": "https://open.canada.ca/en/open-government-licence-canada",
+      "attribution_en": "Contains information licensed under the Open Government Licence — Canada.",
+      "attribution_fr": "Contient des renseignements visés par la Licence du gouvernement ouvert — Canada.",
+      "mirror_allowed": true
+    },
+    {
+      "license_id": "StatCan-Open",
+      "name_en": "Statistics Canada Open Licence",
+      "name_fr": "Licence ouverte de Statistique Canada",
+      "jurisdiction": "CA",
+      "url": "https://www.statcan.gc.ca/en/reference/licence",
+      "attribution_en": "Source: Statistics Canada. Reproduced and distributed on an \"as is\" basis with the permission of Statistics Canada.",
+      "attribution_fr": "Source : Statistique Canada. Reproduit et diffusé « tel quel » avec la permission de Statistique Canada.",
+      "mirror_allowed": true
+    },
+    {
+      "license_id": "BoC-Open",
+      "name_en": "Bank of Canada Terms of Use (Public Data)",
+      "name_fr": "Conditions d'utilisation de la Banque du Canada (données publiques)",
+      "jurisdiction": "CA",
+      "url": "https://www.bankofcanada.ca/terms/",
+      "attribution_en": "Source: Bank of Canada. Subject to Bank of Canada Terms of Use.",
+      "attribution_fr": "Source : Banque du Canada. Sous réserve des conditions d'utilisation de la Banque du Canada.",
+      "mirror_allowed": true
+    },
+    {
+      "license_id": "SI-97-5-Federal-Law",
+      "name_en": "Reproduction of Federal Law Order (SI/97-5)",
+      "name_fr": "Décret sur la reproduction de la législation fédérale (TR/97-5)",
+      "jurisdiction": "CA",
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/SI-97-5/index.html",
+      "attribution_en": "Reproduced under the Reproduction of Federal Law Order (SI/97-5). Official versions are published by Justice Canada and Parliament of Canada.",
+      "attribution_fr": "Reproduit en vertu du Décret sur la reproduction de la législation fédérale (TR/97-5). Les versions officielles sont publiées par Justice Canada et le Parlement du Canada.",
+      "mirror_allowed": true
+    },
+    {
+      "license_id": "OGL-BC-2.0",
+      "name_en": "Open Government Licence — British Columbia (2.0)",
+      "name_fr": "Licence du gouvernement ouvert — Colombie-Britannique (2.0)",
+      "jurisdiction": "BC",
+      "url": "https://www2.gov.bc.ca/gov/content/data/policy-standards/data-policies/open-data/open-government-licence-bc",
+      "attribution_en": "Contains information licensed under the Open Government Licence — British Columbia.",
+      "attribution_fr": "Contient des renseignements visés par la Licence du gouvernement ouvert — Colombie-Britannique.",
+      "mirror_allowed": true
+    },
+    {
+      "license_id": "OGL-Alberta-2.1",
+      "name_en": "Open Government Licence — Alberta (2.1)",
+      "name_fr": "Licence du gouvernement ouvert — Alberta (2.1)",
+      "jurisdiction": "AB",
+      "url": "https://open.alberta.ca/licence",
+      "attribution_en": "Contains information licensed under the Open Government Licence — Alberta.",
+      "attribution_fr": "Contient des renseignements visés par la Licence du gouvernement ouvert — Alberta.",
+      "mirror_allowed": true
+    },
+    {
+      "license_id": "OGL-Ontario-1.0",
+      "name_en": "Open Government Licence — Ontario (1.0)",
+      "name_fr": "Licence du gouvernement ouvert — Ontario (1.0)",
+      "jurisdiction": "ON",
+      "url": "https://www.ontario.ca/page/open-government-licence-ontario",
+      "attribution_en": "Contains information licensed under the Open Government Licence — Ontario.",
+      "attribution_fr": "Contient des renseignements visés par la Licence du gouvernement ouvert — Ontario.",
+      "mirror_allowed": true
+    },
+    {
+      "license_id": "CC-BY-4.0",
+      "name_en": "Creative Commons Attribution 4.0 International (Données Québec)",
+      "name_fr": "Licence Creative Commons Attribution 4.0 International (Données Québec)",
+      "jurisdiction": "QC",
+      "url": "https://www.donneesquebec.ca/licence/",
+      "attribution_en": "Contains public data licensed under Creative Commons Attribution 4.0 (CC BY 4.0).",
+      "attribution_fr": "Contient des données publiques visées par la licence Creative Commons Attribution 4.0 (CC BY 4.0).",
+      "mirror_allowed": true
+    },
+    {
+      "license_id": "OGL-NS-1.0",
+      "name_en": "Open Government Licence — Nova Scotia (1.0)",
+      "name_fr": "Licence du gouvernement ouvert — Nouvelle-Écosse (1.0)",
+      "jurisdiction": "NS",
+      "url": "https://novascotia.ca/opendata/licence.asp",
+      "attribution_en": "Contains information licensed under the Open Government Licence — Nova Scotia.",
+      "attribution_fr": "Contient des renseignements visés par la Licence du gouvernement ouvert — Nouvelle-Écosse.",
+      "mirror_allowed": true
+    },
+    {
+      "license_id": "OGL-PEI-1.0",
+      "name_en": "Open Government Licence — Prince Edward Island (1.0)",
+      "name_fr": "Licence du gouvernement ouvert — Île-du-Prince-Édouard (1.0)",
+      "jurisdiction": "PE",
+      "url": "https://www.princeedwardisland.ca/en/information/finance/open-government-licence-prince-edward-island",
+      "attribution_en": "Contains information licensed under the Open Government Licence — Prince Edward Island.",
+      "attribution_fr": "Contient des renseignements visés par la Licence du gouvernement ouvert — Île-du-Prince-Édouard.",
+      "mirror_allowed": true
+    },
+    {
+      "license_id": "OGL-NL-1.0",
+      "name_en": "Open Government Licence — Newfoundland and Labrador (1.0)",
+      "name_fr": "Licence du gouvernement ouvert — Terre-Neuve-et-Labrador (1.0)",
+      "jurisdiction": "NL",
+      "url": "https://opendata.gov.nl.ca/public/opendata/page/?page-id=OD_Licence",
+      "attribution_en": "Contains information licensed under the Open Government Licence — Newfoundland and Labrador.",
+      "attribution_fr": "Contient des renseignements visés par la Licence du gouvernement ouvert — Terre-Neuve-et-Labrador.",
+      "mirror_allowed": true
+    },
+    {
+      "license_id": "OGL-Yukon-1.0",
+      "name_en": "Open Government Licence — Yukon (1.0)",
+      "name_fr": "Licence du gouvernement ouvert — Yukon (1.0)",
+      "jurisdiction": "YT",
+      "url": "https://open.yukon.ca/open-government-licence-yukon",
+      "attribution_en": "Contains information licensed under the Open Government Licence — Yukon.",
+      "attribution_fr": "Contient des renseignements visés par la Licence du gouvernement ouvert — Yukon.",
+      "mirror_allowed": true
+    },
+    {
+      "license_id": "OGL-Saskatchewan-1.0",
+      "name_en": "Open Government Licence — Saskatchewan (1.0)",
+      "name_fr": "Licence du gouvernement ouvert — Saskatchewan (1.0)",
+      "jurisdiction": "SK",
+      "url": "https://publications.saskatchewan.ca/",
+      "attribution_en": "Contains information licensed under the Government of Saskatchewan Open Data Terms.",
+      "attribution_fr": "Contient des renseignements visés par les conditions de données ouvertes de la Saskatchewan.",
+      "mirror_allowed": true
+    },
+    {
+      "license_id": "OGL-Manitoba-1.0",
+      "name_en": "Open Government Licence — Manitoba (1.0)",
+      "name_fr": "Licence du gouvernement ouvert — Manitoba (1.0)",
+      "jurisdiction": "MB",
+      "url": "https://geoportal.gov.mb.ca/",
+      "attribution_en": "Contains information licensed under the Government of Manitoba Open Data Licence.",
+      "attribution_fr": "Contient des renseignements visés par la licence de données ouvertes du Manitoba.",
+      "mirror_allowed": true
+    },
+    {
+      "license_id": "OGL-NB-1.0",
+      "name_en": "Open Government Licence — New Brunswick (1.0)",
+      "name_fr": "Licence du gouvernement ouvert — Nouveau-Brunswick (1.0)",
+      "jurisdiction": "NB",
+      "url": "https://geonb.snb.ca/geonb/",
+      "attribution_en": "Contains information licensed under the GeoNB / Government of New Brunswick Open Data Licence.",
+      "attribution_fr": "Contient des renseignements visés par la licence de données ouvertes GéoNB / Nouveau-Brunswick.",
+      "mirror_allowed": true
+    },
+    {
+      "license_id": "OGL-NWT-1.0",
+      "name_en": "Open Government Licence — Northwest Territories (1.0)",
+      "name_fr": "Licence du gouvernement ouvert — Territoires du Nord-Ouest (1.0)",
+      "jurisdiction": "NT",
+      "url": "https://www.geomatics.gov.nt.ca/",
+      "attribution_en": "Contains information licensed under the Government of the Northwest Territories Open Data Terms.",
+      "attribution_fr": "Contient des renseignements visés par les conditions de données ouvertes des Territoires du Nord-Ouest.",
+      "mirror_allowed": true
+    },
+    {
+      "license_id": "OGL-Nunavut-1.0",
+      "name_en": "Open Government Licence — Nunavut (1.0)",
+      "name_fr": "Licence du gouvernement ouvert — Nunavut (1.0)",
+      "jurisdiction": "NU",
+      "url": "https://www.gov.nu.ca/",
+      "attribution_en": "Contains public statistical information published by the Government of Nunavut.",
+      "attribution_fr": "Contient des renseignements statistiques publics publiés par le gouvernement du Nunavut.",
+      "mirror_allowed": true
+    },
+    {
+      "license_id": "OGL-Toronto-1.0",
+      "name_en": "Open Government Licence — Toronto (1.0)",
+      "name_fr": "Licence du gouvernement ouvert — Toronto (1.0)",
+      "jurisdiction": "ON",
+      "url": "https://www.toronto.ca/city-government/data-research-maps/open-data/open-data-licence/",
+      "attribution_en": "Contains information licensed under the Open Government Licence — Toronto.",
+      "attribution_fr": "Contient des renseignements visés par la Licence du gouvernement ouvert — Toronto.",
+      "mirror_allowed": true
+    },
+    {
+      "license_id": "OGL-Vancouver-1.0",
+      "name_en": "Open Government Licence — Vancouver (1.0)",
+      "name_fr": "Licence du gouvernement ouvert — Vancouver (1.0)",
+      "jurisdiction": "BC",
+      "url": "https://opendata.vancouver.ca/pages/licence/",
+      "attribution_en": "Contains information licensed under the Open Government Licence — Vancouver.",
+      "attribution_fr": "Contient des renseignements visés par la Licence du gouvernement ouvert — Vancouver.",
+      "mirror_allowed": true
+    },
+    {
+      "license_id": "OGL-Calgary-1.0",
+      "name_en": "Open Government Licence — City of Calgary (1.0)",
+      "name_fr": "Licence du gouvernement ouvert — Ville de Calgary (1.0)",
+      "jurisdiction": "AB",
+      "url": "https://data.calgary.ca/stories/s/Open-Calgary-Terms-of-Use/u45n-7awa",
+      "attribution_en": "Contains information licensed under the Open Government Licence — City of Calgary.",
+      "attribution_fr": "Contient des renseignements visés par la Licence du gouvernement ouvert — Ville de Calgary.",
+      "mirror_allowed": true
+    },
+    {
+      "license_id": "OGL-Edmonton-1.0",
+      "name_en": "Open Government Licence — City of Edmonton (1.0)",
+      "name_fr": "Licence du gouvernement ouvert — Ville d'Edmonton (1.0)",
+      "jurisdiction": "AB",
+      "url": "https://data.edmonton.ca/stories/s/Open-Data-Terms-of-Use/9t3d-6w4n",
+      "attribution_en": "Contains information licensed under the Open Government Licence — City of Edmonton.",
+      "attribution_fr": "Contient des renseignements visés par la Licence du gouvernement ouvert — Ville d'Edmonton.",
+      "mirror_allowed": true
+    },
+    {
+      "license_id": "OGL-Ottawa-1.0",
+      "name_en": "Open Government Licence — City of Ottawa (1.0)",
+      "name_fr": "Licence du gouvernement ouvert — Ville d'Ottawa (1.0)",
+      "jurisdiction": "ON",
+      "url": "https://ottawa.ca/en/city-hall/open-transparent-and-accountable-government/open-data",
+      "attribution_en": "Contains information licensed under the Open Government Licence — City of Ottawa.",
+      "attribution_fr": "Contient des renseignements visés par la Licence du gouvernement ouvert — Ville d'Ottawa.",
+      "mirror_allowed": true
+    },
+    {
+      "license_id": "OGL-Winnipeg-1.0",
+      "name_en": "Open Government Licence — City of Winnipeg (1.0)",
+      "name_fr": "Licence du gouvernement ouvert — Ville de Winnipeg (1.0)",
+      "jurisdiction": "MB",
+      "url": "https://data.winnipeg.ca/open-data-licence",
+      "attribution_en": "Contains information licensed under the Open Government Licence — City of Winnipeg.",
+      "attribution_fr": "Contient des renseignements visés par la Licence du gouvernement ouvert — Ville de Winnipeg.",
+      "mirror_allowed": true
+    },
+    {
+      "license_id": "OGL-Halifax-1.0",
+      "name_en": "Open Government Licence — Halifax Regional Municipality (1.0)",
+      "name_fr": "Licence du gouvernement ouvert — Municipalité régionale d'Halifax (1.0)",
+      "jurisdiction": "NS",
+      "url": "https://www.halifax.ca/home/open-data/open-data-licence",
+      "attribution_en": "Contains information licensed under the Open Government Licence — Halifax.",
+      "attribution_fr": "Contient des renseignements visés par la Licence du gouvernement ouvert — Halifax.",
+      "mirror_allowed": true
+    },
+    {
+      "license_id": "CC0-1.0",
+      "name_en": "Creative Commons Zero 1.0 Universal (Public Domain Dedication)",
+      "name_fr": "Creative Commons Zéro 1.0 Universel (domaine public)",
+      "jurisdiction": "CA",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_en": "Dedicated to the public domain under CC0 1.0 Universal.",
+      "attribution_fr": "Versé dans le domaine public sous CC0 1.0 Universel.",
+      "mirror_allowed": true
+    }
+  ]
+}
