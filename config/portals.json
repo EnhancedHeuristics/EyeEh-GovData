@@ -87,8 +87,8 @@
       "authority_fr": "Santé Canada, ACIA, Transports Canada et ECCC",
       "protocol": "rest_json",
       "portal_url": "https://recalls-rappels.canada.ca/en",
-      "api_base_url": "https://recalls-rappels.canada.ca/en/feed",
-      "allowed_hosts": ["recalls-rappels.canada.ca"],
+      "api_base_url": "https://healthycanadians.gc.ca/recall-alert-rappel-avis/api/recent/en",
+      "allowed_hosts": ["recalls-rappels.canada.ca", "healthycanadians.gc.ca"],
       "license_id": "OGL-Canada-2.0",
       "languages": ["en", "fr"]
     },

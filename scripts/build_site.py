@@ -13,8 +13,8 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SITE_ORIGIN = "https://govdata.eyeeh.ca"
 API_ORIGIN = "https://govdata-api.eyeeh.ca"
-SCRIPT_VERSION = "1"
-CSS_VERSION = "1"
+SCRIPT_VERSION = "2"
+CSS_VERSION = "2"
 
 BRAND_SVG = (
     '<svg class="brand-mark" width="44" height="28" viewBox="0 0 44 28" aria-hidden="true" focusable="false">'
@@ -239,12 +239,12 @@ def _render_dataset_card(
     cadence_map = {"daily": ("Daily", "Quotidien"), "weekly": ("Weekly", "Hebdomadaire"), "monthly": ("Monthly", "Mensuel")}
     cad_en, cad_fr = cadence_map.get(ds["cadence"], (ds["cadence"], ds["cadence"]))
     return (
-        f'<article class="card dataset-card" data-domain="{_e(ds["domain"])}" data-tier="{_e(ds["tier"])}" '
+        f'<article class="card dataset-card" data-dataset-id="{_e(ds["dataset_id"])}" data-domain="{_e(ds["domain"])}" data-tier="{_e(ds["tier"])}" '
         f'data-jur="{_e(ds["jurisdiction"])}" data-cadence="{_e(ds["cadence"])}">'
         '<div class="badge-row">'
         f'<span class="badge badge-tier">{_bi(tier_en, tier_fr)}</span>'
         f'<span class="badge badge-jur">{_e(ds["jurisdiction"])}</span>'
-        f'<span class="badge badge-status">{_bi("Wave 1 Planned", "Vague 1 prévue")}</span>'
+        f'<span class="badge badge-status" data-status-badge="true">{_bi("Wave 1 Spec", "Spéc. Vague 1")}</span>'
         "</div>"
         f'<h3>{_bi(ds["title_en"], ds["title_fr"])}</h3>'
         f'<p class="card-desc">{_bi(ds["summary_en"], ds["summary_fr"])}</p>'
@@ -254,6 +254,7 @@ def _render_dataset_card(
         f'<div><dt>{_bi("Licence", "Licence")}</dt><dd><a href="{_e(lic["url"])}" rel="noopener noreferrer">{_e(ds["license_id"])}</a></dd></div>'
         f'<div><dt>{_bi("Source", "Source")}</dt><dd><a href="{_e(ds["portal_page_url"])}" rel="noopener noreferrer">{_bi("Official portal", "Portail officiel")}</a></dd></div>'
         "</dl>"
+        f'<p class="card-link-row"><a class="btn btn-primary btn-small inspect-btn" href="/explore/?dataset={_e(ds["dataset_id"])}" data-inspect-id="{_e(ds["dataset_id"])}" data-en="Inspect Data" data-fr="Inspecter les données">Inspect Data</a></p>'
         "</article>"
     )
 
@@ -387,8 +388,8 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         '<div class="banner-body">'
         '<span class="status-glyph" aria-hidden="true">&#9670;</span>'
         "<div>"
-        f'{_bi("Wave 0 Alpha — Architecture &amp; Portal Registry Scaffold", "Alpha Vague 0 — Architecture et répertoire des portails", tag="p", cls="banner-title")}'
-        f'{_bi("Live dataset mirroring to govdata-api.eyeeh.ca begins in Wave 1. Browse the verified portal directory, open-licence allowlist, and planned mirror specifications below.", "La mise en miroir vers govdata-api.eyeeh.ca débute à la Vague 1. Parcourez le répertoire des portails officiels, les licences ouvertes approuvées et les spécifications prévues.", tag="p", cls="banner-detail")}'
+        f'{_bi("Wave 1 Alpha — Live Open-Data Mirror &amp; Portal Explorer", "Alpha Vague 1 — Miroir de données ouvertes et explorateur", tag="p", cls="banner-title")}'
+        f'{_bi("Mirrored JSON/CSV datasets and SHA-256 provenance manifests are served from govdata-api.eyeeh.ca with zero Cloudflare Workers and zero tracking cookies.", "Les jeux JSON/CSV et manifestes SHA-256 sont servis depuis govdata-api.eyeeh.ca sans Worker Cloudflare ni témoin de suivi.", tag="p", cls="banner-detail")}'
         "</div></div></section>"
         '<section class="hero">'
         f'{_bi("Open Canadian Government Data", "Données ouvertes des gouvernements canadiens", tag="h1", cls="page-heading")}'
@@ -588,9 +589,66 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         '<section class="section-block">'
         f'<div id="explore-grid" class="card-grid">{all_ds_cards}</div>'
         "</section>"
+        '<section id="dataset-viewer" class="card section-block" hidden aria-labelledby="viewer-title">'
+        '<div class="viewer-header">'
+        '<div>'
+        '<div id="viewer-badges" class="badge-row"></div>'
+        '<h2 id="viewer-title">Dataset Viewer</h2>'
+        '<p id="viewer-summary" class="card-desc"></p>'
+        '</div>'
+        '<button type="button" id="viewer-close" class="btn btn-secondary btn-small" data-en="Close viewer" data-fr="Fermer">Close viewer</button>'
+        '</div>'
+        '<div id="viewer-provenance" class="provenance-box">'
+        '<dl class="meta-grid">'
+        '<div><dt data-en="Publisher" data-fr="Éditeur">Publisher</dt><dd id="viewer-publisher">—</dd></div>'
+        '<div><dt data-en="Mirrored (UTC)" data-fr="Copié (UTC)">Mirrored (UTC)</dt><dd id="viewer-mirrored">—</dd></div>'
+        '<div><dt data-en="Licence" data-fr="Licence">Licence</dt><dd><a id="viewer-license-link" href="https://open.canada.ca/" rel="noopener noreferrer">—</a></dd></div>'
+        '<div><dt data-en="Official Source" data-fr="Source officielle">Official Source</dt><dd><a id="viewer-upstream-link" href="https://open.canada.ca/" rel="noopener noreferrer" data-en="Open official portal" data-fr="Ouvrir le portail officiel">Open official portal</a></dd></div>'
+        '</dl>'
+        '<p id="viewer-attribution" class="hint-line"></p>'
+        '<div class="sha-row">'
+        '<span class="sha-label">SHA-256 (JSON):</span> '
+        '<code id="viewer-sha256">—</code> '
+        '<button type="button" id="viewer-copy-sha" class="btn btn-secondary btn-small" data-en="Copy SHA-256" data-fr="Copier SHA-256">Copy SHA-256</button> '
+        '<span id="viewer-copy-status" class="hint-line" aria-live="polite"></span>'
+        '</div>'
+        '<div class="banner-actions">'
+        '<a id="viewer-dl-json" class="btn btn-secondary btn-small" href="https://govdata-api.eyeeh.ca/v1/catalog/index.json" rel="noopener noreferrer">latest.json</a>'
+        '<a id="viewer-dl-csv" class="btn btn-secondary btn-small" href="https://govdata-api.eyeeh.ca/v1/catalog/index.json" rel="noopener noreferrer">latest.csv</a>'
+        '<a id="viewer-dl-manifest" class="btn btn-secondary btn-small" href="https://govdata-api.eyeeh.ca/v1/catalog/index.json" rel="noopener noreferrer">manifest.json</a>'
+        '<button type="button" id="viewer-export-csv" class="btn btn-primary btn-small" data-en="Export Filtered CSV" data-fr="Exporter CSV filtré">Export Filtered CSV</button>'
+        '</div>'
+        '</div>'
+        '<div id="viewer-chart-wrap" class="chart-wrap" hidden>'
+        '<h3 id="viewer-chart-title" class="chart-title">Distribution</h3>'
+        '<div id="viewer-chart"></div>'
+        '</div>'
+        '<div class="viewer-toolbar">'
+        '<div class="field-group">'
+        '<label for="viewer-search" data-en="Filter rows" data-fr="Filtrer les lignes">Filter rows</label>'
+        '<input id="viewer-search" type="search" placeholder="Search within dataset rows...">'
+        '</div>'
+        '<div class="field-group viewer-size-group">'
+        '<label for="viewer-page-size" data-en="Rows / page" data-fr="Lignes / page">Rows / page</label>'
+        '<select id="viewer-page-size">'
+        '<option value="25" selected>25</option>'
+        '<option value="50">50</option>'
+        '<option value="100">100</option>'
+        '</select>'
+        '</div>'
+        '</div>'
+        '<p id="viewer-status" class="hint-line" aria-live="polite"></p>'
+        '<div class="table-wrap"><table id="viewer-table" class="data-table"><thead><tr id="viewer-thead-row"></tr></thead><tbody id="viewer-tbody"></tbody></table></div>'
+        '<div class="pagination-row">'
+        '<button type="button" id="viewer-prev" class="btn btn-secondary btn-small" data-en="Previous" data-fr="Précédent">Previous</button>'
+        '<span id="viewer-page-label" class="hint-line"></span>'
+        '<button type="button" id="viewer-next" class="btn btn-secondary btn-small" data-en="Next" data-fr="Suivant">Next</button>'
+        '</div>'
+        '</section>'
         '<section class="card section-block" aria-labelledby="provenance-heading">'
         f'<h2 id="provenance-heading">{_bi("API Endpoint &amp; SHA-256 Provenance Contract", "Point d\u2019accès API et provenance SHA-256")}</h2>'
-        f'<p>{_bi("When Wave 1 mirroring runs, every dataset ships a machine-readable provenance manifest alongside normalized JSON and CSV artifacts on", "Lors de l\u2019exécution de la Vague 1, chaque jeu de données comprend un manifeste de provenance lisible par machine avec ses fichiers JSON et CSV normalisés sur")} <code>{API_ORIGIN}/v1/datasets/&lt;dataset_id&gt;/manifest.json</code>.</p>'
+        f'<p>{_bi("Every mirrored dataset publishes normalized JSON, CSV, and a machine-readable SHA-256 provenance manifest at", "Chaque jeu de données copié publie des fichiers JSON, CSV et un manifeste SHA-256 lisible par machine à")} <code>{API_ORIGIN}/v1/datasets/&lt;dataset_id&gt;/manifest.json</code>. '
+        f'<a href="{API_ORIGIN}/feeds/updates.xml" rel="noopener noreferrer">{_bi("Atom updates feed", "Flux Atom des mises à jour")}</a>.</p>'
         '<p id="api-probe-status" class="hint-line"></p>'
         "</section>"
     )

@@ -1,0 +1,755 @@
+#!/usr/bin/env python3
+"""Reusable stdlib-only harvesters for official Canadian open-data APIs."""
+
+from __future__ import annotations
+
+import csv
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
+import io
+import json
+import re
+from typing import Any, Callable
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+
+from scripts.lib.fetch_quarantine import (
+    QuarantineError,
+    fetch_bytes_quarantined,
+    validate_public_https_url,
+)
+from scripts.lib.normalize import strip_html
+
+ALLOWED_HARVESTERS = frozenset(
+    {
+        "ckan_search",
+        "ckan_csv",
+        "ckan_package_show",
+        "boc_rpaa",
+        "boc_valet",
+        "parl_legisinfo",
+        "justice_xml",
+        "recalls_feed",
+        "statcan_wds",
+        "socrata_catalog",
+        "opendatasoft_catalog",
+        "dcat_catalog",
+    }
+)
+
+_DTD_ENTITY_RE = re.compile(r"<!\s*(?:DOCTYPE|ENTITY)\b", re.IGNORECASE)
+_UUID_RE = re.compile(
+    r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b",
+    re.IGNORECASE,
+)
+
+
+@dataclass(frozen=True)
+class HarvestResult:
+    records: list[dict[str, Any]]
+    fields: list[dict[str, str]]
+    upstream_etag: str | None = None
+    upstream_last_modified: str | None = None
+    note: str = ""
+
+
+def _parse_xml_safe(data: bytes) -> ET.Element:
+    """Parse XML strictly rejecting DTD/ENTITY declarations."""
+    text = data.decode("utf-8", errors="replace")
+    if _DTD_ENTITY_RE.search(text):
+        raise ValueError("XML payload rejected: DTD/ENTITY declarations are forbidden")
+    return ET.fromstring(text)
+
+
+def _localized(val: Any, fallback: str = "") -> str:
+    if isinstance(val, dict):
+        return strip_html(str(val.get("en") or val.get("fr") or fallback), max_len=240)
+    if val is None:
+        return fallback
+    return strip_html(str(val), max_len=240)
+
+
+def _safe_url_str(url: Any) -> str:
+    if not isinstance(url, str):
+        return ""
+    text = url.strip()
+    if text.startswith("https://"):
+        return text[:400]
+    return ""
+
+
+def _local_tag(tag: str) -> str:
+    if "}" in tag:
+        return tag.split("}", 1)[1].lower()
+    return tag.lower()
+
+
+def _child_text(elem: ET.Element, names: tuple[str, ...]) -> str:
+    wanted = set(names)
+    for child in elem:
+        if _local_tag(child.tag) in wanted:
+            if child.text and child.text.strip():
+                return strip_html(child.text, max_len=300)
+            href = child.attrib.get("href")
+            if href:
+                return _safe_url_str(href)
+    return ""
+
+
+def _fetch_json(
+    url: str,
+    allowed_hosts: list[str],
+    max_bytes: int,
+    opener: urllib.request.OpenerDirector | None = None,
+) -> tuple[Any, str | None, str | None]:
+    res = fetch_bytes_quarantined(url, allowed_hosts, max_bytes=max_bytes, opener=opener)
+    if res.status != 200:
+        raise RuntimeError(f"HTTP {res.status} fetching {url}")
+    return json.loads(res.body.decode("utf-8")), res.etag, res.last_modified
+
+
+def _harvest_ckan_search(
+    dataset: dict[str, Any],
+    opener: urllib.request.OpenerDirector | None = None,
+) -> HarvestResult:
+    payload, etag, last_mod = _fetch_json(
+        dataset["upstream_url"],
+        dataset["allowed_hosts"],
+        int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    results = ((payload or {}).get("result") or {}).get("results") or []
+    limit = int(dataset.get("max_records", 100))
+    records: list[dict[str, Any]] = []
+    for pkg in results[:limit]:
+        if not isinstance(pkg, dict):
+            continue
+        org = pkg.get("organization") or {}
+        resources = pkg.get("resources") or []
+        primary_url = ""
+        for r in resources:
+            if isinstance(r, dict) and _safe_url_str(r.get("url")):
+                primary_url = _safe_url_str(r.get("url"))
+                break
+        records.append(
+            {
+                "name": _localized(pkg.get("name")),
+                "title": _localized(pkg.get("title_translated") or pkg.get("title")),
+                "organization": _localized(org.get("title") or org.get("name")),
+                "modified": str(pkg.get("metadata_modified") or "")[:32],
+                "license": strip_html(str(pkg.get("license_title") or pkg.get("license_id") or ""), max_len=80),
+                "resources": len(resources),
+                "notes": _localized(pkg.get("notes_translated") or pkg.get("notes")),
+                "url": primary_url,
+            }
+        )
+    fields = [
+        {"name": "title", "type": "string"},
+        {"name": "organization", "type": "string"},
+        {"name": "modified", "type": "string"},
+        {"name": "license", "type": "string"},
+        {"name": "resources", "type": "number"},
+        {"name": "notes", "type": "string"},
+        {"name": "url", "type": "string"},
+    ]
+    return HarvestResult(records=records, fields=fields, upstream_etag=etag, upstream_last_modified=last_mod)
+
+
+def _harvest_ckan_package_show(
+    dataset: dict[str, Any],
+    opener: urllib.request.OpenerDirector | None = None,
+) -> HarvestResult:
+    payload, etag, last_mod = _fetch_json(
+        dataset["upstream_url"],
+        dataset["allowed_hosts"],
+        int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    pkg = (payload or {}).get("result") or {}
+    resources = pkg.get("resources") or []
+    limit = int(dataset.get("max_records", 100))
+    records: list[dict[str, Any]] = []
+    for r in resources[:limit]:
+        if not isinstance(r, dict):
+            continue
+        records.append(
+            {
+                "name": _localized(r.get("name") or r.get("description")),
+                "format": strip_html(str(r.get("format") or ""), max_len=24),
+                "last_modified": str(r.get("last_modified") or r.get("created") or "")[:32],
+                "datastore_active": "yes" if r.get("datastore_active") else "no",
+                "url": _safe_url_str(r.get("url")),
+            }
+        )
+    fields = [
+        {"name": "name", "type": "string"},
+        {"name": "format", "type": "string"},
+        {"name": "last_modified", "type": "string"},
+        {"name": "datastore_active", "type": "string"},
+        {"name": "url", "type": "string"},
+    ]
+    return HarvestResult(records=records, fields=fields, upstream_etag=etag, upstream_last_modified=last_mod)
+
+
+def _harvest_ckan_csv(
+    dataset: dict[str, Any],
+    opener: urllib.request.OpenerDirector | None = None,
+) -> HarvestResult:
+    payload, _, _ = _fetch_json(
+        dataset["upstream_url"],
+        dataset["allowed_hosts"],
+        int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    results = ((payload or {}).get("result") or {}).get("results") or []
+    needle = str(dataset.get("resource_match") or "").lower()
+    csv_url = ""
+    for pkg in results:
+        if not isinstance(pkg, dict):
+            continue
+        for r in pkg.get("resources") or []:
+            if not isinstance(r, dict):
+                continue
+            cand = str(r.get("url") or "")
+            if not cand:
+                continue
+            if needle and needle in cand.lower():
+                csv_url = cand
+                break
+            if not needle and str(r.get("format") or "").upper() == "CSV":
+                csv_url = cand
+                break
+        if csv_url:
+            break
+    if not csv_url:
+        raise RuntimeError(f"No matching CSV resource ({needle or 'CSV'}) found in CKAN search")
+    if csv_url.startswith("/"):
+        csv_url = urllib.parse.urljoin(dataset["upstream_url"], csv_url)
+
+    validate_public_https_url(csv_url, allowed_hosts=dataset["allowed_hosts"], label="csv_resource_url")
+    res = fetch_bytes_quarantined(
+        csv_url,
+        dataset["allowed_hosts"],
+        max_bytes=int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    if res.status != 200:
+        raise RuntimeError(f"HTTP {res.status} fetching CSV {csv_url}")
+
+    text = res.body.decode("utf-8-sig", errors="replace")
+    reader = csv.DictReader(io.StringIO(text))
+    limit = int(dataset.get("max_records", 250))
+    raw_headers = [strip_html(h, max_len=64) for h in (reader.fieldnames or []) if h][:8]
+    records: list[dict[str, Any]] = []
+    for row in reader:
+        if len(records) >= limit:
+            break
+        clean_row: dict[str, Any] = {}
+        for h_raw, h_clean in zip((reader.fieldnames or [])[:8], raw_headers):
+            clean_row[h_clean] = strip_html(str(row.get(h_raw) or ""), max_len=160)
+        if any(clean_row.values()):
+            records.append(clean_row)
+    fields = [{"name": h, "type": "string"} for h in raw_headers]
+    return HarvestResult(
+        records=records,
+        fields=fields,
+        upstream_etag=res.etag,
+        upstream_last_modified=res.last_modified,
+        note=f"CSV resource: {csv_url}",
+    )
+
+
+def _harvest_boc_rpaa(
+    dataset: dict[str, Any],
+    opener: urllib.request.OpenerDirector | None = None,
+) -> HarvestResult:
+    payload, etag, last_mod = _fetch_json(
+        dataset["upstream_url"],
+        dataset["allowed_hosts"],
+        int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    items: list[Any] = []
+    if isinstance(payload, list):
+        items = payload
+    elif isinstance(payload, dict):
+        accounts = payload.get("accounts")
+        if isinstance(accounts, dict):
+            for bucket in accounts.values():
+                if isinstance(bucket, list):
+                    items.extend(bucket)
+        else:
+            for key in ("accounts", "data", "results", "items"):
+                val = payload.get(key)
+                if isinstance(val, list):
+                    items = val
+                    break
+    limit = int(dataset.get("max_records", 250))
+    records: list[dict[str, Any]] = []
+    for item in items[:limit]:
+        if not isinstance(item, dict):
+            continue
+        legal_name = (
+            item.get("en_legal_name")
+            or item.get("fr_legal_name")
+            or item.get("legalName")
+            or item.get("legal_name")
+            or item.get("accountName")
+            or item.get("name")
+            or ""
+        )
+        operating = (
+            item.get("main_trade_name")
+            or item.get("operatingName")
+            or item.get("operating_name")
+            or item.get("tradeName")
+            or ""
+        )
+        status = item.get("status") or item.get("registrationStatus") or ""
+        province = item.get("province") or item.get("provinceOrState") or item.get("jurisdiction") or ""
+        country = item.get("head_office_country") or item.get("country") or ""
+        reg_date = (
+            item.get("created_on")
+            or item.get("registrationDate")
+            or item.get("effectiveDate")
+            or item.get("createdDate")
+            or ""
+        )
+        records.append(
+            {
+                "legal_name": strip_html(str(legal_name), max_len=160),
+                "operating_name": strip_html(str(operating), max_len=160),
+                "status": strip_html(str(status), max_len=64),
+                "province": strip_html(str(province), max_len=64),
+                "country": strip_html(str(country), max_len=64),
+                "registered": strip_html(str(reg_date), max_len=32),
+            }
+        )
+    fields = [
+        {"name": "legal_name", "type": "string"},
+        {"name": "operating_name", "type": "string"},
+        {"name": "status", "type": "string"},
+        {"name": "province", "type": "string"},
+        {"name": "country", "type": "string"},
+        {"name": "registered", "type": "string"},
+    ]
+    return HarvestResult(records=records, fields=fields, upstream_etag=etag, upstream_last_modified=last_mod)
+
+
+def _harvest_boc_valet(
+    dataset: dict[str, Any],
+    opener: urllib.request.OpenerDirector | None = None,
+) -> HarvestResult:
+    payload, etag, last_mod = _fetch_json(
+        dataset["upstream_url"],
+        dataset["allowed_hosts"],
+        int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    observations = (payload or {}).get("observations") or []
+    limit = int(dataset.get("max_records", 250))
+    records: list[dict[str, Any]] = []
+    for obs in observations[:limit]:
+        if not isinstance(obs, dict):
+            continue
+        date = str(obs.get("d") or "")
+        fx = ((obs.get("FXUSDCAD") or {}).get("v")) if isinstance(obs.get("FXUSDCAD"), dict) else ""
+        rate = ((obs.get("V39079") or {}).get("v")) if isinstance(obs.get("V39079"), dict) else ""
+        records.append(
+            {
+                "date": date,
+                "usd_cad_fx": float(fx) if fx not in ("", None) else None,
+                "policy_rate_pct": float(rate) if rate not in ("", None) else None,
+            }
+        )
+    records.sort(key=lambda r: str(r.get("date") or ""))
+    fields = [
+        {"name": "date", "type": "string"},
+        {"name": "usd_cad_fx", "type": "number"},
+        {"name": "policy_rate_pct", "type": "number"},
+    ]
+    return HarvestResult(records=records, fields=fields, upstream_etag=etag, upstream_last_modified=last_mod)
+
+
+def _harvest_parl_legisinfo(
+    dataset: dict[str, Any],
+    opener: urllib.request.OpenerDirector | None = None,
+) -> HarvestResult:
+    payload, etag, last_mod = _fetch_json(
+        dataset["upstream_url"],
+        dataset["allowed_hosts"],
+        int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    items = payload if isinstance(payload, list) else (payload or {}).get("Bills") or []
+    limit = int(dataset.get("max_records", 250))
+    records: list[dict[str, Any]] = []
+    for bill in items[:limit]:
+        if not isinstance(bill, dict):
+            continue
+        sponsor = bill.get("SponsorPersonName") or bill.get("SponsorName") or ""
+        records.append(
+            {
+                "bill_number": strip_html(str(bill.get("BillNumberFormatted") or bill.get("NumberCode") or ""), max_len=24),
+                "title": strip_html(str(bill.get("ShortTitleEn") or bill.get("LongTitleEn") or ""), max_len=200),
+                "status": strip_html(str(bill.get("CurrentStatusEn") or ""), max_len=100),
+                "chamber": strip_html(str(bill.get("OriginatingChamberEn") or ""), max_len=48),
+                "sponsor": strip_html(str(sponsor), max_len=100),
+                "latest_activity": str(bill.get("LatestActivityDateTime") or bill.get("LatestBillEventDate") or "")[:10],
+                "session": strip_html(str(bill.get("ParlSessionCode") or ""), max_len=24),
+            }
+        )
+    fields = [
+        {"name": "bill_number", "type": "string"},
+        {"name": "title", "type": "string"},
+        {"name": "status", "type": "string"},
+        {"name": "chamber", "type": "string"},
+        {"name": "sponsor", "type": "string"},
+        {"name": "latest_activity", "type": "string"},
+        {"name": "session", "type": "string"},
+    ]
+    return HarvestResult(records=records, fields=fields, upstream_etag=etag, upstream_last_modified=last_mod)
+
+
+def _harvest_justice_xml(
+    dataset: dict[str, Any],
+    opener: urllib.request.OpenerDirector | None = None,
+) -> HarvestResult:
+    res = fetch_bytes_quarantined(
+        dataset["upstream_url"],
+        dataset["allowed_hosts"],
+        max_bytes=int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    if res.status != 200:
+        raise RuntimeError(f"HTTP {res.status} fetching {dataset['upstream_url']}")
+    root = _parse_xml_safe(res.body)
+    limit = int(dataset.get("max_records", 250))
+    records: list[dict[str, Any]] = []
+    for elem in root.iter():
+        tag = _local_tag(elem.tag)
+        if tag not in ("act", "regulation"):
+            continue
+        title = _child_text(elem, ("title", "shorttitle"))
+        if not title:
+            continue
+        records.append(
+            {
+                "kind": "Act" if tag == "act" else "Regulation",
+                "title": title,
+                "chapter": _child_text(elem, ("uniqueid", "chapternumber", "registrationnumber")),
+                "current_to": _child_text(elem, ("currenttodate", "inforcedate"))[:16],
+                "url": _safe_url_str(_child_text(elem, ("linktohtmltoc", "linktoxml"))),
+            }
+        )
+        if len(records) >= limit:
+            break
+    fields = [
+        {"name": "kind", "type": "string"},
+        {"name": "title", "type": "string"},
+        {"name": "chapter", "type": "string"},
+        {"name": "current_to", "type": "string"},
+        {"name": "url", "type": "string"},
+    ]
+    return HarvestResult(records=records, fields=fields, upstream_etag=res.etag, upstream_last_modified=res.last_modified)
+
+
+def _harvest_recalls_feed(
+    dataset: dict[str, Any],
+    opener: urllib.request.OpenerDirector | None = None,
+) -> HarvestResult:
+    res = fetch_bytes_quarantined(
+        dataset["upstream_url"],
+        dataset["allowed_hosts"],
+        max_bytes=int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    if res.status != 200:
+        raise RuntimeError(f"HTTP {res.status} fetching {dataset['upstream_url']}")
+    limit = int(dataset.get("max_records", 200))
+    body_stripped = res.body.lstrip()
+    records: list[dict[str, Any]] = []
+    if body_stripped.startswith((b"{", b"[")):
+        payload = json.loads(res.body.decode("utf-8"))
+        if isinstance(payload, list):
+            items = payload
+        elif isinstance(payload, dict) and isinstance(payload.get("results"), dict):
+            items = payload["results"].get("ALL") or []
+        elif isinstance(payload, dict):
+            items = payload.get("results") or payload.get("data") or []
+        else:
+            items = []
+        for item in items[:limit]:
+            if not isinstance(item, dict):
+                continue
+            pub_val = item.get("date_published") or item.get("published") or ""
+            if isinstance(pub_val, (int, float)) and pub_val > 0:
+                pub_str = datetime.fromtimestamp(pub_val, tz=timezone.utc).strftime("%Y-%m-%d")
+            else:
+                pub_str = str(pub_val)[:16]
+            cat = item.get("category") or item.get("department") or ""
+            if isinstance(cat, list):
+                cat = ", ".join(str(x) for x in cat[:3])
+            rel_url = str(item.get("url") or item.get("link") or "")
+            if rel_url.startswith("/"):
+                rel_url = f"https://recalls-rappels.canada.ca{rel_url}"
+            records.append(
+                {
+                    "title": strip_html(str(item.get("title") or item.get("Title") or ""), max_len=180),
+                    "published": pub_str,
+                    "category": strip_html(str(cat), max_len=80),
+                    "summary": strip_html(str(item.get("summary") or item.get("description") or ""), max_len=240),
+                    "url": _safe_url_str(rel_url),
+                }
+            )
+    else:
+        root = _parse_xml_safe(res.body)
+        for elem in root.iter():
+            if _local_tag(elem.tag) not in ("item", "entry"):
+                continue
+            title = _child_text(elem, ("title",))
+            if not title:
+                continue
+            records.append(
+                {
+                    "title": title,
+                    "published": _child_text(elem, ("pubdate", "updated", "published"))[:25],
+                    "category": _child_text(elem, ("category", "author"))[:80],
+                    "summary": _child_text(elem, ("description", "summary")),
+                    "url": _safe_url_str(_child_text(elem, ("link",))),
+                }
+            )
+            if len(records) >= limit:
+                break
+    fields = [
+        {"name": "title", "type": "string"},
+        {"name": "published", "type": "string"},
+        {"name": "category", "type": "string"},
+        {"name": "summary", "type": "string"},
+        {"name": "url", "type": "string"},
+    ]
+    return HarvestResult(records=records, fields=fields, upstream_etag=res.etag, upstream_last_modified=res.last_modified)
+
+
+def _harvest_statcan_wds(
+    dataset: dict[str, Any],
+    opener: urllib.request.OpenerDirector | None = None,
+) -> HarvestResult:
+    items: list[Any] = []
+    etag: str | None = None
+    last_mod: str | None = None
+    chosen_date = ""
+    if opener is not None:
+        offsets = (1,)
+    else:
+        offsets = (1, 2, 3, 5, 10, 18, 26)
+    for days_ago in offsets:
+        cand_date = (datetime.now(timezone.utc) - timedelta(days=days_ago)).strftime("%Y-%m-%d")
+        url = f"https://www150.statcan.gc.ca/t1/wds/rest/getChangedCubeList/{cand_date}"
+        res = fetch_bytes_quarantined(
+            url,
+            dataset["allowed_hosts"],
+            max_bytes=int(dataset["max_bytes"]),
+            opener=opener,
+        )
+        if res.status in (404, 409):
+            continue
+        if res.status != 200:
+            raise RuntimeError(f"HTTP {res.status} fetching {url}")
+        payload = json.loads(res.body.decode("utf-8"))
+        cand_items = (payload or {}).get("object") or [] if isinstance(payload, dict) else []
+        if cand_items:
+            items = cand_items
+            etag = res.etag
+            last_mod = res.last_modified
+            chosen_date = cand_date
+            break
+    limit = int(dataset.get("max_records", 200))
+    records: list[dict[str, Any]] = []
+    for item in items[:limit]:
+        if not isinstance(item, dict):
+            continue
+        pid = str(item.get("productId") or "")
+        records.append(
+            {
+                "product_id": pid,
+                "release_time": str(item.get("releaseTime") or "")[:20],
+                "url": f"https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid={pid}01" if pid.isdigit() else "",
+            }
+        )
+    fields = [
+        {"name": "product_id", "type": "string"},
+        {"name": "release_time", "type": "string"},
+        {"name": "url", "type": "string"},
+    ]
+    return HarvestResult(
+        records=records,
+        fields=fields,
+        upstream_etag=etag,
+        upstream_last_modified=last_mod,
+        note=f"Release date {chosen_date}",
+    )
+
+
+def _harvest_socrata_catalog(
+    dataset: dict[str, Any],
+    opener: urllib.request.OpenerDirector | None = None,
+) -> HarvestResult:
+    payload, etag, last_mod = _fetch_json(
+        dataset["upstream_url"],
+        dataset["allowed_hosts"],
+        int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    results = (payload or {}).get("results") or []
+    limit = int(dataset.get("max_records", 100))
+    records: list[dict[str, Any]] = []
+    for entry in results[:limit]:
+        if not isinstance(entry, dict):
+            continue
+        res_obj = entry.get("resource") or {}
+        cls_obj = entry.get("classification") or {}
+        meta_obj = entry.get("metadata") or {}
+        records.append(
+            {
+                "name": strip_html(str(res_obj.get("name") or ""), max_len=160),
+                "category": strip_html(str(cls_obj.get("domain_category") or ""), max_len=80),
+                "updated_at": str(res_obj.get("updatedAt") or "")[:20],
+                "attribution": strip_html(str(res_obj.get("attribution") or ""), max_len=100),
+                "license": strip_html(str(meta_obj.get("license") or ""), max_len=80),
+                "url": _safe_url_str(entry.get("permalink") or entry.get("link") or ""),
+            }
+        )
+    fields = [
+        {"name": "name", "type": "string"},
+        {"name": "category", "type": "string"},
+        {"name": "updated_at", "type": "string"},
+        {"name": "attribution", "type": "string"},
+        {"name": "license", "type": "string"},
+        {"name": "url", "type": "string"},
+    ]
+    return HarvestResult(records=records, fields=fields, upstream_etag=etag, upstream_last_modified=last_mod)
+
+
+def _harvest_opendatasoft_catalog(
+    dataset: dict[str, Any],
+    opener: urllib.request.OpenerDirector | None = None,
+) -> HarvestResult:
+    payload, etag, last_mod = _fetch_json(
+        dataset["upstream_url"],
+        dataset["allowed_hosts"],
+        int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    results = (payload or {}).get("results") or []
+    limit = int(dataset.get("max_records", 100))
+    records: list[dict[str, Any]] = []
+    for item in results[:limit]:
+        if not isinstance(item, dict):
+            continue
+        metas = (item.get("metas") or {}).get("default") or {}
+        themes = metas.get("theme") or []
+        records.append(
+            {
+                "dataset_id": strip_html(str(item.get("dataset_id") or ""), max_len=100),
+                "title": strip_html(str(metas.get("title") or item.get("dataset_id") or ""), max_len=160),
+                "publisher": strip_html(str(metas.get("publisher") or ""), max_len=100),
+                "modified": str(metas.get("modified") or "")[:20],
+                "records_count": metas.get("records_count"),
+                "themes": ", ".join(strip_html(str(t), max_len=40) for t in themes[:3]) if isinstance(themes, list) else "",
+            }
+        )
+    fields = [
+        {"name": "title", "type": "string"},
+        {"name": "publisher", "type": "string"},
+        {"name": "modified", "type": "string"},
+        {"name": "records_count", "type": "number"},
+        {"name": "themes", "type": "string"},
+        {"name": "dataset_id", "type": "string"},
+    ]
+    return HarvestResult(records=records, fields=fields, upstream_etag=etag, upstream_last_modified=last_mod)
+
+
+def _harvest_dcat_catalog(
+    dataset: dict[str, Any],
+    opener: urllib.request.OpenerDirector | None = None,
+) -> HarvestResult:
+    payload, etag, last_mod = _fetch_json(
+        dataset["upstream_url"],
+        dataset["allowed_hosts"],
+        int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    items = (payload or {}).get("dataset") or []
+    limit = int(dataset.get("max_records", 100))
+    records: list[dict[str, Any]] = []
+    for item in items[:limit]:
+        if not isinstance(item, dict):
+            continue
+        pub = item.get("publisher") or {}
+        pub_name = pub.get("name") if isinstance(pub, dict) else pub
+        records.append(
+            {
+                "title": strip_html(str(item.get("title") or ""), max_len=160),
+                "publisher": strip_html(str(pub_name or ""), max_len=100),
+                "modified": str(item.get("modified") or "")[:20],
+                "license": strip_html(str(item.get("license") or ""), max_len=80),
+                "distributions": len(item.get("distribution") or []),
+                "url": _safe_url_str(item.get("landingPage") or ""),
+            }
+        )
+    fields = [
+        {"name": "title", "type": "string"},
+        {"name": "publisher", "type": "string"},
+        {"name": "modified", "type": "string"},
+        {"name": "distributions", "type": "number"},
+        {"name": "url", "type": "string"},
+    ]
+    return HarvestResult(records=records, fields=fields, upstream_etag=etag, upstream_last_modified=last_mod)
+
+
+_HARVESTER_MAP: dict[
+    str, Callable[[dict[str, Any], urllib.request.OpenerDirector | None], HarvestResult]
+] = {
+    "ckan_search": _harvest_ckan_search,
+    "ckan_csv": _harvest_ckan_csv,
+    "ckan_package_show": _harvest_ckan_package_show,
+    "boc_rpaa": _harvest_boc_rpaa,
+    "boc_valet": _harvest_boc_valet,
+    "parl_legisinfo": _harvest_parl_legisinfo,
+    "justice_xml": _harvest_justice_xml,
+    "recalls_feed": _harvest_recalls_feed,
+    "statcan_wds": _harvest_statcan_wds,
+    "socrata_catalog": _harvest_socrata_catalog,
+    "opendatasoft_catalog": _harvest_opendatasoft_catalog,
+    "dcat_catalog": _harvest_dcat_catalog,
+}
+
+
+def harvest_dataset(
+    dataset: dict[str, Any],
+    opener: urllib.request.OpenerDirector | None = None,
+) -> HarvestResult:
+    """Dispatch to the configured harvester and ensure clean plain-text outputs."""
+    kind = str(dataset.get("harvester") or "")
+    fn = _HARVESTER_MAP.get(kind)
+    if fn is None:
+        raise QuarantineError(f"Unsupported harvester {kind!r} for {dataset.get('dataset_id')}")
+    return fn(dataset, opener)
+
+
+def records_to_csv_bytes(records: list[dict[str, Any]], fields: list[dict[str, str]]) -> bytes:
+    """Serialize normalized records into BOM-free UTF-8 LF CSV bytes."""
+    names = [f["name"] for f in fields]
+    buf = io.StringIO()
+    writer = csv.DictWriter(buf, fieldnames=names, extrasaction="ignore", lineterminator="\n")
+    writer.writeheader()
+    for row in records:
+        writer.writerow({k: "" if row.get(k) is None else row.get(k) for k in names})
+    return buf.getvalue().encode("utf-8")
+
+
+def redact_uuids(text: str) -> str:
+    """Helper for catalog notes so committed summaries never leak raw UUIDs."""
+    return _UUID_RE.sub("[id]", text)

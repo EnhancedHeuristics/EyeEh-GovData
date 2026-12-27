@@ -16,6 +16,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from scripts.lib.fetch_quarantine import QuarantineError, validate_public_https_url
+from scripts.lib.harvesters import ALLOWED_HARVESTERS
 
 REQUIRED_ROOT_FILES = (
     ".gitattributes",
@@ -34,15 +35,23 @@ REQUIRED_ROOT_FILES = (
     "state/r2-manifest.json",
     "scripts/lib/__init__.py",
     "scripts/lib/fetch_quarantine.py",
+    "scripts/lib/harvesters.py",
     "scripts/lib/normalize.py",
+    "scripts/lib/r2_publish.py",
+    "scripts/sync_datasets.py",
+    "scripts/sync_catalog.py",
     "scripts/build_site.py",
     "scripts/verify_repo.py",
+    "scripts/verify_live.py",
     "site/favicon.svg",
     "site/assets/css/govdata.css",
     "site/assets/js/govdata.js",
     ".github/workflows/ci.yml",
     ".github/workflows/codeql.yml",
     ".github/workflows/deploy-pages.yml",
+    ".github/workflows/sync-daily.yml",
+    ".github/workflows/sync-weekly.yml",
+    ".github/workflows/sync-monthly.yml",
 )
 
 EXPECTED_DOMAINS = (
@@ -267,6 +276,8 @@ def verify_repo(repo_root: Path) -> str:
             raise AssertionError(f"Dataset {did} invalid or disallowed license_id {ds['license_id']}")
         if ds["cadence"] not in ("daily", "weekly", "monthly"):
             raise AssertionError(f"Dataset {did} invalid cadence {ds['cadence']}")
+        if ds.get("harvester") not in ALLOWED_HARVESTERS:
+            raise AssertionError(f"Dataset {did} invalid harvester {ds.get('harvester')!r}")
         if not isinstance(ds["max_bytes"], int) or ds["max_bytes"] <= 0 or ds["max_bytes"] > 26214400:
             raise AssertionError(f"Dataset {did} invalid max_bytes {ds['max_bytes']}")
         allowed = ds["allowed_hosts"]
@@ -368,7 +379,14 @@ def verify_repo(repo_root: Path) -> str:
             hits = find_unescaped_currency(text)
             if hits:
                 raise AssertionError(f"Unescaped currency in {rel}: {hits[:3]}")
-        if rel not in (".github/workflows/ci.yml", ".github/workflows/codeql.yml", ".github/workflows/deploy-pages.yml"):
+        if rel not in (
+            ".github/workflows/ci.yml",
+            ".github/workflows/codeql.yml",
+            ".github/workflows/deploy-pages.yml",
+            ".github/workflows/sync-daily.yml",
+            ".github/workflows/sync-weekly.yml",
+            ".github/workflows/sync-monthly.yml",
+        ):
             if UUID_RE.search(text):
                 raise AssertionError(f"Raw UUID found in {rel} (G9)")
             if HEX32_RE.search(text):

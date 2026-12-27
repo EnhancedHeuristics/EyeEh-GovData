@@ -1,10 +1,461 @@
 {
-  "schema_version": 1,
-  "bucket": "eyeeh-govdata-snapshots",
   "api_origin": "https://govdata-api.eyeeh.ca",
-  "soft_limit_bytes": 8589934592,
+  "bucket": "eyeeh-govdata-snapshots",
   "hard_limit_bytes": 9126805504,
-  "total_bytes": 0,
-  "updated_at": null,
-  "objects": {}
+  "objects": {
+    "feeds/updates.xml": {
+      "bytes": 9634,
+      "content_type": "application/atom+xml; charset=utf-8",
+      "sha256": "b1178e04b74106d46604bf018541e6a4919f160164bf8d96bbda1168dceba9d3",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/catalog/federated-portals.json": {
+      "bytes": 71870,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "f0809bf7009667d0acad906475e8e97b1a4fa1b54cdda252063b8d0411149e07",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/catalog/index.json": {
+      "bytes": 20164,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "69c59face324e7fe95660380943c516fe6b76f8b025afba53c06796091da6705",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-boc-rpaa-psp/latest.csv": {
+      "bytes": 17826,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "97fd39f18bf34853256eb7940a8e0acaeb98b6bd1baa7350406bbbcf7f4afded",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-boc-rpaa-psp/latest.json": {
+      "bytes": 39857,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "e8636cd870f60194f333dda78491e679e01155748d6d2fc1ec5bc51c35777175",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-boc-rpaa-psp/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "9ed3a68e29c5f3d738c0b95e4ff049e26362bfbc96638b59570f632b17f71737",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-boc-rpaa-psp/manifest.json": {
+      "bytes": 1705,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "9a56d59dced35a188a233cc3deb136593283a11fbeddfdce28fe6cb4fc5da3a7",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-boc-valet-rates/latest.csv": {
+      "bytes": 2119,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "b69d90bfa5276d45754227a19a63d106a9c1d4a53e2539625eec3422549d8912",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-boc-valet-rates/latest.json": {
+      "bytes": 6313,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "e579f8e641d48038e3564028f77f21d8d35fc964562aaab32d77da1c49311251",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-boc-valet-rates/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "db4736f04bb299569a9db1b2e26eb34570b4483f326ea4b59d01371db14c5fe8",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-boc-valet-rates/manifest.json": {
+      "bytes": 1579,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "2aafe73951f75cfcf2ac55a28ae8baa320c4fe6aba34fdfd018e79fea8b72599",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-eccc-npri/latest.csv": {
+      "bytes": 14617,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "fb088849d86e89dd5d635d5e336a8bfeb7a145560a95290238db305f760aeab8",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-eccc-npri/latest.json": {
+      "bytes": 18137,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "826650786354975253e318c6b90f7009dec84ec08a94f4a49d8a7f7549683fb6",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-eccc-npri/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "07fcd3ae1a0ddab94c2911f5acd8e01749433961ec599fa5c76ddec9106f7bfa",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-eccc-npri/manifest.json": {
+      "bytes": 1786,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "802d55310d214fb4079b95d7fde1270f5823a2090d1d315f657daa24b56ec661",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-gazette-catalog/latest.csv": {
+      "bytes": 11977,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "e41f467d8b835f1a936036c7b1ca0ee545a2bc88a28a5dc74a9bdd8676be8c75",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-gazette-catalog/latest.json": {
+      "bytes": 15489,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "a4e273b895f23c25e33c1d93e1767c0692c3a0d840112ca8031b25c8fa1b7246",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-gazette-catalog/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "37eca061f4fdc19fca4731ed17374d9e1cabedcd8e7228f10cb136f6d5ba6906",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-gazette-catalog/manifest.json": {
+      "bytes": 1789,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "82c17599451000f739cf9fa5e321336cd5e83d88015041ad6105dda34936a10e",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-justice-acts-index/latest.csv": {
+      "bytes": 13107,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "e2a6c4286780e54a8113b3141d13f91682bce490c8f2fc1e9edc5cae07741d27",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-justice-acts-index/latest.json": {
+      "bytes": 16654,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "13341bfebdd3a39f8dc2f39aa932759ec45238f05e7b1a1ae1674e32a6a5c048",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-justice-acts-index/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "34760a4df9dbe3faee8eba2db6a48e450ce0fb1139046086a1d6f0f149ce6e9a",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-justice-acts-index/manifest.json": {
+      "bytes": 2000,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "dbe19b25dbc46d5986d61bf8bddbfee281c37980a8950afa1fedeb67378fb536",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-osfi-frfi/latest.csv": {
+      "bytes": 50926,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "37edad3812750a203bdbf13a1e1d47ef81cf87bbae847e9b5efed646d42cbc9b",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-osfi-frfi/latest.json": {
+      "bytes": 91144,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "a4bd1b78e16ab99ec3110ecb747527f8901dc5d2a88d81bb75dc0099d32a222c",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-osfi-frfi/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "3571cbc99c9c5fcb02acad714326ff11f2781eca0366b095368266b4e73b3558",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-osfi-frfi/manifest.json": {
+      "bytes": 1947,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "59a01e4cb8f1515ca3c5c64bf81c736df8ac2d3a04b1221ae214c9b4bd1603b5",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-parl-bills/latest.csv": {
+      "bytes": 14153,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "5c7dbc12680be7a9122a560ff202e179e7f5c38e0ef7f9ecaa769c8ccbc817d5",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-parl-bills/latest.json": {
+      "bytes": 34472,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "db5f18c30ef16f835466c6c4d481a5200272f4c50c2aedf8c8e4d85485898d81",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-parl-bills/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "a761cdaddd65791cfb30c7ac2bc2fe4fa298a0c8653bedec804a83ca5a35c792",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-parl-bills/manifest.json": {
+      "bytes": 1886,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "85aa9a432a34b31869b6bbbac6e95d2ffa08c64efa23022fac4387e92012fa68",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-proactive-contracts/latest.csv": {
+      "bytes": 3574,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "1103a0db9eceadbd66043215a03d4c97e33065860659337e6a4eec5c8544b791",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-proactive-contracts/latest.json": {
+      "bytes": 4795,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "d3c42188ff8206c54440da4b8ec0976bad6b0c4b0e67338b582d618edc9f5292",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-proactive-contracts/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "598e614a1bb3a6c318b4b828d988a22d6a7e9dfe938856cff77a6df6e0aae0e8",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-proactive-contracts/manifest.json": {
+      "bytes": 1809,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "da8b9774937b04f737a76904096410507d4f4a29f0d89f05d59ee05e517c42c4",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-proactive-grants/latest.csv": {
+      "bytes": 4975,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "8bdc372b71ee1c91283f751cb5708ebdd28e9e866e7d1c14e98e57d7dbbc44a3",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-proactive-grants/latest.json": {
+      "bytes": 6584,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "912d55a5fd4729b76f5936fbdbc380cba0aa4415f65a483c97a8476a8546b636",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-proactive-grants/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "eefe2253c90779fcb7f96ad8424e90cc003c06117b1b72871000200e12ec0613",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-proactive-grants/manifest.json": {
+      "bytes": 1870,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "ecc360ae2afb86e52d82c47875f311b8dc10874aaea8b3b672fdfaf57043baed",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-recalls-safety/latest.csv": {
+      "bytes": 2128,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "b7ea7b23f934cca0bd561ee3678c2af31e185db994508c450ecdb54eaf353bc2",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-recalls-safety/latest.json": {
+      "bytes": 3274,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "401700b4bcd220b381fdfe20796ca253670d5a455ff2064f54a28ffefa0837b9",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-recalls-safety/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "c96533b05857bc8067988fc04b7ae68b200be2adbe481b2c8150e0e8d9f862ab",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-recalls-safety/manifest.json": {
+      "bytes": 1694,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "4cca83a53fde9324c124921d1eeadb9cd2721606eeff8d5a2c489cc5601a7ac2",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-statcan-cpi/latest.csv": {
+      "bytes": 1393,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "c3c3f0eac6c265f98d208aec8a932f1e2127227d1c0377b15c3d2e183ef9ab22",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-statcan-cpi/latest.json": {
+      "bytes": 2233,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "edece1febbd0b8dbca3214a21a6075373b0983c69641cbd1a0c8513141ed28f3",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-statcan-cpi/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "b71b4e1f02c945f2145ea11d57b3f5141558c79631e85c9d35e153b5e53fa6f0",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ca-statcan-cpi/manifest.json": {
+      "bytes": 1621,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "90e748896ef15580bafefb7fdb102d5a94e1891b8a6e02f8731a42c23e74a68c",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/muni-calgary-catalog/latest.csv": {
+      "bytes": 8592,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "e3141dd04570d791eae35f582adbccd7abe514326637d1c31cdfab71247b166f",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/muni-calgary-catalog/latest.json": {
+      "bytes": 12613,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "035e6d6ca91a0409468e32fd6b62af643c42dad78478357d446b78c31f25c65e",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/muni-calgary-catalog/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "b84f10eb3dd3797cd7fc1f84211cae56a3465af367f16f772b45ee9e47e87eac",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/muni-calgary-catalog/manifest.json": {
+      "bytes": 1687,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "e62bb460b25af315e98fd425087b3f8b34f4babcee004d618f5e1fd510fb45f9",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/muni-ottawa-catalog/latest.csv": {
+      "bytes": 14066,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "b7ac23f0c619faf6a477ecbb7c2dd979ccecabfaf0f4935689695a181dbc6ac5",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/muni-ottawa-catalog/latest.json": {
+      "bytes": 29792,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "886a66252c249dcf1dc081ce603952aace30774a7065e7606131943e7d366d7e",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/muni-ottawa-catalog/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "dacf0cdfbc9b72fc5b1e3545a087421c638d4cfa397f75567cf659574b1e2e48",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/muni-ottawa-catalog/manifest.json": {
+      "bytes": 1609,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "fa54d7c25f5aad188bf82da4028800ceaad3f9f1fbc86d62b87dffb8f0560e72",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/muni-vancouver-catalog/latest.csv": {
+      "bytes": 6276,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "3cc86f536647c4ffca0ded3b4c2eb7f618366445264f36500edbef5feb3023a1",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/muni-vancouver-catalog/latest.json": {
+      "bytes": 10615,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "6d33799d0b66c03ec162085ef4bcfc39e79d0788b27b118795dde8bf42dd72fb",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/muni-vancouver-catalog/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "a1e40b84dc1a17d3983102dd31bc362a445a22301364caed7c7afb732c3f4d9e",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/muni-vancouver-catalog/manifest.json": {
+      "bytes": 1705,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "9c89fb2c4480b8958932161675173900fe92d0a97e58bf4104df33233b909b7a",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ns-open-indicators/latest.csv": {
+      "bytes": 8592,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "e3141dd04570d791eae35f582adbccd7abe514326637d1c31cdfab71247b166f",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ns-open-indicators/latest.json": {
+      "bytes": 12611,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "f2d0f56b7855af20ce9dec58a326d2436f28cf21a5b59c2bcf2e925ed96ac7de",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ns-open-indicators/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "7ab7cbbb670d3a7a7f1fc4a7dd6295ed4a613cb42e376807fbfe4f2b2fcacda9",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/ns-open-indicators/manifest.json": {
+      "bytes": 1687,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "cec0fa993709624f285ce19943b2f2adff88a36bbea25625132de75b4b816b91",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/on-dinesafe-metadata/latest.csv": {
+      "bytes": 1691,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "198603a41f107e926f3ae87e1c994a949c3c92a7908d0be04ba1a0c30887bea5",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/on-dinesafe-metadata/latest.json": {
+      "bytes": 2512,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "7f1542f338c4f9655989f64c3fc307957d8dc990bc9e7eca696c708e72c2a353",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/on-dinesafe-metadata/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "1fd27864e37ac354e591a2a6001a904d5bc24fb93fdb8040ee567691d030f005",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/on-dinesafe-metadata/manifest.json": {
+      "bytes": 1724,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "8bd0ab8aa2c8076b29fc7ff6175b28f7a8ff20aecf7bffc0e7b46566e4ff5db1",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/on-public-sector-salary/latest.csv": {
+      "bytes": 11902,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "987ee8ffb3774e8365d4be6c778c388bdd747ffa1cc747705b62c17d59163923",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/on-public-sector-salary/latest.json": {
+      "bytes": 15429,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "a74e749e3fdafb13bf41fa1be61b90e80e21cd7354a2667fdee7c5c37167d05b",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/on-public-sector-salary/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "c54792757a41a769b070a9eef88a2dd00e82d23c9ad3a946b95d0bae62959cd0",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/on-public-sector-salary/manifest.json": {
+      "bytes": 1831,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "0aadc2854ac78666f80a367fd98ba4e87dfb7e60ae5ff5d1baf9aff2ef743997",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/qc-amp-rena/latest.csv": {
+      "bytes": 608,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "4b6729a0b52e6c7e28c4427a794f3ca99417580c5fdbe47fd9c7c84704803bc5",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/qc-amp-rena/latest.json": {
+      "bytes": 1080,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "75dc8c7c27214f13c1a1c2c5949e211eb9c03f7996d2fca5357a170c26216403",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/qc-amp-rena/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "abdb662ff4f9d909817556d482ba58b6d1fdaad7f227b39c582febc530f7e781",
+      "updated_at": "2026-12-27T20:40:02Z"
+    },
+    "v1/datasets/qc-amp-rena/manifest.json": {
+      "bytes": 1817,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "1ea1b9324579e975257a950abb8a22792012d67eee8da1b4032bc2ebb60a538e",
+      "updated_at": "2026-12-27T20:40:02Z"
+    }
+  },
+  "schema_version": 1,
+  "soft_limit_bytes": 8589934592,
+  "total_bytes": 648330,
+  "updated_at": "2026-12-27T20:40:02Z"
 }

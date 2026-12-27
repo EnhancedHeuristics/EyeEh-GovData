@@ -1,7 +1,7 @@
 # EyeEh GovData
 
 > [!WARNING]
-> **Status: Wave 0 Alpha — Active Development, Not Ready for Public Use.** `EyeEh GovData` is currently being scaffolded as an independent companion to [EyeEh](https://eyeeh.ca). Live Cloudflare provisioning, WAF updates, and dataset mirroring begin in subsequent waves.
+> **Status: Wave 1 Alpha — Live Open-Data Mirror & Explorer.** `EyeEh GovData` is deployed at [govdata.eyeeh.ca](https://govdata.eyeeh.ca) with static mirrored datasets served from [govdata-api.eyeeh.ca](https://govdata-api.eyeeh.ca). APIs and schemas may evolve before public launch.
 
 **EyeEh GovData** (`https://govdata.eyeeh.ca`) is an open, free, zero-cost (`\$0/month` on Cloudflare Free tier) explorer for information mirrored directly from official Canadian governmental sources across **federal**, **all 13 provincial and territorial**, and **regional/municipal** open-data portals.
 
