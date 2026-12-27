@@ -13,8 +13,8 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SITE_ORIGIN = "https://govdata.eyeeh.ca"
 API_ORIGIN = "https://govdata-api.eyeeh.ca"
-SCRIPT_VERSION = "2"
-CSS_VERSION = "2"
+SCRIPT_VERSION = "3"
+CSS_VERSION = "3"
 
 BRAND_SVG = (
     '<svg class="brand-mark" width="44" height="28" viewBox="0 0 44 28" aria-hidden="true" focusable="false">'
@@ -69,7 +69,9 @@ def _render_header(active_nav: str, *, include_controls: bool = True) -> str:
         ("explore", "/explore/", "Explore", "Explorer"),
         ("domains", "/#domains-section", "Domains", "Domaines"),
         ("jurisdictions", "/jurisdictions/", "Jurisdictions", "Juridictions"),
+        ("compare", "/compare/", "Compare", "Comparer"),
         ("portals", "/portals/", "Portals", "Portails"),
+        ("api", "/api/", "API", "API"),
         ("about", "/about/", "About", "À propos"),
     ]
     nav_html = []
@@ -132,9 +134,15 @@ def _render_footer() -> str:
         f'{_bi("No user accounts, no tracking cookies, and no personal data collection. Cookieless aggregate analytics only.", "Aucun compte utilisateur, aucun témoin de suivi et aucune collecte de données personnelles. Mesures agrégées sans témoin uniquement.")}'
         "</p>"
         '<p class="footer-links">'
+        '<a href="/compare/" data-en="Compare Jurisdictions" data-fr="Comparer les juridictions">Compare Jurisdictions</a>'
+        '<span aria-hidden="true">&middot;</span>'
+        '<a href="/api/" data-en="Static API Docs" data-fr="Documentation API">Static API Docs</a>'
+        '<span aria-hidden="true">&middot;</span>'
         '<a href="/about/" data-en="Methodology &amp; Licences" data-fr="Méthodologie et licences">Methodology &amp; Licences</a>'
         '<span aria-hidden="true">&middot;</span>'
-        f'<a href="{API_ORIGIN}/v1/catalog/index.json" rel="noopener noreferrer">Static API (Wave 1)</a>'
+        f'<a href="{API_ORIGIN}/v1/catalog/index.json" rel="noopener noreferrer">catalog/index.json</a>'
+        '<span aria-hidden="true">&middot;</span>'
+        f'<a href="{API_ORIGIN}/feeds/updates.xml" rel="noopener noreferrer">Atom Feed</a>'
         '<span aria-hidden="true">&middot;</span>'
         '<a href="mailto:security@titanhold.ca">security@titanhold.ca</a>'
         '<span aria-hidden="true">&middot;</span>'
@@ -223,7 +231,7 @@ def _render_cartogram(jurisdictions: list[dict[str, Any]], dataset_counts: dict[
         f'{"".join(cells)}'
         "</div>"
         '<p class="cartogram-legend">'
-        f'{_bi("P = official portals registered · D = Wave 1 planned mirrored datasets · Click any tile to explore jurisdiction sources.", "P = portails officiels enregistrés · D = jeux de données prévus (Vague 1) · Cliquez sur une tuile pour explorer la juridiction.")}'
+        f'{_bi("P = official portals registered · D = mirrored datasets · All 14 jurisdictions covered · Click any tile to explore.", "P = portails officiels enregistrés · D = jeux de données copiés · Les 14 juridictions couvertes · Cliquez sur une tuile pour explorer.")}'
         "</p>"
     )
 
@@ -244,7 +252,7 @@ def _render_dataset_card(
         '<div class="badge-row">'
         f'<span class="badge badge-tier">{_bi(tier_en, tier_fr)}</span>'
         f'<span class="badge badge-jur">{_e(ds["jurisdiction"])}</span>'
-        f'<span class="badge badge-status" data-status-badge="true">{_bi("Wave 1 Spec", "Spéc. Vague 1")}</span>'
+        f'<span class="badge badge-status" data-status-badge="true">{_bi("Mirrored", "Copié")}</span>'
         "</div>"
         f'<h3>{_bi(ds["title_en"], ds["title_fr"])}</h3>'
         f'<p class="card-desc">{_bi(ds["summary_en"], ds["summary_fr"])}</p>'
@@ -277,6 +285,68 @@ def _render_portal_row(portal: dict[str, Any], licenses_by_id: dict[str, dict[st
     )
 
 
+def _render_viewer_section() -> str:
+    return (
+        '<section id="dataset-viewer" class="card section-block" hidden aria-labelledby="viewer-title">'
+        '<div class="viewer-header">'
+        "<div>"
+        '<div id="viewer-badges" class="badge-row"></div>'
+        '<h2 id="viewer-title">Dataset Viewer</h2>'
+        '<p id="viewer-summary" class="card-desc"></p>'
+        "</div>"
+        '<button type="button" id="viewer-close" class="btn btn-secondary btn-small" data-en="Close viewer" data-fr="Fermer">Close viewer</button>'
+        "</div>"
+        '<div id="viewer-metrics" class="kpi-strip viewer-metrics" hidden></div>'
+        '<div id="viewer-provenance" class="provenance-box">'
+        '<dl class="meta-grid">'
+        '<div><dt data-en="Publisher" data-fr="Éditeur">Publisher</dt><dd id="viewer-publisher">—</dd></div>'
+        '<div><dt data-en="Mirrored (UTC)" data-fr="Copié (UTC)">Mirrored (UTC)</dt><dd id="viewer-mirrored">—</dd></div>'
+        '<div><dt data-en="Licence" data-fr="Licence">Licence</dt><dd><a id="viewer-license-link" href="https://open.canada.ca/" rel="noopener noreferrer">—</a></dd></div>'
+        '<div><dt data-en="Official Source" data-fr="Source officielle">Official Source</dt><dd><a id="viewer-upstream-link" href="https://open.canada.ca/" rel="noopener noreferrer" data-en="Open official portal" data-fr="Ouvrir le portail officiel">Open official portal</a></dd></div>'
+        "</dl>"
+        '<p id="viewer-attribution" class="hint-line"></p>'
+        '<div class="sha-row">'
+        '<span class="sha-label">SHA-256 (JSON):</span> '
+        '<code id="viewer-sha256">—</code> '
+        '<button type="button" id="viewer-copy-sha" class="btn btn-secondary btn-small" data-en="Copy SHA-256" data-fr="Copier SHA-256">Copy SHA-256</button> '
+        '<span id="viewer-copy-status" class="hint-line" aria-live="polite"></span>'
+        "</div>"
+        '<div class="banner-actions">'
+        f'<a id="viewer-dl-json" class="btn btn-secondary btn-small" href="{API_ORIGIN}/v1/catalog/index.json" rel="noopener noreferrer">latest.json</a>'
+        f'<a id="viewer-dl-csv" class="btn btn-secondary btn-small" href="{API_ORIGIN}/v1/catalog/index.json" rel="noopener noreferrer">latest.csv</a>'
+        f'<a id="viewer-dl-manifest" class="btn btn-secondary btn-small" href="{API_ORIGIN}/v1/catalog/index.json" rel="noopener noreferrer">manifest.json</a>'
+        '<button type="button" id="viewer-export-csv" class="btn btn-primary btn-small" data-en="Export Filtered CSV" data-fr="Exporter CSV filtré">Export Filtered CSV</button>'
+        "</div>"
+        "</div>"
+        '<div id="viewer-chart-wrap" class="chart-wrap" hidden>'
+        '<h3 id="viewer-chart-title" class="chart-title">Distribution</h3>'
+        '<div id="viewer-chart"></div>'
+        "</div>"
+        '<div class="viewer-toolbar">'
+        '<div class="field-group">'
+        '<label for="viewer-search" data-en="Filter rows" data-fr="Filtrer les lignes">Filter rows</label>'
+        '<input id="viewer-search" type="search" placeholder="Search within dataset rows...">'
+        "</div>"
+        '<div class="field-group viewer-size-group">'
+        '<label for="viewer-page-size" data-en="Rows / page" data-fr="Lignes / page">Rows / page</label>'
+        '<select id="viewer-page-size">'
+        '<option value="25" selected>25</option>'
+        '<option value="50">50</option>'
+        '<option value="100">100</option>'
+        "</select>"
+        "</div>"
+        "</div>"
+        '<p id="viewer-status" class="hint-line" aria-live="polite"></p>'
+        '<div class="table-wrap"><table id="viewer-table" class="data-table"><thead><tr id="viewer-thead-row"></tr></thead><tbody id="viewer-tbody"></tbody></table></div>'
+        '<div class="pagination-row">'
+        '<button type="button" id="viewer-prev" class="btn btn-secondary btn-small" data-en="Previous" data-fr="Précédent">Previous</button>'
+        '<span id="viewer-page-label" class="hint-line"></span>'
+        '<button type="button" id="viewer-next" class="btn btn-secondary btn-small" data-en="Next" data-fr="Suivant">Next</button>'
+        "</div>"
+        "</section>"
+    )
+
+
 def build_all_files(repo_root: Path) -> dict[str, str]:
     config_dir = repo_root / "config"
     domains_cfg = _load_json(config_dir / "domains.json")
@@ -294,6 +364,7 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
 
     domains_by_slug = {d["slug"]: d for d in domains}
     licenses_by_id = {lic["license_id"]: lic for lic in licenses}
+    portals_by_id = {p["portal_id"]: p for p in portals}
 
     portal_counts: dict[str, int] = {}
     for p in portals:
@@ -361,19 +432,6 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
     out["assets/data/licenses.json"] = _canonical_json(licenses_cfg)
     out["assets/data/catalog-seed.json"] = _canonical_json(catalog_seed)
 
-    # Home page (/)
-    domain_cards = []
-    for d in domains:
-        d_count = sum(1 for ds in datasets if ds["domain"] == d["slug"])
-        domain_cards.append(
-            f'<article class="card domain-card">'
-            f'<div class="badge-row"><span class="badge badge-tier">{d_count} {_bi("Wave 1 specs", "jeux Vague 1")}</span></div>'
-            f'<h3><a href="/domains/{_e(d["slug"])}/">{_bi(d["name_en"], d["name_fr"])}</a></h3>'
-            f'<p class="card-desc">{_bi(d["summary_en"], d["summary_fr"])}</p>'
-            f'<p class="card-link-row"><a class="btn btn-secondary btn-small" href="/domains/{_e(d["slug"])}/" data-en="Open domain" data-fr="Ouvrir le domaine">Open domain</a></p>'
-            "</article>"
-        )
-
     jur_options = ['<option value="" data-en="All jurisdictions" data-fr="Toutes les juridictions">All jurisdictions</option>']
     for j in jurisdictions:
         jur_options.append(f'<option value="{_e(j["code"])}">{_e(j["code"])} — {_e(j["name_en"])}</option>')
@@ -381,14 +439,73 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
     for d in domains:
         dom_options.append(f'<option value="{_e(d["slug"])}">{_e(d["short_en"])}</option>')
 
-    featured_cards = "".join(_render_dataset_card(ds, domains_by_slug, licenses_by_id) for ds in datasets[:6])
+    # Home page (/)
+    domain_cards = []
+    for d in domains:
+        d_count = sum(1 for ds in datasets if ds["domain"] == d["slug"])
+        domain_cards.append(
+            f'<article class="card domain-card">'
+            f'<div class="badge-row"><span class="badge badge-tier">{d_count} {_bi("datasets", "jeux")}</span></div>'
+            f'<h3><a href="/domains/{_e(d["slug"])}/">{_bi(d["name_en"], d["name_fr"])}</a></h3>'
+            f'<p class="card-desc">{_bi(d["summary_en"], d["summary_fr"])}</p>'
+            f'<p class="card-link-row"><a class="btn btn-secondary btn-small" href="/domains/{_e(d["slug"])}/" data-en="Open domain guide" data-fr="Ouvrir le guide">Open domain guide</a></p>'
+            "</article>"
+        )
+
+    featured_ids = (
+        "ca-boc-valet-rates",
+        "bc-orgbook-orgs",
+        "ca-parl-bills",
+        "ca-recalls-safety",
+        "ca-boc-bond-yields",
+        "muni-montreal-catalog",
+    )
+    ds_by_id = {ds["dataset_id"]: ds for ds in datasets}
+    featured_cards = "".join(
+        _render_dataset_card(ds_by_id[fid], domains_by_slug, licenses_by_id)
+        for fid in featured_ids
+        if fid in ds_by_id
+    )
+
+    pulse_strip = (
+        '<section id="pulse-section" class="section-block" aria-labelledby="pulse-heading">'
+        f'<div class="section-header-row"><h2 id="pulse-heading">{_bi("Live Canadian Economic &amp; Civic Pulse", "Pouls économique et civique du Canada (en direct)")}</h2>'
+        f'<a class="btn btn-secondary btn-small" href="/api/">{_bi("API &amp; Verification", "API et vérification")}</a></div>'
+        '<div id="pulse-strip" class="pulse-strip">'
+        '<a class="pulse-card" href="/explore/?dataset=ca-boc-valet-rates">'
+        f'<span class="kpi-label">{_bi("BoC Policy Rate", "Taux directeur BdC")}</span>'
+        '<span id="pulse-policy-rate" class="pulse-value">—</span>'
+        '<span id="pulse-policy-date" class="pulse-sub">Bank of Canada Valet</span></a>'
+        '<a class="pulse-card" href="/explore/?dataset=ca-boc-valet-rates">'
+        f'<span class="kpi-label">{_bi("USD / CAD FX", "Change USD / CAD")}</span>'
+        '<span id="pulse-fx" class="pulse-value">—</span>'
+        '<span id="pulse-fx-date" class="pulse-sub">Bank of Canada Valet</span></a>'
+        '<a class="pulse-card" href="/explore/?dataset=ca-boc-bond-yields">'
+        f'<span class="kpi-label">{_bi("10Y GoC Bond Yield", "Rendement 10 ans")}</span>'
+        '<span id="pulse-yield-10y" class="pulse-value">—</span>'
+        '<span id="pulse-yield-sub" class="pulse-sub">BD.CDN.10YR.DQ.YLD</span></a>'
+        '<a class="pulse-card" href="/explore/?dataset=ca-parl-bills">'
+        f'<span class="kpi-label">{_bi("Federal Bills Tracked", "Projets de loi suivis")}</span>'
+        '<span id="pulse-bills" class="pulse-value">—</span>'
+        '<span class="pulse-sub">LEGISinfo JSON</span></a>'
+        '<a class="pulse-card" href="/explore/?dataset=ca-recalls-safety">'
+        f'<span class="kpi-label">{_bi("Safety Alerts Mirrored", "Avis de sécurité")}</span>'
+        '<span id="pulse-recalls" class="pulse-value">—</span>'
+        '<span class="pulse-sub">Health Canada / CFIA</span></a>'
+        '<a class="pulse-card" href="/explore/">'
+        f'<span class="kpi-label">{_bi("Total Mirrored Records", "Enregistrements copiés")}</span>'
+        '<span id="pulse-records" class="pulse-value">—</span>'
+        '<span class="pulse-sub">govdata-api.eyeeh.ca</span></a>'
+        "</div>"
+        "</section>"
+    )
 
     home_body = (
         '<section class="banner banner-advisory" role="status">'
         '<div class="banner-body">'
         '<span class="status-glyph" aria-hidden="true">&#9670;</span>'
         "<div>"
-        f'{_bi("Wave 1 Alpha — Live Open-Data Mirror &amp; Portal Explorer", "Alpha Vague 1 — Miroir de données ouvertes et explorateur", tag="p", cls="banner-title")}'
+        f'{_bi("Wave 2 — Full 14-Jurisdiction &amp; 8-City Canadian Open-Data Coverage", "Vague 2 — Couverture complète des 14 juridictions et 8 grandes villes", tag="p", cls="banner-title")}'
         f'{_bi("Mirrored JSON/CSV datasets and SHA-256 provenance manifests are served from govdata-api.eyeeh.ca with zero Cloudflare Workers and zero tracking cookies.", "Les jeux JSON/CSV et manifestes SHA-256 sont servis depuis govdata-api.eyeeh.ca sans Worker Cloudflare ni témoin de suivi.", tag="p", cls="banner-detail")}'
         "</div></div></section>"
         '<section class="hero">'
@@ -398,16 +515,17 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         f'<div class="kpi-card"><span class="kpi-label">{_bi("Domains", "Domaines")}</span><span class="kpi-value">{len(domains)}</span></div>'
         f'<div class="kpi-card"><span class="kpi-label">{_bi("Jurisdictions", "Juridictions")}</span><span class="kpi-value">{len(jurisdictions)}</span></div>'
         f'<div class="kpi-card"><span class="kpi-label">{_bi("Official Portals", "Portails officiels")}</span><span class="kpi-value">{len(portals)}</span></div>'
-        f'<div class="kpi-card"><span class="kpi-label">{_bi("Wave 1 Mirrors", "Miroirs Vague 1")}</span><span class="kpi-value">{len(datasets)}</span></div>'
+        f'<div class="kpi-card"><span class="kpi-label">{_bi("Mirrored Datasets", "Jeux copiés")}</span><span class="kpi-value">{len(datasets)}</span></div>'
         f'<div class="kpi-card"><span class="kpi-label">{_bi("Open Licences", "Licences ouvertes")}</span><span class="kpi-value">{len(licenses)}</span></div>'
         "</div>"
         "</section>"
+        f"{pulse_strip}"
         '<section id="search-section" class="card search-panel" aria-labelledby="search-heading">'
-        f'<h2 id="search-heading">{_bi("Quick Search Across Planned Mirrors &amp; Official Portals", "Recherche rapide parmi les miroirs prévus et portails officiels")}</h2>'
+        f'<h2 id="search-heading">{_bi("Quick Search Across Mirrored Datasets &amp; Official Portals", "Recherche rapide parmi les jeux copiés et portails officiels")}</h2>'
         '<form id="home-search-form" class="filter-bar" action="/explore/" method="get">'
         '<div class="field-group">'
         f'<label for="home-q">{_bi("Keyword", "Mot-clé")}</label>'
-        '<input id="home-q" name="q" type="search" placeholder="contracts, OSFI, LEGISinfo, recalls, CPI, Toronto...">'
+        '<input id="home-q" name="q" type="search" placeholder="contracts, OrgBook, LEGISinfo, yields, Montréal...">'
         "</div>"
         '<div class="field-group">'
         f'<label for="home-domain">{_bi("Domain", "Domaine")}</label>'
@@ -422,7 +540,10 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         '<div id="home-live-count" class="hint-line" aria-live="polite"></div>'
         "</section>"
         '<section id="cartogram-section" class="section-block" aria-labelledby="cartogram-heading">'
+        '<div class="section-header-row">'
         f'<h2 id="cartogram-heading">{_bi("Explore by Canadian Jurisdiction (CA + 13 P/Ts)", "Explorer par juridiction canadienne (CA + 13 P/T)")}</h2>'
+        f'<a class="btn btn-secondary btn-small" href="/compare/">{_bi("Compare all 14", "Comparer les 14")}</a>'
+        "</div>"
         f'{_render_cartogram(jurisdictions, dataset_counts, portal_counts)}'
         "</section>"
         '<section id="domains-section" class="section-block" aria-labelledby="domains-heading">'
@@ -431,10 +552,15 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         "</section>"
         '<section id="featured-section" class="section-block" aria-labelledby="featured-heading">'
         '<div class="section-header-row">'
-        f'<h2 id="featured-heading">{_bi("Wave 1 Planned Mirror Highlights", "Aperçu des miroirs prévus (Vague 1)")}</h2>'
-        f'<a class="btn btn-secondary btn-small" href="/explore/">{_bi("View all 18 specs", "Voir les 18 spécifications")}</a>'
+        f'<h2 id="featured-heading">{_bi("Featured Live Mirrors (All 6 Domains)", "Miroirs en vedette (6 domaines)")}</h2>'
+        f'<a class="btn btn-secondary btn-small" href="/explore/">{_bi(f"View all {len(datasets)} datasets", f"Voir les {len(datasets)} jeux")}</a>'
         "</div>"
         f'<div class="card-grid">{featured_cards}</div>'
+        "</section>"
+        '<section id="federated-strip" class="card section-block" hidden aria-labelledby="fed-heading">'
+        f'<h2 id="fed-heading">{_bi("Live Federated Portal Samples Across Canada", "Échantillons en direct des portails fédérés")}</h2>'
+        '<p id="federated-summary" class="hint-line"></p>'
+        '<div id="federated-grid" class="chip-grid"></div>'
         "</section>"
     )
     out["index.html"] = _render_page(
@@ -449,26 +575,44 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
     for d in domains:
         d_datasets = [ds for ds in datasets if ds["domain"] == d["slug"]]
         d_cards = "".join(_render_dataset_card(ds, domains_by_slug, licenses_by_id) for ds in d_datasets)
+        d_portal_ids = {ds["portal_id"] for ds in d_datasets}
+        d_portals = [p for p in portals if p["portal_id"] in d_portal_ids]
+        d_portal_rows = "".join(_render_portal_row(p, licenses_by_id) for p in d_portals)
         tier_pills = "".join(
             f'<span class="badge badge-tier">{_bi(*TIER_LABELS.get(t, (t, t)))}</span>'
             for t in d["tiers"]
+        )
+        questions_html = "".join(
+            f"<li>{_bi(q_en, q_fr)}</li>"
+            for q_en, q_fr in zip(d.get("key_questions_en", []), d.get("key_questions_fr", []))
         )
         d_body = (
             f'<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">{_bi("Home", "Accueil")}</a> <span aria-hidden="true">/</span> <span>{_bi(d["short_en"], d["short_fr"])}</span></nav>'
             f'<h1>{_bi(d["name_en"], d["name_fr"])}</h1>'
             f'<p class="hero-lead">{_bi(d["summary_en"], d["summary_fr"])}</p>'
             f'<div class="badge-row">{tier_pills}</div>'
+            '<section class="card section-block">'
+            f'<h2>{_bi("Domain Guide &amp; Scope", "Guide du domaine et portée")}</h2>'
+            f'<p>{_bi(d.get("guide_en", ""), d.get("guide_fr", ""))}</p>'
+            f'<h3>{_bi("Key Questions You Can Investigate", "Questions clés à explorer")}</h3>'
+            f'<ul class="clean-list">{questions_html}</ul>'
+            f'<p class="hint-line"><strong>{_bi("Exclusions:", "Exclusions :")}</strong> {_bi(d.get("exclusions_en", ""), d.get("exclusions_fr", ""))}</p>'
+            "</section>"
             '<section class="section-block">'
-            f'<h2>{_bi("Wave 1 Planned Mirrored Datasets", "Jeux de données miroirs prévus (Vague 1)")} ({len(d_datasets)})</h2>'
+            f'<h2>{_bi("Mirrored Datasets", "Jeux de données copiés")} ({len(d_datasets)})</h2>'
             f'<div class="card-grid">{d_cards}</div>'
             "</section>"
-            '<section class="card section-block">'
-            f'<h2>{_bi("Need a different jurisdiction?", "Besoin d\u2019une autre juridiction ?")}</h2>'
-            f'<p>{_bi("Browse all 27 registered federal, provincial, territorial, and municipal portals or filter every Wave 1 dataset in the interactive explorer.", "Parcourez les 27 portails officiels fédéraux, provinciaux, territoriaux et municipaux ou filtrez tous les jeux de données dans l\u2019explorateur interactif.")}</p>'
-            '<div class="banner-actions">'
-            f'<a class="btn btn-primary" href="/explore/?domain={_e(d["slug"])}">{_bi("Filter in Explorer", "Filtrer dans l\u2019explorateur")}</a>'
-            f'<a class="btn btn-secondary" href="/portals/">{_bi("Official Portals Directory", "Répertoire des portails")}</a>'
-            "</div></section>"
+            '<section class="section-block">'
+            f'<h2>{_bi("Source Portals in This Domain", "Portails sources de ce domaine")} ({len(d_portals)})</h2>'
+            '<div class="table-wrap"><table class="data-table"><thead><tr>'
+            f'<th scope="col">{_bi("Portal", "Portail")}</th>'
+            f'<th scope="col">{_bi("Tier", "Palier")}</th>'
+            f'<th scope="col">{_bi("Jur.", "Jur.")}</th>'
+            f'<th scope="col">{_bi("Protocol", "Protocole")}</th>'
+            f'<th scope="col">{_bi("Licence", "Licence")}</th>'
+            f'<th scope="col">{_bi("Lang.", "Lang.")}</th>'
+            f'</tr></thead><tbody>{d_portal_rows}</tbody></table></div>'
+            "</section>"
         )
         out[f"domains/{d['slug']}/index.html"] = _render_page(
             title=f"{d['name_en']} | EyeEh GovData",
@@ -488,18 +632,20 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
             '<article class="card jur-card">'
             f'<div class="badge-row"><span class="badge badge-jur">{_e(j["code"])}</span><span class="badge badge-tier">{_bi(tier_en, tier_fr)}</span></div>'
             f'<h3><a href="/jurisdictions/{_e(j["slug"])}/">{_bi(j["name_en"], j["name_fr"])}</a></h3>'
-            f'<p class="card-desc">{p_count} {_bi("official portal(s)", "portail(s) officiel(s)")} &middot; {d_count} {_bi("Wave 1 mirror spec(s)", "jeu(x) Vague 1")}</p>'
+            f'<p class="card-desc">{_bi(j.get("overview_en", ""), j.get("overview_fr", ""))}</p>'
+            f'<p class="hint-line">{p_count} {_bi("portal(s)", "portail(s)")} &middot; {d_count} {_bi("mirrored dataset(s)", "jeu(x) copié(s)")}</p>'
             "</article>"
         )
     jurs_index_body = (
         f'<h1>{_bi("Canadian Jurisdictions", "Juridictions canadiennes")}</h1>'
-        f'<p class="hero-lead">{_bi("Federal government plus all 13 provinces and territories, linked directly to their primary open-data portals and municipal catalogs.", "Gouvernement fédéral et les 13 provinces et territoires, liés directement à leurs portails officiels de données ouvertes et catalogues municipaux.")}</p>'
+        f'<p class="hero-lead">{_bi("Federal government plus all 13 provinces and territories, complete with FOI statutes, legislatures, statistical agencies, official portals, and mirrored datasets.", "Gouvernement fédéral et les 13 provinces et territoires, avec lois d\u2019accès à l\u2019information, assemblées législatives, agences statistiques, portails officiels et jeux copiés.")}</p>'
+        f'<div class="banner-actions"><a class="btn btn-primary" href="/compare/">{_bi("Open Side-by-Side Comparison Matrix", "Ouvrir la matrice comparative")}</a></div>'
         f'<section class="section-block">{_render_cartogram(jurisdictions, dataset_counts, portal_counts)}</section>'
         f'<section class="section-block"><div class="card-grid">{"".join(jur_cards)}</div></section>'
     )
     out["jurisdictions/index.html"] = _render_page(
         title="Jurisdictions | EyeEh GovData",
-        description="Federal Canada plus all 13 provinces and territories with official open-data portal directories.",
+        description="Federal Canada plus all 13 provinces and territories with civic profiles, open-data portals, and mirrored datasets.",
         canonical_path="/jurisdictions/",
         active_nav="jurisdictions",
         body_html=jurs_index_body,
@@ -511,15 +657,24 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         j_datasets = [ds for ds in datasets if ds["jurisdiction"] == j["code"]]
         tier_en, tier_fr = TIER_LABELS.get(j["tier"], (j["tier"], j["tier"]))
         p_rows = "".join(_render_portal_row(p, licenses_by_id) for p in j_portals)
-        ds_section = (
-            f'<div class="card-grid">{"".join(_render_dataset_card(ds, domains_by_slug, licenses_by_id) for ds in j_datasets)}</div>'
-            if j_datasets
-            else f'<div class="card"><p>{_bi("Wave 1 prioritizes federal and flagship provincial/municipal mirrors. Additional datasets for this jurisdiction are scheduled for Wave 2.", "La Vague 1 priorise les miroirs fédéraux et les premiers portails provinciaux/municipaux. Des jeux supplémentaires pour cette juridiction sont prévus à la Vague 2.")}</p></div>'
-        )
+        ds_cards = "".join(_render_dataset_card(ds, domains_by_slug, licenses_by_id) for ds in j_datasets)
+        lic = licenses_by_id[j["license_id"]]
         j_body = (
             f'<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">{_bi("Home", "Accueil")}</a> <span aria-hidden="true">/</span> <a href="/jurisdictions/">{_bi("Jurisdictions", "Juridictions")}</a> <span aria-hidden="true">/</span> <span>{_e(j["code"])}</span></nav>'
             f'<div class="badge-row"><span class="badge badge-jur">{_e(j["code"])}</span><span class="badge badge-tier">{_bi(tier_en, tier_fr)}</span></div>'
             f'<h1>{_bi(j["name_en"], j["name_fr"])}</h1>'
+            f'<p class="hero-lead">{_bi(j.get("overview_en", ""), j.get("overview_fr", ""))}</p>'
+            '<section class="card section-block">'
+            f'<h2>{_bi("Civic &amp; Open-Data Legal Profile", "Profil civique et cadre de données ouvertes")}</h2>'
+            '<dl class="meta-grid profile-grid">'
+            f'<div><dt>{_bi("Access / Privacy Statute", "Loi d\u2019accès et vie privée")}</dt><dd>{_bi(j.get("foi_statute_en", ""), j.get("foi_statute_fr", ""))}</dd></div>'
+            f'<div><dt>{_bi("Open Licence", "Licence ouverte")}</dt><dd><a href="{_e(lic["url"])}" rel="noopener noreferrer">{_e(j["license_id"])}</a></dd></div>'
+            f'<div><dt>{_bi("Legislature", "Assemblée")}</dt><dd><a href="{_e(j["legislature_url"])}" rel="noopener noreferrer">{_bi(j.get("legislature_en", ""), j.get("legislature_fr", ""))}</a></dd></div>'
+            f'<div><dt>{_bi("Official Statutes / Laws", "Lois officielles")}</dt><dd><a href="{_e(j["laws_url"])}" rel="noopener noreferrer">{_bi("Browse consolidated laws", "Consulter les lois codifiées")}</a></dd></div>'
+            f'<div><dt>{_bi("Statistical Agency", "Agence statistique")}</dt><dd><a href="{_e(j["stats_url"])}" rel="noopener noreferrer">{_bi(j.get("stats_agency_en", ""), j.get("stats_agency_fr", ""))}</a></dd></div>'
+            f'<div><dt>{_bi("Coverage", "Couverture")}</dt><dd>{len(j_portals)} {_bi("portal(s)", "portail(s)")} &middot; {len(j_datasets)} {_bi("mirrored dataset(s)", "jeu(x) copié(s)")}</dd></div>'
+            "</dl>"
+            "</section>"
             '<section class="section-block">'
             f'<h2>{_bi("Registered Official Portals", "Portails officiels enregistrés")} ({len(j_portals)})</h2>'
             '<div class="table-wrap"><table class="data-table"><thead><tr>'
@@ -532,23 +687,169 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
             f'</tr></thead><tbody>{p_rows}</tbody></table></div>'
             "</section>"
             '<section class="section-block">'
-            f'<h2>{_bi("Wave 1 Planned Mirrored Datasets", "Jeux de données miroirs prévus (Vague 1)")} ({len(j_datasets)})</h2>'
-            f"{ds_section}"
+            f'<h2>{_bi("Mirrored Datasets", "Jeux de données copiés")} ({len(j_datasets)})</h2>'
+            f'<div class="card-grid">{ds_cards}</div>'
             "</section>"
         )
         out[f"jurisdictions/{j['slug']}/index.html"] = _render_page(
             title=f"{j['name_en']} ({j['code']}) | EyeEh GovData",
-            description=f"Official open-data portals and planned mirrored datasets for {j['name_en']}.",
+            description=f"Official open-data portals, civic statutes, and mirrored datasets for {j['name_en']}.",
             canonical_path=f"/jurisdictions/{j['slug']}/",
             active_nav="jurisdictions",
             body_html=j_body,
         )
 
+    # New: Compare page (/compare/)
+    compare_rows = []
+    for j in jurisdictions:
+        primary = portals_by_id[j["primary_portal_id"]]
+        lic = licenses_by_id[j["license_id"]]
+        tier_en, tier_fr = TIER_LABELS.get(j["tier"], (j["tier"], j["tier"]))
+        proto = primary["protocol"]
+        compare_rows.append(
+            f'<tr data-tier="{_e(j["tier"])}" data-protocol="{_e(proto)}">'
+            f'<td><a href="/jurisdictions/{_e(j["slug"])}/"><strong>{_e(j["code"])}</strong> — {_bi(j["name_en"], j["name_fr"])}</a>'
+            f'<div class="cell-sub">{_bi(tier_en, tier_fr)}</div></td>'
+            f'<td><a href="{_e(primary["portal_url"])}" rel="noopener noreferrer">{_bi(primary["name_en"], primary["name_fr"])}</a>'
+            f'<div class="cell-sub"><code>{_e(PROTOCOL_LABELS.get(proto, proto))}</code></div></td>'
+            f'<td><a href="{_e(lic["url"])}" rel="noopener noreferrer">{_e(j["license_id"])}</a></td>'
+            f'<td>{_bi(j.get("foi_statute_en", ""), j.get("foi_statute_fr", ""))}</td>'
+            f'<td><a href="{_e(j["legislature_url"])}" rel="noopener noreferrer">{_bi(j.get("legislature_en", ""), j.get("legislature_fr", ""))}</a>'
+            f'<div class="cell-sub"><a href="{_e(j["laws_url"])}" rel="noopener noreferrer">{_bi("Consolidated laws", "Lois codifiées")}</a></div></td>'
+            f'<td><a href="{_e(j["stats_url"])}" rel="noopener noreferrer">{_bi(j.get("stats_agency_en", ""), j.get("stats_agency_fr", ""))}</a></td>'
+            f'<td>{portal_counts.get(j["code"], 0)}P / <a href="/explore/?jur={_e(j["code"])}">{dataset_counts.get(j["code"], 0)}D</a></td>'
+            "</tr>"
+        )
+    compare_body = (
+        f'<h1>{_bi("Cross-Canada Open-Data Comparison Matrix", "Matrice comparative des données ouvertes au Canada")}</h1>'
+        f'<p class="hero-lead">{_bi("Compare federal Canada and all 13 provinces and territories side by side across open-data portals, API protocols, licences, access-to-information statutes, legislatures, and statistical agencies.", "Comparez côte à côte le fédéral et les 13 provinces et territoires : portails, protocoles API, licences, lois d\u2019accès, assemblées législatives et agences statistiques.")}</p>'
+        '<section class="card search-panel" aria-label="Comparison filters">'
+        '<form id="compare-filter-form" class="filter-bar">'
+        '<div class="field-group">'
+        f'<label for="compare-q">{_bi("Search", "Rechercher")}</label>'
+        '<input id="compare-q" type="search" placeholder="FIPPA, Law 25, CKAN, Socrata, ISQ...">'
+        "</div>"
+        '<div class="field-group">'
+        f'<label for="compare-tier">{_bi("Tier", "Palier")}</label>'
+        '<select id="compare-tier">'
+        '<option value="" data-en="All tiers" data-fr="Tous les paliers">All tiers</option>'
+        '<option value="federal">Federal</option>'
+        '<option value="provincial">Provincial</option>'
+        '<option value="territorial">Territorial</option>'
+        "</select>"
+        "</div>"
+        '<div class="field-group">'
+        f'<label for="compare-protocol">{_bi("Protocol", "Protocole")}</label>'
+        '<select id="compare-protocol">'
+        '<option value="" data-en="All protocols" data-fr="Tous les protocoles">All protocols</option>'
+        '<option value="ckan_v3">CKAN v3</option>'
+        '<option value="socrata_soda">Socrata SODA</option>'
+        '<option value="arcgis_hub">ArcGIS Hub</option>'
+        '<option value="csv_tables">CSV Tables</option>'
+        "</select>"
+        "</div>"
+        f'<button type="button" id="compare-reset" class="btn btn-secondary">{_bi("Reset", "Réinitialiser")}</button>'
+        "</form>"
+        '<p id="compare-status" class="hint-line" aria-live="polite"></p>'
+        "</section>"
+        '<section class="section-block">'
+        '<div class="table-wrap"><table id="compare-table" class="data-table"><thead><tr>'
+        f'<th scope="col">{_bi("Jurisdiction", "Juridiction")}</th>'
+        f'<th scope="col">{_bi("Primary Portal &amp; Protocol", "Portail principal et protocole")}</th>'
+        f'<th scope="col">{_bi("Licence", "Licence")}</th>'
+        f'<th scope="col">{_bi("Access / Privacy Statute", "Loi d\u2019accès et vie privée")}</th>'
+        f'<th scope="col">{_bi("Legislature &amp; Laws", "Assemblée et lois")}</th>'
+        f'<th scope="col">{_bi("Statistical Agency", "Agence statistique")}</th>'
+        f'<th scope="col">{_bi("P / D", "P / D")}</th>'
+        f'</tr></thead><tbody>{"".join(compare_rows)}</tbody></table></div>'
+        "</section>"
+    )
+    out["compare/index.html"] = _render_page(
+        title="Compare All 14 Canadian Jurisdictions | EyeEh GovData",
+        description="Side-by-side comparison of open-data portals, API protocols, open licences, FOI statutes, legislatures, and statistical agencies across Canada.",
+        canonical_path="/compare/",
+        active_nav="compare",
+        body_html=compare_body,
+    )
+
+    # New: API & Verification Docs (/api/)
+    curl_example = (
+        f"curl -fsSL {API_ORIGIN}/v1/catalog/index.json | python3 -m json.tool | head -n 40"
+    )
+    python_example = (
+        "import json, urllib.request\n"
+        f'url = "{API_ORIGIN}/v1/datasets/ca-boc-valet-rates/latest.json"\n'
+        "with urllib.request.urlopen(url, timeout=10) as r:\n"
+        "    data = json.load(r)\n"
+        'print(data["record_count"], data["records"][-1])'
+    )
+    duckdb_example = (
+        "SELECT date, usd_cad_fx, policy_rate_pct\n"
+        f"FROM read_csv('{API_ORIGIN}/v1/datasets/ca-boc-valet-rates/latest.csv')\n"
+        "ORDER BY date DESC\n"
+        "LIMIT 10;"
+    )
+    verify_example = (
+        f"curl -fsSLO {API_ORIGIN}/v1/datasets/ca-boc-valet-rates/latest.json\n"
+        f"curl -fsSLO {API_ORIGIN}/v1/datasets/ca-boc-valet-rates/latest.csv\n"
+        f"curl -fsSLO {API_ORIGIN}/v1/datasets/ca-boc-valet-rates/latest.sha256\n"
+        "sha256sum -c latest.sha256\n"
+        "# Windows PowerShell:\n"
+        "# Get-FileHash .\\latest.json -Algorithm SHA256"
+    )
+    api_body = (
+        f'<h1>{_bi("Static Open-Data API &amp; Verification Guide", "API statique et guide de vérification SHA-256")}</h1>'
+        f'<p class="hero-lead">{_bi("Zero authentication, zero API keys, and zero Cloudflare Workers. Every mirrored dataset and metadata index is published statically on govdata-api.eyeeh.ca with CORS enabled for Canadian visitors.", "Sans authentification, sans clé API et sans Worker Cloudflare. Chaque jeu copié et index est publié statiquement sur govdata-api.eyeeh.ca avec CORS activé pour les visiteurs canadiens.")}</p>'
+        '<section class="section-block">'
+        f'<h2>{_bi("Endpoint Reference", "Référence des points d\u2019accès")}</h2>'
+        '<div class="table-wrap"><table class="data-table"><thead><tr>'
+        f'<th scope="col">{_bi("Path", "Chemin")}</th>'
+        f'<th scope="col">{_bi("Format", "Format")}</th>'
+        f'<th scope="col">{_bi("Cache-Control", "Cache-Control")}</th>'
+        f'<th scope="col">{_bi("Description", "Description")}</th>'
+        '</tr></thead><tbody>'
+        f'<tr><td><a href="{API_ORIGIN}/v1/catalog/index.json" rel="noopener noreferrer"><code>/v1/catalog/index.json</code></a></td><td>JSON</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Master catalog of all mirrored datasets, record counts, licences, and SHA-256 hashes.", "Catalogue principal de tous les jeux copiés, comptes, licences et condensats SHA-256.")}</td></tr>'
+        f'<tr><td><a href="{API_ORIGIN}/v1/catalog/federated-portals.json" rel="noopener noreferrer"><code>/v1/catalog/federated-portals.json</code></a></td><td>JSON</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Live sampled catalog snapshots across federated federal, provincial, and municipal portals.", "Échantillons en direct des portails fédéraux, provinciaux et municipaux fédérés.")}</td></tr>'
+        f'<tr><td><code>/v1/datasets/&lt;id&gt;/manifest.json</code></td><td>JSON</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Provenance manifest: upstream URL, ETag, open licence, EN/FR attribution, and SHA-256 artifacts.", "Manifeste de provenance : URL source, ETag, licence ouverte, attribution EN/FR et empreintes SHA-256.")}</td></tr>'
+        f'<tr><td><code>/v1/datasets/&lt;id&gt;/latest.json</code></td><td>JSON</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Normalized records array paired with column schema metadata.", "Tableau d\u2019enregistrements normalisés avec le schéma des colonnes.")}</td></tr>'
+        f'<tr><td><code>/v1/datasets/&lt;id&gt;/latest.csv</code></td><td>CSV (UTF-8 LF)</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Direct spreadsheet and DuckDB/Pandas-ready CSV extract.", "Extraction CSV prête pour tableurs, DuckDB et Pandas.")}</td></tr>'
+        f'<tr><td><code>/v1/datasets/&lt;id&gt;/latest.sha256</code></td><td>Text</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Checksums file compatible with sha256sum -c.", "Fichier de sommes de contrôle compatible avec sha256sum -c.")}</td></tr>'
+        f'<tr><td><a href="{API_ORIGIN}/feeds/updates.xml" rel="noopener noreferrer"><code>/feeds/updates.xml</code></a></td><td>Atom 1.0 XML</td><td><code>max-age=300, swr=3600</code></td><td>{_bi("Machine-readable feed announcing mirrored dataset updates.", "Flux lisible par machine annonçant les mises à jour des jeux copiés.")}</td></tr>'
+        '</tbody></table></div>'
+        '</section>'
+        '<section class="card section-block">'
+        f'<div class="section-header-row"><h2>curl</h2><button type="button" class="btn btn-secondary btn-small" data-copy-target="code-curl" data-en="Copy" data-fr="Copier">Copy</button></div>'
+        f'<pre class="code-block"><code id="code-curl">{_e(curl_example)}</code></pre>'
+        f'<div class="section-header-row"><h2>Python (stdlib)</h2><button type="button" class="btn btn-secondary btn-small" data-copy-target="code-python" data-en="Copy" data-fr="Copier">Copy</button></div>'
+        f'<pre class="code-block"><code id="code-python">{_e(python_example)}</code></pre>'
+        f'<div class="section-header-row"><h2>DuckDB SQL</h2><button type="button" class="btn btn-secondary btn-small" data-copy-target="code-duckdb" data-en="Copy" data-fr="Copier">Copy</button></div>'
+        f'<pre class="code-block"><code id="code-duckdb">{_e(duckdb_example)}</code></pre>'
+        f'<div class="section-header-row"><h2>{_bi("Verify SHA-256 Checksums", "Vérifier les empreintes SHA-256")}</h2><button type="button" class="btn btn-secondary btn-small" data-copy-target="code-verify" data-en="Copy" data-fr="Copier">Copy</button></div>'
+        f'<pre class="code-block"><code id="code-verify">{_e(verify_example)}</code></pre>'
+        '<p id="copy-feedback" class="hint-line" aria-live="polite"></p>'
+        '</section>'
+        '<section class="card section-block">'
+        f'<h2>{_bi("CORS, Caching &amp; Access Policy", "CORS, mise en cache et politique d\u2019accès")}</h2>'
+        '<ul class="clean-list">'
+        f'<li>{_bi("Methods allowed: GET, HEAD, and OPTIONS (CORS Access-Control-Allow-Origin: *).", "Méthodes autorisées : GET, HEAD et OPTIONS (Access-Control-Allow-Origin: *).")}</li>'
+        f'<li>{_bi("RFC 9111 Cache-Control uses stale-while-revalidate without s-maxage so stale snapshots stay resilient.", "Cache-Control RFC 9111 utilise stale-while-revalidate sans s-maxage.")}</li>'
+        f'<li>{_bi("Canada-only WAF policy (ceh_waf_5) protects R2 Free-tier quotas; unlisted paths return HTTP 403.", "La politique WAF réservée au Canada (ceh_waf_5) protège les quotas R2 gratuits ; les chemins non listés retournent HTTP 403.")}</li>'
+        '</ul>'
+        '</section>'
+    )
+    out["api/index.html"] = _render_page(
+        title="Static Open-Data API & Verification | EyeEh GovData",
+        description="Endpoint reference, curl/Python/DuckDB examples, and SHA-256 checksum verification for govdata-api.eyeeh.ca.",
+        canonical_path="/api/",
+        active_nav="api",
+        body_html=api_body,
+    )
+
     # Explore page (/explore/)
     all_ds_cards = "".join(_render_dataset_card(ds, domains_by_slug, licenses_by_id) for ds in datasets)
     explore_body = (
         f'<h1>{_bi("Dataset Explorer", "Explorateur de jeux de données")}</h1>'
-        f'<p class="hero-lead">{_bi("Filter Wave 1 planned Tier-1 mirrored datasets across domains, tiers, jurisdictions, and sync cadences. Live mirrored JSON/CSV shards from govdata-api.eyeeh.ca will hydrate directly in this view.", "Filtrez les jeux de données de niveau 1 prévus pour la Vague 1 par domaine, palier, juridiction et cadence. Les fragments JSON/CSV publiés sur govdata-api.eyeeh.ca seront chargés directement ici.")}</p>'
+        f'<p class="hero-lead">{_bi(f"Browse and inspect all {len(datasets)} mirrored Canadian datasets across 6 domains, 14 jurisdictions, and 8 major cities. Click Inspect Data on any card to sort, filter, chart, verify SHA-256, and export CSV.", f"Parcourez et inspectez les {len(datasets)} jeux canadiens copiés dans 6 domaines, 14 juridictions et 8 grandes villes. Cliquez sur Inspecter les données pour trier, filtrer, visualiser, vérifier SHA-256 et exporter en CSV.")}</p>'
         '<section class="card search-panel" aria-label="Dataset filters">'
         '<form id="explore-filter-form" class="filter-bar">'
         '<div class="field-group">'
@@ -586,75 +887,31 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         "</form>"
         '<p id="explore-status" class="hint-line" aria-live="polite"></p>'
         "</section>"
+        f"{_render_viewer_section()}"
         '<section class="section-block">'
         f'<div id="explore-grid" class="card-grid">{all_ds_cards}</div>'
         "</section>"
-        '<section id="dataset-viewer" class="card section-block" hidden aria-labelledby="viewer-title">'
-        '<div class="viewer-header">'
-        '<div>'
-        '<div id="viewer-badges" class="badge-row"></div>'
-        '<h2 id="viewer-title">Dataset Viewer</h2>'
-        '<p id="viewer-summary" class="card-desc"></p>'
-        '</div>'
-        '<button type="button" id="viewer-close" class="btn btn-secondary btn-small" data-en="Close viewer" data-fr="Fermer">Close viewer</button>'
-        '</div>'
-        '<div id="viewer-provenance" class="provenance-box">'
-        '<dl class="meta-grid">'
-        '<div><dt data-en="Publisher" data-fr="Éditeur">Publisher</dt><dd id="viewer-publisher">—</dd></div>'
-        '<div><dt data-en="Mirrored (UTC)" data-fr="Copié (UTC)">Mirrored (UTC)</dt><dd id="viewer-mirrored">—</dd></div>'
-        '<div><dt data-en="Licence" data-fr="Licence">Licence</dt><dd><a id="viewer-license-link" href="https://open.canada.ca/" rel="noopener noreferrer">—</a></dd></div>'
-        '<div><dt data-en="Official Source" data-fr="Source officielle">Official Source</dt><dd><a id="viewer-upstream-link" href="https://open.canada.ca/" rel="noopener noreferrer" data-en="Open official portal" data-fr="Ouvrir le portail officiel">Open official portal</a></dd></div>'
-        '</dl>'
-        '<p id="viewer-attribution" class="hint-line"></p>'
-        '<div class="sha-row">'
-        '<span class="sha-label">SHA-256 (JSON):</span> '
-        '<code id="viewer-sha256">—</code> '
-        '<button type="button" id="viewer-copy-sha" class="btn btn-secondary btn-small" data-en="Copy SHA-256" data-fr="Copier SHA-256">Copy SHA-256</button> '
-        '<span id="viewer-copy-status" class="hint-line" aria-live="polite"></span>'
-        '</div>'
-        '<div class="banner-actions">'
-        '<a id="viewer-dl-json" class="btn btn-secondary btn-small" href="https://govdata-api.eyeeh.ca/v1/catalog/index.json" rel="noopener noreferrer">latest.json</a>'
-        '<a id="viewer-dl-csv" class="btn btn-secondary btn-small" href="https://govdata-api.eyeeh.ca/v1/catalog/index.json" rel="noopener noreferrer">latest.csv</a>'
-        '<a id="viewer-dl-manifest" class="btn btn-secondary btn-small" href="https://govdata-api.eyeeh.ca/v1/catalog/index.json" rel="noopener noreferrer">manifest.json</a>'
-        '<button type="button" id="viewer-export-csv" class="btn btn-primary btn-small" data-en="Export Filtered CSV" data-fr="Exporter CSV filtré">Export Filtered CSV</button>'
-        '</div>'
-        '</div>'
-        '<div id="viewer-chart-wrap" class="chart-wrap" hidden>'
-        '<h3 id="viewer-chart-title" class="chart-title">Distribution</h3>'
-        '<div id="viewer-chart"></div>'
-        '</div>'
-        '<div class="viewer-toolbar">'
-        '<div class="field-group">'
-        '<label for="viewer-search" data-en="Filter rows" data-fr="Filtrer les lignes">Filter rows</label>'
-        '<input id="viewer-search" type="search" placeholder="Search within dataset rows...">'
-        '</div>'
-        '<div class="field-group viewer-size-group">'
-        '<label for="viewer-page-size" data-en="Rows / page" data-fr="Lignes / page">Rows / page</label>'
-        '<select id="viewer-page-size">'
-        '<option value="25" selected>25</option>'
-        '<option value="50">50</option>'
-        '<option value="100">100</option>'
-        '</select>'
-        '</div>'
-        '</div>'
-        '<p id="viewer-status" class="hint-line" aria-live="polite"></p>'
-        '<div class="table-wrap"><table id="viewer-table" class="data-table"><thead><tr id="viewer-thead-row"></tr></thead><tbody id="viewer-tbody"></tbody></table></div>'
-        '<div class="pagination-row">'
-        '<button type="button" id="viewer-prev" class="btn btn-secondary btn-small" data-en="Previous" data-fr="Précédent">Previous</button>'
-        '<span id="viewer-page-label" class="hint-line"></span>'
-        '<button type="button" id="viewer-next" class="btn btn-secondary btn-small" data-en="Next" data-fr="Suivant">Next</button>'
-        '</div>'
+        '<section id="federated-explorer" class="card section-block" hidden aria-labelledby="fed-exp-heading">'
+        f'<h2 id="fed-exp-heading">{_bi("Federated Portal Live Samples", "Échantillons en direct des portails fédérés")}</h2>'
+        '<p id="fed-exp-summary" class="hint-line"></p>'
+        '<div class="table-wrap"><table id="fed-exp-table" class="data-table"><thead><tr>'
+        f'<th scope="col">{_bi("Portal", "Portail")}</th>'
+        f'<th scope="col">{_bi("Jur.", "Jur.")}</th>'
+        f'<th scope="col">{_bi("Sampled Title", "Titre échantillonné")}</th>'
+        f'<th scope="col">{_bi("Updated", "Mise à jour")}</th>'
+        '</tr></thead><tbody id="fed-exp-tbody"></tbody></table></div>'
         '</section>'
         '<section class="card section-block" aria-labelledby="provenance-heading">'
         f'<h2 id="provenance-heading">{_bi("API Endpoint &amp; SHA-256 Provenance Contract", "Point d\u2019accès API et provenance SHA-256")}</h2>'
         f'<p>{_bi("Every mirrored dataset publishes normalized JSON, CSV, and a machine-readable SHA-256 provenance manifest at", "Chaque jeu de données copié publie des fichiers JSON, CSV et un manifeste SHA-256 lisible par machine à")} <code>{API_ORIGIN}/v1/datasets/&lt;dataset_id&gt;/manifest.json</code>. '
+        f'<a href="/api/">{_bi("Read API guide", "Lire le guide API")}</a> &middot; '
         f'<a href="{API_ORIGIN}/feeds/updates.xml" rel="noopener noreferrer">{_bi("Atom updates feed", "Flux Atom des mises à jour")}</a>.</p>'
         '<p id="api-probe-status" class="hint-line"></p>'
         "</section>"
     )
     out["explore/index.html"] = _render_page(
         title="Dataset Explorer | EyeEh GovData",
-        description="Search and filter Canadian government open datasets across federal, provincial, territorial, and municipal tiers.",
+        description="Search, inspect, chart, verify SHA-256, and export Canadian government open datasets across federal, provincial, territorial, and municipal tiers.",
         canonical_path="/explore/",
         active_nav="explore",
         body_html=explore_body,
@@ -664,7 +921,7 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
     all_p_rows = "".join(_render_portal_row(p, licenses_by_id) for p in portals)
     portals_body = (
         f'<h1>{_bi("Official Canadian Open-Data Portals", "Portails officiels de données ouvertes du Canada")}</h1>'
-        f'<p class="hero-lead">{_bi("Directory of 27 official federal, provincial, territorial, and major municipal portals with API protocol and open-licence metadata.", "Répertoire de 27 portails officiels fédéraux, provinciaux, territoriaux et municipaux avec protocoles d\u2019API et licences ouvertes.")}</p>'
+        f'<p class="hero-lead">{_bi(f"Directory of {len(portals)} official federal, provincial, territorial, and major municipal portals with API protocol and open-licence metadata.", f"Répertoire de {len(portals)} portails officiels fédéraux, provinciaux, territoriaux et municipaux avec protocoles d\u2019API et licences ouvertes.")}</p>'
         '<section class="card search-panel" aria-label="Portal filters">'
         '<form id="portal-filter-form" class="filter-bar">'
         '<div class="field-group">'
@@ -727,10 +984,22 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         '<ul class="clean-list">'
         f'<li>{_bi("Pure-static Cloudflare Pages frontend at govdata.eyeeh.ca (zero Workers, zero tracking cookies).", "Interface Cloudflare Pages purement statique sur govdata.eyeeh.ca (aucun Worker, aucun témoin de suivi).")}</li>'
         f'<li>{_bi("R2 Custom Domain static data plane at govdata-api.eyeeh.ca capped at 8.0 GB soft / 8.5 GB hard inside the 10 GB Free tier.", "Plan de données R2 statique sur govdata-api.eyeeh.ca plafonné à 8,0 Go (alerte) / 8,5 Go (arrêt) sous la limite gratuite de 10 Go.")}</li>'
-        f'<li>{_bi("Quarantined HTTPS/443 fetching via GitHub Actions with strict host allowlists, streaming byte caps, HTML stripping, and SHA-256 delta gating.", "Récupération HTTPS/443 en quarantaine via GitHub Actions avec listes blanches strictes, limites de taille en continu, suppression HTML et détection de delta SHA-256.")}</li>'
-        f'<li>{_bi("Link-only policy for paywalled registries, CanLII full-text decisions, non-commercial feeds, and personal/sensitive records.", "Politique de liens uniquement pour les registres payants, les décisions intégrales de CanLII, les flux non commerciaux et les renseignements personnels.")}</li>'
+        f'<li>{_bi("Quarantined HTTPS/443 fetching with strict host allowlists, DTD/ENTITY XML rejection, streaming byte caps, HTML stripping, and SHA-256 delta gating.", "Récupération HTTPS/443 en quarantaine avec listes blanches strictes, rejet DTD/ENTITY XML, limites de taille, suppression HTML et détection SHA-256.")}</li>'
+        f'<li>{_bi("Zero R2.list() operations — every object key, size, and SHA-256 digest is tracked in state/r2-manifest.json.", "Zéro appel R2.list() — chaque objet, taille et empreinte SHA-256 est suivi dans state/r2-manifest.json.")}</li>'
         "</ul>"
         "</section>"
+        '<section class="section-block">'
+        f'<h2>{_bi("What We Mirror vs. Link-Only Exclusions", "Ce que nous copions vs exclusions en lien externe")}</h2>'
+        '<div class="table-wrap"><table class="data-table"><thead><tr>'
+        f'<th scope="col">{_bi("Mirrored Directly (Tier 1)", "Copié directement (Niveau 1)")}</th>'
+        f'<th scope="col">{_bi("Link-Only or Excluded", "Lien externe uniquement ou exclu")}</th>'
+        '</tr></thead><tbody>'
+        f'<tr><td>{_bi("Open-licensed CKAN, Socrata, OpenDataSoft, DCAT-US, and REST JSON indexes", "Index ouverts CKAN, Socrata, OpenDataSoft, DCAT-US et REST JSON")}</td><td>{_bi("CanLII full-text court decisions (CanLII ToS respected)", "Texte intégral des décisions CanLII (conditions respectées)")}</td></tr>'
+        f'<tr><td>{_bi("Bank of Canada Valet rates, FX &amp; yields, LEGISinfo bills, Health Canada recalls", "Taux, change et rendements BdC, projets de loi LEGISinfo, rappels Santé Canada")}</td><td>{_bi("Paid / fee-based corporate registry profile reports", "Rapports corporatifs payants des registres provinciaux")}</td></tr>'
+        f'<tr><td>{_bi("Open federal/provincial rosters (OSFI FRFI, BoC RPAA, BC OrgBook, QC RENA)", "Listes ouvertes (BSIF, LPAP, OrgBook CB, RENA du Québec)")}</td><td>{_bi("Personal addresses, health records, or publication-banned files", "Adresses personnelles, dossiers médicaux ou ordonnances de non-publication")}</td></tr>'
+        f'<tr><td>{_bi("Normalized CSV/JSON slices with verbatim attribution &amp; SHA-256 manifests", "Fragments CSV/JSON normalisés avec attribution intégrale et manifestes SHA-256")}</td><td>{_bi("Multi-GB LiDAR/orthophoto rasters (linked directly to official portals)", "Fichiers LiDAR/orthophotos multi-Go (liés vers les portails officiels)")}</td></tr>'
+        '</tbody></table></div>'
+        '</section>'
         '<section class="section-block">'
         f'<h2>{_bi("Approved Open-Licence Allowlist", "Liste des licences ouvertes approuvées")} ({len(licenses)})</h2>'
         '<div class="table-wrap"><table class="data-table"><thead><tr>'
@@ -748,7 +1017,7 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
     )
     out["about/index.html"] = _render_page(
         title="About & Licences | EyeEh GovData",
-        description="Methodology, architecture, open-licence allowlist, non-affiliation statement, and security contact for EyeEh GovData.",
+        description="Methodology, architecture, exclusions, open-licence allowlist, non-affiliation statement, and security contact for EyeEh GovData.",
         canonical_path="/about/",
         active_nav="about",
         body_html=about_body,
@@ -790,11 +1059,12 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         '<p class="error-code">404</p>'
         '<h1 id="error-title">Page Not Found</h1>'
         "<p>The requested page does not exist on EyeEh GovData.</p>"
-        f"<p>Mirrored datasets and manifests will publish under <code>{API_ORIGIN}/v1/</code>.</p>"
+        f"<p>Mirrored datasets and manifests publish under <code>{API_ORIGIN}/v1/</code>.</p>"
         '<div class="banner-actions">'
         '<a class="btn btn-primary" href="/">Return Home</a>'
         '<a class="btn btn-secondary" href="/explore/">Dataset Explorer</a>'
-        '<a class="btn btn-secondary" href="/portals/">Official Portals</a>'
+        '<a class="btn btn-secondary" href="/compare/">Compare Jurisdictions</a>'
+        '<a class="btn btn-secondary" href="/api/">API Docs</a>'
         "</div>"
         "</section>"
     )
@@ -817,10 +1087,7 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
     )
     sitemap_urls = []
     for rel in public_routes:
-        if rel == "index.html":
-            loc = f"{SITE_ORIGIN}/"
-        else:
-            loc = f"{SITE_ORIGIN}/{rel.removesuffix('index.html')}"
+        loc = f"{SITE_ORIGIN}/" if rel == "index.html" else f"{SITE_ORIGIN}/{rel.removesuffix('index.html')}"
         sitemap_urls.append(f"  <url><loc>{_e(loc)}</loc></url>")
     out["sitemap.xml"] = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -830,17 +1097,17 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
     )
 
     # robots.txt, llms.txt, security.txt, _headers
-    out["robots.txt"] = (
-        "User-agent: *\n"
-        "Allow: /\n"
-        f"Sitemap: {SITE_ORIGIN}/sitemap.xml\n"
-    )
+    out["robots.txt"] = f"User-agent: *\nAllow: /\nSitemap: {SITE_ORIGIN}/sitemap.xml\n"
     out["llms.txt"] = (
         "# EyeEh GovData\n\n"
         "> Open, free, Canada-only explorer for official Canadian federal, provincial, territorial, and municipal government open data.\n\n"
         f"- Site: {SITE_ORIGIN}/\n"
-        f"- Static API (Wave 1): {API_ORIGIN}/v1/\n"
+        f"- Static API: {API_ORIGIN}/v1/catalog/index.json\n"
+        f"- Federated Portals: {API_ORIGIN}/v1/catalog/federated-portals.json\n"
+        f"- Atom Feed: {API_ORIGIN}/feeds/updates.xml\n"
         f"- Dataset Explorer: {SITE_ORIGIN}/explore/\n"
+        f"- Cross-Canada Comparison: {SITE_ORIGIN}/compare/\n"
+        f"- API & SHA-256 Guide: {SITE_ORIGIN}/api/\n"
         f"- Official Portals Directory: {SITE_ORIGIN}/portals/\n"
         f"- Methodology & Open Licences: {SITE_ORIGIN}/about/\n"
         "- Repository: https://github.com/TitanHold/EyeEh-GovData\n"
@@ -873,6 +1140,10 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         "/domains/*\n  ! Cache-Control\n"
         f"  Cache-Control: {cache_mut}\n\n"
         "/jurisdictions/*\n  ! Cache-Control\n"
+        f"  Cache-Control: {cache_mut}\n\n"
+        "/compare/*\n  ! Cache-Control\n"
+        f"  Cache-Control: {cache_mut}\n\n"
+        "/api/*\n  ! Cache-Control\n"
         f"  Cache-Control: {cache_mut}\n\n"
         "/explore/*\n  ! Cache-Control\n"
         f"  Cache-Control: {cache_mut}\n\n"

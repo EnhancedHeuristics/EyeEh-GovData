@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://govdata.eyeeh.ca/about/</loc></url>
+  <url><loc>https://govdata.eyeeh.ca/api/</loc></url>
+  <url><loc>https://govdata.eyeeh.ca/compare/</loc></url>
   <url><loc>https://govdata.eyeeh.ca/domains/economy-stats/</loc></url>
   <url><loc>https://govdata.eyeeh.ca/domains/health-environment/</loc></url>
   <url><loc>https://govdata.eyeeh.ca/domains/legislation/</loc></url>

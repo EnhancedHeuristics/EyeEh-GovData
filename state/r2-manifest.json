@@ -4,22 +4,142 @@
   "hard_limit_bytes": 9126805504,
   "objects": {
     "feeds/updates.xml": {
-      "bytes": 9634,
+      "bytes": 21771,
       "content_type": "application/atom+xml; charset=utf-8",
-      "sha256": "b1178e04b74106d46604bf018541e6a4919f160164bf8d96bbda1168dceba9d3",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "503eab1eece5e0900fa04418642ce33a451d4b693e8bef67c92aa9368f3c05d5",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/catalog/federated-portals.json": {
-      "bytes": 71870,
+      "bytes": 71831,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "f0809bf7009667d0acad906475e8e97b1a4fa1b54cdda252063b8d0411149e07",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "fc1e1640eef08021eb23443e84933eb1c206592c2fe14e9212b52497f6ee711e",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/catalog/index.json": {
-      "bytes": 20164,
+      "bytes": 46308,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "69c59face324e7fe95660380943c516fe6b76f8b025afba53c06796091da6705",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "24b9fae2a0fe6b7c833ca952f83b17d2de2ad93a3fc4a4eaf2f9b47eddd2739c",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ab-grants-spending/latest.csv": {
+      "bytes": 14208,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "a9e4aa2de6ff6878bc5b9ef3f0eeaab86214d968d43f3c1447f1c34cdc201f2c",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ab-grants-spending/latest.json": {
+      "bytes": 17884,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "0bec004df07ae9a66e3f1f86dba8a8cbeaaeb758e26db8539d9e4c2e52267495",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ab-grants-spending/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "c5efc7e024ca32590dc3232bdeb21dab4f22884525a8e194043e49e0a593c174",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ab-grants-spending/manifest.json": {
+      "bytes": 1722,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "acbcc4af623286c499ee3f7a2bd5a68f0ed6121ddc56aa0580b5680eac5fd24c",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ab-health-environment/latest.csv": {
+      "bytes": 10777,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "168fcbbbe79ebe886365a9da1460002e6b5f4ef24eacfb4fe41262107a2619a2",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ab-health-environment/latest.json": {
+      "bytes": 14493,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "72c6198ff4e60b230a7c8210655dce88b2482375612aa08e989f9a316a6a239a",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ab-health-environment/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "53e90dee3e802e59d2495de6ecab081bc99881999eecddf83814f0381c0657c2",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ab-health-environment/manifest.json": {
+      "bytes": 1708,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "cd9ccdf977cfcd3f10db5659f009f25e62040de7d6387b3635c0bb7d853a3479",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/bc-orgbook-orgs/latest.csv": {
+      "bytes": 591,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "54a7e16e8c97ca18ecf3288a38c0f5fbe4ef336877dcbe0f1b93df88efe6b604",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/bc-orgbook-orgs/latest.json": {
+      "bytes": 1763,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "163a521f7f0a0d65bc58b86d20eff955613c529adfff9ba69117fafdae232c35",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/bc-orgbook-orgs/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "1f1ebe3b451d02eaa6c9f1e79a62fa46b627b042ae9b5d36787e23a0f609026f",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/bc-orgbook-orgs/manifest.json": {
+      "bytes": 1798,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "cb0a11a612b7c48966f178eb2d281a319e9033bf55027f4becd8e1d6c8b8abd1",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/bc-spending-catalogue/latest.csv": {
+      "bytes": 10335,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "6d7c067c72c83f15c2ded0d63432b0688a3c3de4ede65b16a58868294cec7758",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/bc-spending-catalogue/latest.json": {
+      "bytes": 13173,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "72e4fa2467c20300b954376f98823ee841327a71772d43f6aec6d1b81256d7c9",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/bc-spending-catalogue/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "49305ccf8b5fda418bf687e516f78530228fa5bc4db154f756cfd2779cbb29a7",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/bc-spending-catalogue/manifest.json": {
+      "bytes": 1867,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "8d4d343d8cffdda7a9e4c9f5690a3500c26ab296762dea5089c31b2833d35ece",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ca-boc-bond-yields/latest.csv": {
+      "bytes": 2358,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "58573f375199a3a02bd6f3ca69a79d5c2bb9b9bb6ec59a6c5850a71317235418",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ca-boc-bond-yields/latest.json": {
+      "bytes": 7729,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "4c17c1749fb103f176624288def4e34ad456cf47d0e0bb1f92cded66ba9ba6d1",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ca-boc-bond-yields/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "5d05a2fa53be493882fed27003c44f33abb166f60c210d5683933601d6eae2c2",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ca-boc-bond-yields/manifest.json": {
+      "bytes": 1675,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "55b0585c402fd5aab7140c9c4f6f438644c49f11412a42ed9e61de20c2180eae",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-boc-rpaa-psp/latest.csv": {
       "bytes": 17826,
@@ -30,44 +150,92 @@
     "v1/datasets/ca-boc-rpaa-psp/latest.json": {
       "bytes": 39857,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "e8636cd870f60194f333dda78491e679e01155748d6d2fc1ec5bc51c35777175",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "4012e48b90c4212b0a0529af96e41474ffbb70784996017131186560d638677c",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-boc-rpaa-psp/latest.sha256": {
       "bytes": 155,
       "content_type": "text/plain; charset=utf-8",
-      "sha256": "9ed3a68e29c5f3d738c0b95e4ff049e26362bfbc96638b59570f632b17f71737",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "d049ce9ab8574dff4f6e1174bf98594f832c915880da8f3ce9a074dfa310addd",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-boc-rpaa-psp/manifest.json": {
       "bytes": 1705,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "9a56d59dced35a188a233cc3deb136593283a11fbeddfdce28fe6cb4fc5da3a7",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "c5a2e96fcf1052e37614b14c0869233bac4271c5be3af85f4908030573e60ad6",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-boc-valet-rates/latest.csv": {
       "bytes": 2119,
       "content_type": "text/csv; charset=utf-8",
-      "sha256": "b69d90bfa5276d45754227a19a63d106a9c1d4a53e2539625eec3422549d8912",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "40fbce2763d13dd01990ce3596ee321fbb05f0928e905f64d9bf00666ac0f27e",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-boc-valet-rates/latest.json": {
       "bytes": 6313,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "e579f8e641d48038e3564028f77f21d8d35fc964562aaab32d77da1c49311251",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "3fd93c228ada8744939b338f8e1b99d2f16072d7a5294962fcc289a2e6a11406",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-boc-valet-rates/latest.sha256": {
       "bytes": 155,
       "content_type": "text/plain; charset=utf-8",
-      "sha256": "db4736f04bb299569a9db1b2e26eb34570b4483f326ea4b59d01371db14c5fe8",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "b943fb9c9d2c667cf9374d11d85fb94ade7ce7211dde08233ab830a0af78ed2a",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-boc-valet-rates/manifest.json": {
       "bytes": 1579,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "2aafe73951f75cfcf2ac55a28ae8baa320c4fe6aba34fdfd018e79fea8b72599",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "2afd223bef7691a93a35f8aeaacf3179aa9aa6413956576038d261e88bbf1a81",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ca-cbca-corporations/latest.csv": {
+      "bytes": 8056,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "0bd2f82b76a5260857e9589801d8db72f73ad22d2935f3f7068f803c1c120fd3",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ca-cbca-corporations/latest.json": {
+      "bytes": 10960,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "ebb25ae269db5e32d186d7fc395fa6599d21717078709911580ca5505e900f2a",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ca-cbca-corporations/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "194e850d2ae218a01a8ac6e1088241f6f1605ea628e862176ef704eb0ddb79c6",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ca-cbca-corporations/manifest.json": {
+      "bytes": 1786,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "81c4179aae3e18f2658d65b032edeb1a42e48af751fa353c038e3df157dd5aff",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ca-cra-charities/latest.csv": {
+      "bytes": 7752,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "65de5f1bfd8dbdeb31052bba3662727a7fe7801a34d03182159731a2cc3b45ba",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ca-cra-charities/latest.json": {
+      "bytes": 10632,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "76d876aa4b77b27d81b36e4d5704f2184e91dcd2e0ca0cc1554c76b6c6c6f4fd",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ca-cra-charities/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "65d789fcdab3fe0025ad0ce78414769d82d253100b405c6413fcce85402bf75f",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ca-cra-charities/manifest.json": {
+      "bytes": 1814,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "f7cc16fce8ecb4974837266176c2d9e68b235a3098448657217bcbf772193068",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-eccc-npri/latest.csv": {
       "bytes": 14617,
@@ -78,20 +246,44 @@
     "v1/datasets/ca-eccc-npri/latest.json": {
       "bytes": 18137,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "826650786354975253e318c6b90f7009dec84ec08a94f4a49d8a7f7549683fb6",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "85d3e295216b1a6c37cce45e7f214b773ee434555fe99311408546a16a289a61",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-eccc-npri/latest.sha256": {
       "bytes": 155,
       "content_type": "text/plain; charset=utf-8",
-      "sha256": "07fcd3ae1a0ddab94c2911f5acd8e01749433961ec599fa5c76ddec9106f7bfa",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "f4c14bce0ef457c4b26b9652831496a0d63ddd2a0ec350984f19471ec115655d",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-eccc-npri/manifest.json": {
       "bytes": 1786,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "802d55310d214fb4079b95d7fde1270f5823a2090d1d315f657daa24b56ec661",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "e7f2cfa4fe1204f568125b08d70e39b0540bedc2d194fec7aed12ddcdccc8378",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ca-elections-canada/latest.csv": {
+      "bytes": 7906,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "32c12a6a5d62717d67fe4be985e16a35241a536789a03512a0444211c984f734",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ca-elections-canada/latest.json": {
+      "bytes": 10787,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "ad3ccced2bd7d6793c8e2e08910a975e7cec9f73b68ddb602d3f31ce7af01da6",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ca-elections-canada/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "462d78e7516ffef8f45cc016c9e06cf14a439306561de9b6d317bab83a8165cf",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ca-elections-canada/manifest.json": {
+      "bytes": 1795,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "18b7a30c9c2de7f63bb2279d83e6644b366d03998e65f5ae5c3cc9390044200a",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-gazette-catalog/latest.csv": {
       "bytes": 11977,
@@ -102,20 +294,44 @@
     "v1/datasets/ca-gazette-catalog/latest.json": {
       "bytes": 15489,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "a4e273b895f23c25e33c1d93e1767c0692c3a0d840112ca8031b25c8fa1b7246",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "fdf935a25d7b5e843b56a2872ab0954f2df0767b58e6db416c3c013e3bdd1f5c",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-gazette-catalog/latest.sha256": {
       "bytes": 155,
       "content_type": "text/plain; charset=utf-8",
-      "sha256": "37eca061f4fdc19fca4731ed17374d9e1cabedcd8e7228f10cb136f6d5ba6906",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "6b64ecaa947704f22ec9f0c566d378533af96804df32ad55127fb779b0e6f7a6",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-gazette-catalog/manifest.json": {
       "bytes": 1789,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "82c17599451000f739cf9fa5e321336cd5e83d88015041ad6105dda34936a10e",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "ffea84aa2b327edabde8f5ee3eea8e2fc144c1c45615a7cc46fa79b52aeb0c17",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ca-ised-broadband/latest.csv": {
+      "bytes": 10494,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "fa6eac14aec081803fb91a7314b8eb58949d1148b6975e8c6e941a80ce54f359",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ca-ised-broadband/latest.json": {
+      "bytes": 13379,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "5f271f5ee2fba71ec68ad5c13640b20415ccbf95798f758d9b650501c5e891e0",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ca-ised-broadband/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "a8ec9a6a9602b2d419a0fb3269af4c53713672eafa1921f8c955b15c3451af0b",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ca-ised-broadband/manifest.json": {
+      "bytes": 1763,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "d077db1897f8ee1a673c9a5197a0609b821d43e4f3b8ad1151bc6e28d2494083",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-justice-acts-index/latest.csv": {
       "bytes": 13107,
@@ -126,20 +342,20 @@
     "v1/datasets/ca-justice-acts-index/latest.json": {
       "bytes": 16654,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "13341bfebdd3a39f8dc2f39aa932759ec45238f05e7b1a1ae1674e32a6a5c048",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "b6c515d8aa7f79066b0c1b11cfc92f90115afb49e1fc9817bafb52c206aace44",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-justice-acts-index/latest.sha256": {
       "bytes": 155,
       "content_type": "text/plain; charset=utf-8",
-      "sha256": "34760a4df9dbe3faee8eba2db6a48e450ce0fb1139046086a1d6f0f149ce6e9a",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "fb6096499c14424845a3660858983e734646841e8d83ffe5318448cf126df69b",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-justice-acts-index/manifest.json": {
       "bytes": 2000,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "dbe19b25dbc46d5986d61bf8bddbfee281c37980a8950afa1fedeb67378fb536",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "60a97e143b0ad4d19fd70705a93114a0e459983cd29c27ab34fcd84bd63635c1",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-osfi-frfi/latest.csv": {
       "bytes": 50926,
@@ -150,20 +366,20 @@
     "v1/datasets/ca-osfi-frfi/latest.json": {
       "bytes": 91144,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "a4bd1b78e16ab99ec3110ecb747527f8901dc5d2a88d81bb75dc0099d32a222c",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "cf2ab28eb64547f113941dfa45cfb1576eab865b005c14333b7b5f6dea2cd5b3",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-osfi-frfi/latest.sha256": {
       "bytes": 155,
       "content_type": "text/plain; charset=utf-8",
-      "sha256": "3571cbc99c9c5fcb02acad714326ff11f2781eca0366b095368266b4e73b3558",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "d6c06586078104827fb833ce87062c65ed5ff031e37f2c2e254fd0200fdc21c6",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-osfi-frfi/manifest.json": {
       "bytes": 1947,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "59a01e4cb8f1515ca3c5c64bf81c736df8ac2d3a04b1221ae214c9b4bd1603b5",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "975c4aa157e77216a9f4c14f593d23f132f75efe98fab6544d8c606551b9e2e7",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-parl-bills/latest.csv": {
       "bytes": 14153,
@@ -174,20 +390,20 @@
     "v1/datasets/ca-parl-bills/latest.json": {
       "bytes": 34472,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "db5f18c30ef16f835466c6c4d481a5200272f4c50c2aedf8c8e4d85485898d81",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "3824114dffd3c67ffec82878665b80b552508613abc6c4551a97176f7fdacfa7",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-parl-bills/latest.sha256": {
       "bytes": 155,
       "content_type": "text/plain; charset=utf-8",
-      "sha256": "a761cdaddd65791cfb30c7ac2bc2fe4fa298a0c8653bedec804a83ca5a35c792",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "7c1b585ce18727b815fec47178676b747820806f08798ab17fac0209c6d5179f",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-parl-bills/manifest.json": {
       "bytes": 1886,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "85aa9a432a34b31869b6bbbac6e95d2ffa08c64efa23022fac4387e92012fa68",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "8ba7c01943cbb9917b815f12b73a85ad475fac50a62464a87fa1ccc7748efb64",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-proactive-contracts/latest.csv": {
       "bytes": 3574,
@@ -198,20 +414,20 @@
     "v1/datasets/ca-proactive-contracts/latest.json": {
       "bytes": 4795,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "d3c42188ff8206c54440da4b8ec0976bad6b0c4b0e67338b582d618edc9f5292",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "2f35bc8e4896d1e0fd24595ecb24d67d0ab3c158efde8f31a1cb001245918700",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-proactive-contracts/latest.sha256": {
       "bytes": 155,
       "content_type": "text/plain; charset=utf-8",
-      "sha256": "598e614a1bb3a6c318b4b828d988a22d6a7e9dfe938856cff77a6df6e0aae0e8",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "81d6802216ce45a4c8aaaf04ee8310e91712dac0fda25d4df48cc78d5ea95bbb",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-proactive-contracts/manifest.json": {
       "bytes": 1809,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "da8b9774937b04f737a76904096410507d4f4a29f0d89f05d59ee05e517c42c4",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "a0f1be68c9dcaf053aa460ff3882fadda1cc039e45a315be54e136c6576377ee",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-proactive-grants/latest.csv": {
       "bytes": 4975,
@@ -222,20 +438,20 @@
     "v1/datasets/ca-proactive-grants/latest.json": {
       "bytes": 6584,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "912d55a5fd4729b76f5936fbdbc380cba0aa4415f65a483c97a8476a8546b636",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "0408de6c42aaa17d189fde1a8be858c7efa6d6db334cc76f7cd3d3d3222d1293",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-proactive-grants/latest.sha256": {
       "bytes": 155,
       "content_type": "text/plain; charset=utf-8",
-      "sha256": "eefe2253c90779fcb7f96ad8424e90cc003c06117b1b72871000200e12ec0613",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "796fc2e230b583e43a2d2a22760e976d494b7b5a94a0dc5acffd822cedc47ffa",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-proactive-grants/manifest.json": {
       "bytes": 1870,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "ecc360ae2afb86e52d82c47875f311b8dc10874aaea8b3b672fdfaf57043baed",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "0892c710b83f511edeb3fa41d9fb512c9854ae6b42610495edcc1659f6357c8b",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-recalls-safety/latest.csv": {
       "bytes": 2128,
@@ -246,20 +462,20 @@
     "v1/datasets/ca-recalls-safety/latest.json": {
       "bytes": 3274,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "401700b4bcd220b381fdfe20796ca253670d5a455ff2064f54a28ffefa0837b9",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "c2c14bc46584ef46937ba6fb82f1deeafe5347f6447b6ca40bfdabae1320ab6a",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-recalls-safety/latest.sha256": {
       "bytes": 155,
       "content_type": "text/plain; charset=utf-8",
-      "sha256": "c96533b05857bc8067988fc04b7ae68b200be2adbe481b2c8150e0e8d9f862ab",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "ed14dc1fe4795e0c692ba792490bdda93b218625ccfef0839df8c2f3380d42c7",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-recalls-safety/manifest.json": {
       "bytes": 1694,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "4cca83a53fde9324c124921d1eeadb9cd2721606eeff8d5a2c489cc5601a7ac2",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "886d8d67d569fe26167dae906a62fac0ffaee75ce648ba8a26384637006bc5a8",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-statcan-cpi/latest.csv": {
       "bytes": 1393,
@@ -270,68 +486,212 @@
     "v1/datasets/ca-statcan-cpi/latest.json": {
       "bytes": 2233,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "edece1febbd0b8dbca3214a21a6075373b0983c69641cbd1a0c8513141ed28f3",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "48b728496334f451039ab6057676614dc4276c885a737577bd9509f58c11229f",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-statcan-cpi/latest.sha256": {
       "bytes": 155,
       "content_type": "text/plain; charset=utf-8",
-      "sha256": "b71b4e1f02c945f2145ea11d57b3f5141558c79631e85c9d35e153b5e53fa6f0",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "e28d1c5c7eb4a2f71fa41b679c30a18e690018a981952aba3f28603349c17298",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ca-statcan-cpi/manifest.json": {
       "bytes": 1621,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "90e748896ef15580bafefb7fdb102d5a94e1891b8a6e02f8731a42c23e74a68c",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "1408ee9ae9ccf46336e6332d9abf566ca612aedd848e3021b1c649d16bc5d4c2",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ca-tc-vehicle-recalls/latest.csv": {
+      "bytes": 11571,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "b69973bf2b2d72d82a007d931c66bf8f0b30c09cc27d4c3005ca1009dc303078",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ca-tc-vehicle-recalls/latest.json": {
+      "bytes": 14474,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "d09a948b651985f85cb437315dbfdf08d38b448ff9a8b1ba516ed86009257be7",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ca-tc-vehicle-recalls/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "c7cb3e7dbf737f653cf7c52a9d87aa3e5bfa632739d76e8b8277ae672d90ecf2",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/ca-tc-vehicle-recalls/manifest.json": {
+      "bytes": 1793,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "9fb361067dce478f7acb497848d3c3d83056b8b9eef4ebc4fccbd4c24d6d3ca1",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/mb-geoportal-catalog/latest.csv": {
+      "bytes": 15627,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "534b4cf321d53fba0a987f33017b70905eae074faebd47711366884190650c68",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/mb-geoportal-catalog/latest.json": {
+      "bytes": 26621,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "21da03f8240651636dabeb15c12e628eee72d467c3af0e874de60ed9cbcb6198",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/mb-geoportal-catalog/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "138065bd5a18d44823c82b196d05ea7ad66f9f785d8b0291a94ae3256d90eb0b",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/mb-geoportal-catalog/manifest.json": {
+      "bytes": 1593,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "e340b3a8afe48f260ed4aa7f6d0df2a4a32d427db305d1fede62ae33ca9a837e",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/muni-calgary-catalog/latest.csv": {
       "bytes": 8592,
       "content_type": "text/csv; charset=utf-8",
-      "sha256": "e3141dd04570d791eae35f582adbccd7abe514326637d1c31cdfab71247b166f",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "d78bc0dc9ce59cd0a5bf5808a9abd0f2c43dda20ea7f486c68e3106a3bc804f3",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/muni-calgary-catalog/latest.json": {
       "bytes": 12613,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "035e6d6ca91a0409468e32fd6b62af643c42dad78478357d446b78c31f25c65e",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "f81cc107673a95832ffcea588c133b0623eb35c530ee42433d060f11d2cf23e9",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/muni-calgary-catalog/latest.sha256": {
       "bytes": 155,
       "content_type": "text/plain; charset=utf-8",
-      "sha256": "b84f10eb3dd3797cd7fc1f84211cae56a3465af367f16f772b45ee9e47e87eac",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "c27acfd666dfc6fc9d42218117cc151bb3cbd81706c4075f58570072103dccdf",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/muni-calgary-catalog/manifest.json": {
       "bytes": 1687,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "e62bb460b25af315e98fd425087b3f8b34f4babcee004d618f5e1fd510fb45f9",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "ebf5bc5af06685c2d7da58321a476551b130620740c015cbda2f1ffee7c39428",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/muni-edmonton-catalog/latest.csv": {
+      "bytes": 4361,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "f118973090b9f19728a16bb3a27531aa20abcf1badedd8613a4d892d941fbe36",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/muni-edmonton-catalog/latest.json": {
+      "bytes": 6520,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "5692143a1047895b3edfeb6bef309b4f21317aa702b4c854824cd8980489d3d8",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/muni-edmonton-catalog/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "b368ed14846bea05ce156d9f0b220e91a789d8d15f087c1ff1f7c4a4ab89b282",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/muni-edmonton-catalog/manifest.json": {
+      "bytes": 1692,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "b5c4efe64224935fc0a6376ade3158f24a1c882fe4a2572742ace519599c9cff",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/muni-halifax-catalog/latest.csv": {
+      "bytes": 16831,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "c4559f2d16f146a4f85f6099d6d6ba751fb42d1c49e4160977f76c9ec058b491",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/muni-halifax-catalog/latest.json": {
+      "bytes": 29346,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "72751d1432601a52af599144051a0c4d6be5f5b03e6ae170fb726d774febf3d4",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/muni-halifax-catalog/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "ce00923d43c7b7eff6aa588070c2f890c68e1f2f4f62ad5927c038d5da1f1d08",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/muni-halifax-catalog/manifest.json": {
+      "bytes": 1683,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "2cca250dd7acca771851440b2457ec7e821caebdb4428e8d539eae486d682f55",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/muni-montreal-catalog/latest.csv": {
+      "bytes": 12514,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "9e393ae222740fc2608288650d658dc4fe434c775d386243a5280b75ba97c2b7",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/muni-montreal-catalog/latest.json": {
+      "bytes": 15973,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "06b040c0eb1c440874779a79bc55546826cfd0e8b972f898b1d9be0fdffde88a",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/muni-montreal-catalog/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "dbdc0eef62fa5dcc9284d880818090f9d69c8e76d8e01efe4295480a06a47d37",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/muni-montreal-catalog/manifest.json": {
+      "bytes": 1781,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "52ecff1408046bd98d4319b2ce984db17e329dd5d000db686d7f4d4e51b3a963",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/muni-ottawa-catalog/latest.csv": {
-      "bytes": 14066,
+      "bytes": 14828,
       "content_type": "text/csv; charset=utf-8",
-      "sha256": "b7ac23f0c619faf6a477ecbb7c2dd979ccecabfaf0f4935689695a181dbc6ac5",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "0ce71960fb65aa3a321e41713f362805998f855ee05591032a24bb5f9cfdc788",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/muni-ottawa-catalog/latest.json": {
-      "bytes": 29792,
+      "bytes": 30410,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "886a66252c249dcf1dc081ce603952aace30774a7065e7606131943e7d366d7e",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "a9bcf5a817aa28b311256e57822d7b118c78a6a47b3bac5223ea10c31022f179",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/muni-ottawa-catalog/latest.sha256": {
       "bytes": 155,
       "content_type": "text/plain; charset=utf-8",
-      "sha256": "dacf0cdfbc9b72fc5b1e3545a087421c638d4cfa397f75567cf659574b1e2e48",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "57681bd4be36989b87a2a53861d947c2ad0c691c0b3ff5414f1ec41137a81ca4",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/muni-ottawa-catalog/manifest.json": {
       "bytes": 1609,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "fa54d7c25f5aad188bf82da4028800ceaad3f9f1fbc86d62b87dffb8f0560e72",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "fec713d9e2d1b8a2c43e30577a7df18cb60ecb56058fc685f7e5cdd7424ecd92",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/muni-toronto-catalog/latest.csv": {
+      "bytes": 11787,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "8a240c841d111e3303c0ed6356788c8e65c045075c11e2c8f5660015f5869031",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/muni-toronto-catalog/latest.json": {
+      "bytes": 15286,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "7e98e2ec67236414d1eb2e7573284295094343b01f8ff7e03f59a7474d3765cf",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/muni-toronto-catalog/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "cec9c6dbdadec298a98f6a4113b2a147e5adf541f5ce0869f44728779078dc35",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/muni-toronto-catalog/manifest.json": {
+      "bytes": 1747,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "41533951f7a40b95a62b59cfceca90461948f9133f39b8f92d06d33b777b7519",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/muni-vancouver-catalog/latest.csv": {
       "bytes": 6276,
@@ -342,44 +702,164 @@
     "v1/datasets/muni-vancouver-catalog/latest.json": {
       "bytes": 10615,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "6d33799d0b66c03ec162085ef4bcfc39e79d0788b27b118795dde8bf42dd72fb",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "42c7775dc41c2a1b1b254337b34e670f0ed97570d29fb52f370685760d920a5c",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/muni-vancouver-catalog/latest.sha256": {
       "bytes": 155,
       "content_type": "text/plain; charset=utf-8",
-      "sha256": "a1e40b84dc1a17d3983102dd31bc362a445a22301364caed7c7afb732c3f4d9e",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "2547d74ec0b43f250584fc610359f7ed0152f95cff9a4be64539ebdaa15654ff",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/muni-vancouver-catalog/manifest.json": {
       "bytes": 1705,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "9c89fb2c4480b8958932161675173900fe92d0a97e58bf4104df33233b909b7a",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "c68e66c646ee4f101e0df0e38ece1dbaa79c059cdd331f9057fd730d3a6b2aaf",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/muni-winnipeg-catalog/latest.csv": {
+      "bytes": 4361,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "f118973090b9f19728a16bb3a27531aa20abcf1badedd8613a4d892d941fbe36",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/muni-winnipeg-catalog/latest.json": {
+      "bytes": 6520,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "d923eeba46e0535ee65d93bce5922bcd5fecd5b9521e17ca4113d2de3e1a907b",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/muni-winnipeg-catalog/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "9b852ce86ba298cefd3fce7c0ce8e22803872f12baa9545415e0c3682fe56841",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/muni-winnipeg-catalog/manifest.json": {
+      "bytes": 1668,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "36b1efdcdc64604e9db826ab65ced59947fd8eb3cd6552d66954dee742400a3c",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/nb-open-datasets/latest.csv": {
+      "bytes": 9949,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "68e9d065c89263a0c40902c3af5a138976b1d3cc81f30b1469c7dd4276fab4cc",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/nb-open-datasets/latest.json": {
+      "bytes": 13497,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "4562aa6799c8b2b16269438bdc7f99f67b64c36bb3769d49cf41301ae49b5088",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/nb-open-datasets/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "3f189182e5a9607b1ab4e5015da0642082e4e862b86abf7effa2bcf4719b4d6b",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/nb-open-datasets/manifest.json": {
+      "bytes": 1767,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "bcc5b6dc04240097162fedd379725ca8904492f0eda5cbc892b9ddbe8e60b2e5",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/nl-open-datasets/latest.csv": {
+      "bytes": 12191,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "8e2274c20f0439cff62c110960dba30fcdededd6e1fb1447dbafd54f29913059",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/nl-open-datasets/latest.json": {
+      "bytes": 15713,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "369cbe831590cadf3bcee961dfdb8c14d9013ffc194cd1c47d3c0eeaf1373e9c",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/nl-open-datasets/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "1ae1e478e063757047694893949630c35f50ca17ed126b48a80fc2cb9062e012",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/nl-open-datasets/manifest.json": {
+      "bytes": 1825,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "695677de279a6a1e3e1dfa03f464c40bfd5d1f5c21db4d3a112a750cf233d68e",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ns-open-indicators/latest.csv": {
       "bytes": 8592,
       "content_type": "text/csv; charset=utf-8",
-      "sha256": "e3141dd04570d791eae35f582adbccd7abe514326637d1c31cdfab71247b166f",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "d78bc0dc9ce59cd0a5bf5808a9abd0f2c43dda20ea7f486c68e3106a3bc804f3",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ns-open-indicators/latest.json": {
       "bytes": 12611,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "f2d0f56b7855af20ce9dec58a326d2436f28cf21a5b59c2bcf2e925ed96ac7de",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "c6aae1d1a076d586e374ecafec841562ad0ad1f60f380dd46889142315a4e975",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ns-open-indicators/latest.sha256": {
       "bytes": 155,
       "content_type": "text/plain; charset=utf-8",
-      "sha256": "7ab7cbbb670d3a7a7f1fc4a7dd6295ed4a613cb42e376807fbfe4f2b2fcacda9",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "8c59c381bcc18759b9133050ff0ee4a71a5286549a66f2816f092d1388e3c4bf",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/ns-open-indicators/manifest.json": {
       "bytes": 1687,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "cec0fa993709624f285ce19943b2f2adff88a36bbea25625132de75b4b816b91",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "dee5ffc1486f0e5201a416ac910ebf981ece451b711b72f5f51ccf335616cbca",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/nt-open-datasets/latest.csv": {
+      "bytes": 10132,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "4beb35d45f5ba82083eb4d8f3a9b642efc2942c0e51c7980621bc324e8fabb59",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/nt-open-datasets/latest.json": {
+      "bytes": 13692,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "4d427d58c8a6bc54ace3ff9e38d2f2c6f841762bf380155d75de7e5c49b402f7",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/nt-open-datasets/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "199068b579946875bacc8050ea3990ee56234a357c158832305904eb0ebfff88",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/nt-open-datasets/manifest.json": {
+      "bytes": 1796,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "b0c5ca296e6560606650192c953c2298f1571e2633318f05c40917be8ecbd302",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/nu-open-datasets/latest.csv": {
+      "bytes": 11396,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "10d729bdcb5bcab1c62cc82d55c4a12e482a64cdb66ecd02bfdc3a3b4ed1ff41",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/nu-open-datasets/latest.json": {
+      "bytes": 14926,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "cfae0d42d54d9413a4434446991ea0e7abeb614ef635dd3f6a17ed0dfc28b705",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/nu-open-datasets/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "0e530d4b12acf80a574af4bfa5373dd905c93b6438e92eff46da35c882830d6b",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/nu-open-datasets/manifest.json": {
+      "bytes": 1740,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "5450fb99a7b456f906b22128742e52d2c093817c52e756a5333804911e962222",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/on-dinesafe-metadata/latest.csv": {
       "bytes": 1691,
@@ -390,20 +870,20 @@
     "v1/datasets/on-dinesafe-metadata/latest.json": {
       "bytes": 2512,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "7f1542f338c4f9655989f64c3fc307957d8dc990bc9e7eca696c708e72c2a353",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "640e16dedc90cbf328c8198383f2c845a3baa05bf3e89a431924b22195929f71",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/on-dinesafe-metadata/latest.sha256": {
       "bytes": 155,
       "content_type": "text/plain; charset=utf-8",
-      "sha256": "1fd27864e37ac354e591a2a6001a904d5bc24fb93fdb8040ee567691d030f005",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "ff61b2a911cee323a98e7bc430bd7e45f7709a78a87d30ede1b0344f129852cf",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/on-dinesafe-metadata/manifest.json": {
       "bytes": 1724,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "8bd0ab8aa2c8076b29fc7ff6175b28f7a8ff20aecf7bffc0e7b46566e4ff5db1",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "45b5cbfd3133d0ffb530db5625b24d35fabc6d70450a7bf07a5f60e9cef24342",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/on-public-sector-salary/latest.csv": {
       "bytes": 11902,
@@ -414,20 +894,44 @@
     "v1/datasets/on-public-sector-salary/latest.json": {
       "bytes": 15429,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "a74e749e3fdafb13bf41fa1be61b90e80e21cd7354a2667fdee7c5c37167d05b",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "fd0ed883faed41185488daefe35e1c765722c1e8af959ccf3a791d8d29812fac",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/on-public-sector-salary/latest.sha256": {
       "bytes": 155,
       "content_type": "text/plain; charset=utf-8",
-      "sha256": "c54792757a41a769b070a9eef88a2dd00e82d23c9ad3a946b95d0bae62959cd0",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "bedc9d5d2088628af672a8e4af776657245bc78773ef43da37152117b8a73679",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/on-public-sector-salary/manifest.json": {
       "bytes": 1831,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "0aadc2854ac78666f80a367fd98ba4e87dfb7e60ae5ff5d1baf9aff2ef743997",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "aa563fc27ff615b7eea687dc3a68b530ea7586764dedf45ace732cfab06e3e7e",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/pe-open-datasets/latest.csv": {
+      "bytes": 12169,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "4b9e6ba273847edcbea31854ec5df16ccade5b11361f5678c687ca53451e7d34",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/pe-open-datasets/latest.json": {
+      "bytes": 15707,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "b9b87b696ca543c29e5761c0e15dc299b1166ecfe5fbe811c1d6e0ab40d78839",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/pe-open-datasets/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "0f64b041e66e7db59af16a0f36e4802a9e13e631498f314b88b8f44cc6180c0a",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/pe-open-datasets/manifest.json": {
+      "bytes": 1795,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "6b4596a2e402fcd46bdd4c125a8e80386badc4569f693fc79ee34a323a678cdd",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/qc-amp-rena/latest.csv": {
       "bytes": 608,
@@ -438,24 +942,96 @@
     "v1/datasets/qc-amp-rena/latest.json": {
       "bytes": 1080,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "75dc8c7c27214f13c1a1c2c5949e211eb9c03f7996d2fca5357a170c26216403",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "8fa27fcc1fb1573a8a18e0077bbb5256f9a9638bde3ed30fca7a4ba42663fdd4",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/qc-amp-rena/latest.sha256": {
       "bytes": 155,
       "content_type": "text/plain; charset=utf-8",
-      "sha256": "abdb662ff4f9d909817556d482ba58b6d1fdaad7f227b39c582febc530f7e781",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "2e8c6458fdd356cf25d321e9db1310b1cfd63d18308946d437a50c536ea143c6",
+      "updated_at": "2026-12-27T20:50:58Z"
     },
     "v1/datasets/qc-amp-rena/manifest.json": {
       "bytes": 1817,
       "content_type": "application/json; charset=utf-8",
-      "sha256": "1ea1b9324579e975257a950abb8a22792012d67eee8da1b4032bc2ebb60a538e",
-      "updated_at": "2026-12-27T20:40:02Z"
+      "sha256": "fd7f2f0d37f4624ba0032ff7ed8cdda97a920fabf0278eca117f77e1ef7d3733",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/qc-seao-contracts/latest.csv": {
+      "bytes": 4769,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "1828831e6fa16b8823481f75a7dcdf4adc5e0e19b09b39fd83b731be55a6088f",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/qc-seao-contracts/latest.json": {
+      "bytes": 6300,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "3c94aca2b5143648d4e9a2e0b93757e69d38f8c17f9849a8c970b264ff152a9c",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/qc-seao-contracts/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "11f6d0ad189282e8da74016b98c68b11591eb68a4d7355fa3bf8453a3b946219",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/qc-seao-contracts/manifest.json": {
+      "bytes": 1809,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "8f2b27fd174643c70114ed46a48f8197bd1aa17ffd6a4cf53670c537a0276f2b",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/sk-geohub-catalog/latest.csv": {
+      "bytes": 14837,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "9d392e588c12ee71704c3193e21779e793a954ebf78a115d6d2e5f06ac53da4c",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/sk-geohub-catalog/latest.json": {
+      "bytes": 30905,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "b7cb1544cebf71631164326a18752b972b2b6afc233ba553f6f9b0dc8b8111b4",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/sk-geohub-catalog/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "c5ce82682736885cd55a93249788b4e62c3c7d4468f0fa2d1719df7a1f6ebfc9",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/sk-geohub-catalog/manifest.json": {
+      "bytes": 1654,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "50f6a4ef6122cdbfd85e127d2f464303d93a5b96ce92ec9ab1b871a5c038b6b6",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/yt-open-datasets/latest.csv": {
+      "bytes": 10752,
+      "content_type": "text/csv; charset=utf-8",
+      "sha256": "51582950cc7a70ca84959b854f7f1dce72c893d0b6c45b4439a1de03edc7af4c",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/yt-open-datasets/latest.json": {
+      "bytes": 14290,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "2a6294fef701663278379daf40a59d074edab0d44311c7a33388feb076ae6753",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/yt-open-datasets/latest.sha256": {
+      "bytes": 155,
+      "content_type": "text/plain; charset=utf-8",
+      "sha256": "a31d7674b035c69d5811263afc2eb91b36c774f1ab4f5bf1ab5a6b62676a4631",
+      "updated_at": "2026-12-27T20:50:58Z"
+    },
+    "v1/datasets/yt-open-datasets/manifest.json": {
+      "bytes": 1747,
+      "content_type": "application/json; charset=utf-8",
+      "sha256": "daf928ba55f831b394cacc869c376d80789637d65688be493e4b45684555defc",
+      "updated_at": "2026-12-27T20:50:58Z"
     }
   },
   "schema_version": 1,
   "soft_limit_bytes": 8589934592,
-  "total_bytes": 648330,
-  "updated_at": "2026-12-27T20:40:02Z"
+  "total_bytes": 1309984,
+  "updated_at": "2026-12-27T20:50:58Z"
 }

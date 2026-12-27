@@ -28,6 +28,7 @@ ALLOWED_HARVESTERS = frozenset(
         "ckan_package_show",
         "boc_rpaa",
         "boc_valet",
+        "bc_orgbook",
         "parl_legisinfo",
         "justice_xml",
         "recalls_feed",
@@ -337,6 +338,21 @@ def _harvest_boc_rpaa(
     return HarvestResult(records=records, fields=fields, upstream_etag=etag, upstream_last_modified=last_mod)
 
 
+_BOC_SERIES_LABELS = {
+    "FXUSDCAD": "usd_cad_fx",
+    "V39079": "policy_rate_pct",
+    "BD.CDN.2YR.DQ.YLD": "yield_2y_pct",
+    "BD.CDN.5YR.DQ.YLD": "yield_5y_pct",
+    "BD.CDN.10YR.DQ.YLD": "yield_10y_pct",
+}
+
+
+def _boc_col_name(series_key: str) -> str:
+    if series_key in _BOC_SERIES_LABELS:
+        return _BOC_SERIES_LABELS[series_key]
+    return re.sub(r"[^a-z0-9]+", "_", series_key.lower()).strip("_") or "value"
+
+
 def _harvest_boc_valet(
     dataset: dict[str, Any],
     opener: urllib.request.OpenerDirector | None = None,
@@ -349,25 +365,92 @@ def _harvest_boc_valet(
     )
     observations = (payload or {}).get("observations") or []
     limit = int(dataset.get("max_records", 250))
+
+    series_keys: list[str] = []
+    seen_keys: set[str] = set()
+    for obs in observations[:limit]:
+        if not isinstance(obs, dict):
+            continue
+        for k, v in obs.items():
+            if k != "d" and isinstance(v, dict) and k not in seen_keys:
+                seen_keys.add(k)
+                series_keys.append(k)
+
+    col_map = [(k, _boc_col_name(k)) for k in series_keys]
     records: list[dict[str, Any]] = []
     for obs in observations[:limit]:
         if not isinstance(obs, dict):
             continue
-        date = str(obs.get("d") or "")
-        fx = ((obs.get("FXUSDCAD") or {}).get("v")) if isinstance(obs.get("FXUSDCAD"), dict) else ""
-        rate = ((obs.get("V39079") or {}).get("v")) if isinstance(obs.get("V39079"), dict) else ""
+        row: dict[str, Any] = {"date": str(obs.get("d") or "")}
+        for raw_key, col_name in col_map:
+            cell = obs.get(raw_key)
+            val = cell.get("v") if isinstance(cell, dict) else None
+            if val in ("", None):
+                row[col_name] = None
+            else:
+                try:
+                    row[col_name] = float(val)
+                except (TypeError, ValueError):
+                    row[col_name] = None
+        records.append(row)
+    records.sort(key=lambda r: str(r.get("date") or ""))
+    fields = [{"name": "date", "type": "string"}] + [
+        {"name": col_name, "type": "number"} for _, col_name in col_map
+    ]
+    return HarvestResult(records=records, fields=fields, upstream_etag=etag, upstream_last_modified=last_mod)
+
+
+def _harvest_bc_orgbook(
+    dataset: dict[str, Any],
+    opener: urllib.request.OpenerDirector | None = None,
+) -> HarvestResult:
+    payload, etag, last_mod = _fetch_json(
+        dataset["upstream_url"],
+        dataset["allowed_hosts"],
+        int(dataset["max_bytes"]),
+        opener=opener,
+    )
+    items = (payload or {}).get("results") or [] if isinstance(payload, dict) else []
+    limit = int(dataset.get("max_records", 100))
+    records: list[dict[str, Any]] = []
+    for item in items[:limit]:
+        if not isinstance(item, dict):
+            continue
+        names = item.get("names") or []
+        name_text = ""
+        if isinstance(names, list) and names and isinstance(names[0], dict):
+            name_text = str(names[0].get("text") or "")
+        if not name_text:
+            name_text = str(item.get("name") or item.get("source_id") or "")
+        attrs = item.get("attributes") or []
+        entity_type = ""
+        status = ""
+        if isinstance(attrs, list):
+            for attr in attrs:
+                if not isinstance(attr, dict):
+                    continue
+                atype = str(attr.get("type") or "").lower()
+                if atype == "entity_type" and not entity_type:
+                    entity_type = str(attr.get("value") or "")
+                elif atype == "entity_status" and not status:
+                    status = str(attr.get("value") or "")
         records.append(
             {
-                "date": date,
-                "usd_cad_fx": float(fx) if fx not in ("", None) else None,
-                "policy_rate_pct": float(rate) if rate not in ("", None) else None,
+                "name": strip_html(name_text, max_len=160),
+                "source_id": strip_html(str(item.get("source_id") or ""), max_len=48),
+                "entity_type": strip_html(entity_type, max_len=64),
+                "status": strip_html(status or ("inactive" if item.get("inactive") else "active"), max_len=32),
+                "jurisdiction": "BC",
+                "effective_date": str(item.get("effective_date") or "")[:10],
             }
         )
-    records.sort(key=lambda r: str(r.get("date") or ""))
     fields = [
-        {"name": "date", "type": "string"},
-        {"name": "usd_cad_fx", "type": "number"},
-        {"name": "policy_rate_pct", "type": "number"},
+        {"name": "name", "type": "string"},
+        {"name": "source_id", "type": "string"},
+        {"name": "entity_type", "type": "string"},
+        {"name": "status", "type": "string"},
+        {"name": "jurisdiction", "type": "string"},
+        {"name": "effective_date", "type": "string"},
     ]
     return HarvestResult(records=records, fields=fields, upstream_etag=etag, upstream_last_modified=last_mod)
 
@@ -717,6 +800,7 @@ _HARVESTER_MAP: dict[
     "ckan_package_show": _harvest_ckan_package_show,
     "boc_rpaa": _harvest_boc_rpaa,
     "boc_valet": _harvest_boc_valet,
+    "bc_orgbook": _harvest_bc_orgbook,
     "parl_legisinfo": _harvest_parl_legisinfo,
     "justice_xml": _harvest_justice_xml,
     "recalls_feed": _harvest_recalls_feed,

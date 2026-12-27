@@ -10,6 +10,20 @@
       "short_fr": "Dépenses et contrats",
       "summary_en": "Federal proactive disclosure contracts, grants and contributions, public accounts, provincial transfer payments, salary disclosures, and municipal procurement awards.",
       "summary_fr": "Contrats fédéraux publiés de façon proactive, subventions et contributions, comptes publics, paiements de transfert provinciaux, rémunérations et appels d'offres municipaux.",
+      "guide_en": "Track where public funds flow across federal departments and provincial ministries using normalized proactive-disclosure indexes, grant catalogues, and public-sector compensation releases.",
+      "guide_fr": "Suivez les fonds publics fédéraux et provinciaux à l'aide des index normalisés de divulgation proactive, catalogues de subventions et publications salariales du secteur public.",
+      "key_questions_en": [
+        "Which federal departments publish the most contract and grant releases?",
+        "How do BC, Alberta, Ontario, and Québec structure open public-spending disclosures?",
+        "Where are the official SEAO, Open Canada, and Ontario Sunshine List source portals?"
+      ],
+      "key_questions_fr": [
+        "Quels ministères fédéraux publient le plus de contrats et de subventions ?",
+        "Comment la CB, l'Alberta, l'Ontario et le Québec publient-ils leurs dépenses publiques ?",
+        "Où trouver les portails officiels SEAO, Gouvernement ouvert et divulgation salariale de l'Ontario ?"
+      ],
+      "exclusions_en": "Personal home addresses, redacted procurement security clauses, and non-public bid submissions are never mirrored.",
+      "exclusions_fr": "Les adresses personnelles, clauses de sécurité caviardées et soumissions confidentielles ne sont jamais copiées.",
       "tiers": ["federal", "provincial", "territorial", "municipal"]
     },
     {
@@ -20,6 +34,20 @@
       "short_fr": "Registres",
       "summary_en": "Open corporate registries (CBCA), CRA registered charities, OSFI federally regulated institutions, Bank of Canada RPAA payment providers, BC OrgBook, and Québec AMP RENA.",
       "summary_fr": "Registres corporatifs ouverts (LCSA), organismes de bienfaisance de l'ARC, institutions sous réglementation fédérale (BSIF), fournisseurs de paiement (LPAP), OrgBook CB et RENA du Québec.",
+      "guide_en": "Cross-check Canadian regulated entities across open federal rosters (OSFI banks/insurers, Bank of Canada RPAA payment service providers, CRA charities, CBCA corporations) and provincial verification registries (BC OrgBook, Québec AMP RENA).",
+      "guide_fr": "Vérifiez les entités canadiennes réglementées parmi les listes fédérales ouvertes (BSIF, LPAP de la Banque du Canada, organismes de l'ARC, LCSA) et les registres provinciaux (OrgBook CB, RENA du Québec).",
+      "key_questions_en": [
+        "Is a financial institution federally regulated by OSFI or registered under the Bank of Canada RPAA?",
+        "Which organizations appear on Québec's AMP RENA ineligible contractor register?",
+        "How can you verify a BC organization's active credential in OrgBook BC?"
+      ],
+      "key_questions_fr": [
+        "Une institution financière est-elle réglementée par le BSIF ou inscrite à la LPAP ?",
+        "Quelles entreprises figurent au registre RENA de l'AMP du Québec ?",
+        "Comment vérifier le statut actif d'une organisation dans OrgBook BC ?"
+      ],
+      "exclusions_en": "Paid corporate profile reports (e.g., fee-based provincial registry extracts) and director residential addresses are strictly excluded.",
+      "exclusions_fr": "Les rapports corporatifs payants et les adresses résidentielles des administrateurs sont strictement exclus.",
       "tiers": ["federal", "provincial", "territorial", "municipal"]
     },
     {
@@ -28,8 +56,22 @@
       "name_fr": "Législation, Parlement et gazettes officielles",
       "short_en": "Legislation & Bills",
       "short_fr": "Lois et projets de loi",
-      "summary_en": "Parliament of Canada LEGISinfo bills and votes, Justice Laws consolidated XML indexes, Canada Gazette metadata, and provincial legislative trackers.",
-      "summary_fr": "Projets de loi et votes LEGISinfo du Parlement du Canada, index XML des lois fédérales, métadonnées de la Gazette du Canada et suivis législatifs provinciaux.",
+      "summary_en": "Parliament of Canada LEGISinfo bills and votes, Justice Laws consolidated statute indexes, Canada Gazette metadata, and Elections Canada open releases.",
+      "summary_fr": "Projets de loi et votes LEGISinfo du Parlement du Canada, index des lois codifiées, métadonnées de la Gazette du Canada et données d'Élections Canada.",
+      "guide_en": "Follow active federal legislation through House of Commons and Senate stages, discover consolidated statute indexes reproduced under SI/97-5, and explore official regulatory publication feeds.",
+      "guide_fr": "Suivez les projets de loi fédéraux à travers les étapes parlementaires, découvrez les index des lois codifiées (TR/97-5) et parcourez les publications réglementaires officielles.",
+      "key_questions_en": [
+        "Which federal bills are currently active in Parliament and at what legislative stage?",
+        "Which official statutes and regulations datasets cover consolidated federal law?",
+        "Where are Elections Canada and Canada Gazette open datasets hosted?"
+      ],
+      "key_questions_fr": [
+        "Quels projets de loi fédéraux sont actifs au Parlement et à quelle étape ?",
+        "Quels jeux de données couvrent les lois et règlements fédéraux codifiés ?",
+        "Où sont hébergées les données ouvertes d'Élections Canada et de la Gazette du Canada ?"
+      ],
+      "exclusions_en": "Full-text CanLII court decisions are never scraped or mirrored (respecting CanLII ToS); only official open-data/SI/97-5 sources are mirrored.",
+      "exclusions_fr": "Le texte intégral des décisions sur CanLII n'est jamais aspiré ni copié (conformité aux conditions CanLII).",
       "tiers": ["federal", "provincial", "territorial", "municipal"]
     },
     {
@@ -38,8 +80,22 @@
       "name_fr": "Santé, rappels de sécurité et environnement",
       "short_en": "Health & Environment",
       "short_fr": "Santé et environnement",
-      "summary_en": "Health Canada and CFIA recalls, Drug Product Database extracts, Transport Canada vehicle safety recalls, ECCC pollutant inventories, water advisories, and local food inspections.",
-      "summary_fr": "Rappels de Santé Canada et de l'ACIA, base de données sur les produits pharmaceutiques, rappels de véhicules de Transports Canada, inventaire des polluants (INRP) et inspections alimentaires.",
+      "summary_en": "Health Canada and CFIA recalls, Transport Canada vehicle safety recalls, ECCC pollutant inventories, provincial health/environment catalogues, and Toronto DineSafe.",
+      "summary_fr": "Rappels de Santé Canada et de l'ACIA, rappels de véhicules de Transports Canada, inventaire des polluants (INRP), catalogues provinciaux et DineSafe Toronto.",
+      "guide_en": "Monitor public safety advisories, food and consumer product recalls, vehicle safety datasets, industrial pollutant releases (NPRI), and municipal food-safety inspection indexes.",
+      "guide_fr": "Surveillez les avis de sécurité publique, rappels alimentaires et de produits, rappels automobiles, rejets de polluants (INRP) et inspections alimentaires municipales.",
+      "key_questions_en": [
+        "What are the most recent federal food, health product, and consumer safety recalls?",
+        "Which ECCC NPRI and provincial environmental datasets cover air, water, and emissions?",
+        "Where can you download Toronto DineSafe raw inspection records?"
+      ],
+      "key_questions_fr": [
+        "Quels sont les plus récents rappels fédéraux d'aliments et de produits de santé ?",
+        "Quels jeux INRP et provinciaux couvrent l'air, l'eau et les émissions ?",
+        "Où télécharger les données brutes d'inspection alimentaire DineSafe de Toronto ?"
+      ],
+      "exclusions_en": "Individual patient records, personal health information, and unverified tips are never mirrored.",
+      "exclusions_fr": "Les dossiers médicaux individuels et signalements non vérifiés ne sont jamais copiés.",
       "tiers": ["federal", "provincial", "territorial", "municipal"]
     },
     {
@@ -48,8 +104,22 @@
       "name_fr": "Statistiques, démographie et économie",
       "short_en": "Economy & Stats",
       "short_fr": "Économie et stats",
-      "summary_en": "Statistics Canada WDS indicator cubes (CPI, labour force, population, GDP), Bank of Canada Valet rates and FX series, housing data, and provincial statistical bureaus.",
-      "summary_fr": "Indicateurs de Statistique Canada (IPC, population active, population, PIB), séries de taux et change Valet de la Banque du Canada, habitation et instituts statistiques provinciaux.",
+      "summary_en": "Statistics Canada WDS changed cubes, Bank of Canada Valet rates, FX & bond yields, National Broadband Data, and provincial/territorial statistical catalogues.",
+      "summary_fr": "Cubes modifiés de Statistique Canada, taux, change et rendements obligataires Valet de la Banque du Canada, données large bande et statistiques provinciales.",
+      "guide_en": "Plot Bank of Canada policy rates, USD/CAD exchange rates, and 2Y/5Y/10Y Government of Canada bond yields directly in the browser, alongside Statistics Canada release tracking and regional open-data indexes.",
+      "guide_fr": "Visualisez le taux directeur, le taux de change USD/CAD et les rendements obligataires 2, 5 et 10 ans du Canada, avec le suivi des cubes de Statistique Canada et les index régionaux.",
+      "key_questions_en": [
+        "How have the Bank of Canada policy rate, USD/CAD FX, and 2Y/5Y/10Y yields moved over the last 90 days?",
+        "Which Statistics Canada data cubes were updated on the latest release date?",
+        "Where are broadband availability and provincial statistical releases published?"
+      ],
+      "key_questions_fr": [
+        "Comment ont évolué le taux directeur, le change USD/CAD et les rendements 2/5/10 ans ?",
+        "Quels cubes de Statistique Canada ont été mis à jour récemment ?",
+        "Où sont publiées les données sur la large bande et les statistiques provinciales ?"
+      ],
+      "exclusions_en": "Restricted microdata inside Statistics Canada Research Data Centres is excluded; only open aggregate releases are mirrored.",
+      "exclusions_fr": "Les microdonnées restreintes des CDR de Statistique Canada sont exclues ; seules les données agrégées ouvertes sont copiées.",
       "tiers": ["federal", "provincial", "territorial", "municipal"]
     },
     {
@@ -58,8 +128,22 @@
       "name_fr": "Données ouvertes régionales et municipales",
       "short_en": "Regional & Municipal",
       "short_fr": "Régional et municipal",
-      "summary_en": "Federated municipal and regional open-data catalogs across Canada's major cities including Toronto, Montréal, Vancouver, Calgary, Edmonton, Ottawa, Winnipeg, and Halifax.",
-      "summary_fr": "Catalogues fédérés de données ouvertes municipales et régionales incluant Toronto, Montréal, Vancouver, Calgary, Edmonton, Ottawa, Winnipeg et Halifax.",
+      "summary_en": "Federated municipal open-data catalogs across 8 major Canadian cities: Toronto, Montréal, Vancouver, Calgary, Edmonton, Ottawa, Winnipeg, and Halifax.",
+      "summary_fr": "Catalogues fédérés de données ouvertes municipales couvrant 8 grandes villes canadiennes : Toronto, Montréal, Vancouver, Calgary, Edmonton, Ottawa, Winnipeg et Halifax.",
+      "guide_en": "Discover civic datasets covering permits, transit, zoning, 311 requests, libraries, and municipal budgets across Canada's largest cities via standardized CKAN, Socrata, OpenDataSoft, and DCAT-US indexes.",
+      "guide_fr": "Découvrez les données civiques (permis, transport, zonage, 311, budgets) des plus grandes villes canadiennes grâce aux index standardisés CKAN, Socrata, OpenDataSoft et DCAT-US.",
+      "key_questions_en": [
+        "Which API protocol (CKAN, Socrata, OpenDataSoft, ArcGIS Hub) does each major city use?",
+        "What open licence governs redistribution for Toronto, Montréal, Vancouver, Calgary, Edmonton, Ottawa, Winnipeg, and Halifax?",
+        "Which civic datasets were most recently refreshed across municipal portals?"
+      ],
+      "key_questions_fr": [
+        "Quel protocole API (CKAN, Socrata, OpenDataSoft, ArcGIS Hub) chaque grande ville utilise-t-elle ?",
+        "Quelle licence ouverte régit les données de Toronto, Montréal, Vancouver, Calgary, Edmonton, Ottawa, Winnipeg et Halifax ?",
+        "Quels jeux civiques ont été mis à jour le plus récemment ?"
+      ],
+      "exclusions_en": "Multi-gigabyte municipal LiDAR/orthophoto rasters remain link-only on the official municipal portals to stay inside the Cloudflare Free R2 ceiling.",
+      "exclusions_fr": "Les fichiers matriciels LiDAR/orthophotos de plusieurs gigaoctets demeurent en lien externe vers les portails municipaux.",
       "tiers": ["regional", "municipal"]
     }
   ]

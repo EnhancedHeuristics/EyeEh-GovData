@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Federal (CA) plus all 13 Canadian provinces and territories with tile-cartogram grid positions.",
+  "description": "Federal (CA) plus all 13 Canadian provinces and territories with tile-cartogram coordinates and official civic/open-data profiles.",
   "jurisdictions": [
     {
       "code": "CA",
@@ -10,7 +10,19 @@
       "name_fr": "Canada (Fédéral)",
       "cartogram_row": 1,
       "cartogram_col": 1,
-      "primary_portal_id": "ca-open-canada"
+      "primary_portal_id": "ca-open-canada",
+      "license_id": "OGL-Canada-2.0",
+      "foi_statute_en": "Access to Information Act & Privacy Act",
+      "foi_statute_fr": "Loi sur l'accès à l'information et Loi sur la protection des renseignements personnels",
+      "legislature_en": "Parliament of Canada",
+      "legislature_fr": "Parlement du Canada",
+      "legislature_url": "https://www.parl.ca/",
+      "laws_url": "https://laws-lois.justice.gc.ca/eng/",
+      "stats_agency_en": "Statistics Canada",
+      "stats_agency_fr": "Statistique Canada",
+      "stats_url": "https://www.statcan.gc.ca/en/start",
+      "overview_en": "Federal open data spans proactive disclosures, corporate/charity registries, consolidated statutes, economic indicators, and national safety recalls.",
+      "overview_fr": "Les données ouvertes fédérales couvrent la divulgation proactive, les registres d'entreprises et d'organismes, les lois codifiées, les indicateurs économiques et les rappels."
     },
     {
       "code": "YT",
@@ -20,7 +32,19 @@
       "name_fr": "Yukon",
       "cartogram_row": 1,
       "cartogram_col": 2,
-      "primary_portal_id": "yt-open-gov"
+      "primary_portal_id": "yt-open-gov",
+      "license_id": "OGL-Yukon-1.0",
+      "foi_statute_en": "Access to Information and Protection of Privacy Act (ATIPPA)",
+      "foi_statute_fr": "Loi sur l'accès à l'information et la protection de la vie privée",
+      "legislature_en": "Yukon Legislative Assembly",
+      "legislature_fr": "Assemblée législative du Yukon",
+      "legislature_url": "https://yukonassembly.ca/",
+      "laws_url": "https://laws.yukon.ca/",
+      "stats_agency_en": "Yukon Bureau of Statistics",
+      "stats_agency_fr": "Bureau de la statistique du Yukon",
+      "stats_url": "https://yukon.ca/en/statistics-and-data",
+      "overview_en": "Yukon publishes territorial datasets across natural resources, climate, highways, and community demographics, supplemented by federal Open Canada releases.",
+      "overview_fr": "Le Yukon publie des données territoriales sur les ressources naturelles, le climat, les routes et la démographie, complétées par Gouvernement ouvert Canada."
     },
     {
       "code": "NT",
@@ -30,7 +54,19 @@
       "name_fr": "Territoires du Nord-Ouest",
       "cartogram_row": 1,
       "cartogram_col": 3,
-      "primary_portal_id": "nt-geomatics"
+      "primary_portal_id": "nt-geomatics",
+      "license_id": "OGL-NWT-1.0",
+      "foi_statute_en": "Access to Information and Protection of Privacy Act (ATIPPA)",
+      "foi_statute_fr": "Loi sur l'accès à l'information et la protection de la vie privée",
+      "legislature_en": "Legislative Assembly of the Northwest Territories",
+      "legislature_fr": "Assemblée législative des Territoires du Nord-Ouest",
+      "legislature_url": "https://www.ntassembly.ca/",
+      "laws_url": "https://www.justice.gov.nt.ca/en/legislation/",
+      "stats_agency_en": "NWT Bureau of Statistics",
+      "stats_agency_fr": "Bureau de la statistique des TNO",
+      "stats_url": "https://www.statsnwt.ca/",
+      "overview_en": "Northwest Territories focuses on northern geospatial mapping, wildlife/permafrost monitoring, infrastructure, and territorial community statistics.",
+      "overview_fr": "Les Territoires du Nord-Ouest mettent l'accent sur la géomatique nordique, le suivi environnemental, les infrastructures et les statistiques communautaires."
     },
     {
       "code": "NU",
@@ -40,7 +76,19 @@
       "name_fr": "Nunavut",
       "cartogram_row": 1,
       "cartogram_col": 4,
-      "primary_portal_id": "nu-stats"
+      "primary_portal_id": "nu-stats",
+      "license_id": "OGL-Nunavut-1.0",
+      "foi_statute_en": "Access to Information and Protection of Privacy Act (ATIPPA)",
+      "foi_statute_fr": "Loi sur l'accès à l'information et la protection de la vie privée",
+      "legislature_en": "Legislative Assembly of Nunavut",
+      "legislature_fr": "Assemblée législative du Nunavut",
+      "legislature_url": "https://assembly.nu.ca/",
+      "laws_url": "https://www.nunavutlegislation.ca/",
+      "stats_agency_en": "Nunavut Bureau of Statistics",
+      "stats_agency_fr": "Bureau de la statistique du Nunavut",
+      "stats_url": "https://www.gov.nu.ca/en/stats",
+      "overview_en": "Nunavut publishes key population, housing, and economic tables via the Nunavut Bureau of Statistics alongside Arctic datasets on Open Canada.",
+      "overview_fr": "Le Nunavut diffuse des tableaux clés sur la population, le logement et l'économie ainsi que des ensembles de données arctiques sur Gouvernement ouvert."
     },
     {
       "code": "BC",
@@ -50,7 +98,19 @@
       "name_fr": "Colombie-Britannique",
       "cartogram_row": 2,
       "cartogram_col": 1,
-      "primary_portal_id": "bc-data-catalogue"
+      "primary_portal_id": "bc-data-catalogue",
+      "license_id": "OGL-BC-2.0",
+      "foi_statute_en": "Freedom of Information and Protection of Privacy Act (FIPPA)",
+      "foi_statute_fr": "Freedom of Information and Protection of Privacy Act (FIPPA — CB)",
+      "legislature_en": "Legislative Assembly of British Columbia",
+      "legislature_fr": "Assemblée législative de la Colombie-Britannique",
+      "legislature_url": "https://www.leg.bc.ca/",
+      "laws_url": "https://www.bclaws.gov.bc.ca/",
+      "stats_agency_en": "BC Stats",
+      "stats_agency_fr": "BC Stats",
+      "stats_url": "https://www2.gov.bc.ca/gov/content/data/statistics",
+      "overview_en": "BC maintains one of Canada's richest CKAN open-data catalogues plus OrgBook BC for verified organization credentials and municipal portals like Vancouver.",
+      "overview_fr": "La Colombie-Britannique propose un vaste catalogue CKAN, OrgBook BC pour la vérification d'organisations et des portails municipaux dont Vancouver."
     },
     {
       "code": "AB",
@@ -60,7 +120,19 @@
       "name_fr": "Alberta",
       "cartogram_row": 2,
       "cartogram_col": 2,
-      "primary_portal_id": "ab-open-gov"
+      "primary_portal_id": "ab-open-gov",
+      "license_id": "OGL-Alberta-2.1",
+      "foi_statute_en": "Access to Information Act & Protection of Privacy Act (AB)",
+      "foi_statute_fr": "Lois albertaines sur l'accès à l'information et la protection de la vie privée",
+      "legislature_en": "Legislative Assembly of Alberta",
+      "legislature_fr": "Assemblée législative de l'Alberta",
+      "legislature_url": "https://www.assembly.ab.ca/",
+      "laws_url": "https://kings-printer.alberta.ca/",
+      "stats_agency_en": "Alberta Office of Statistics and Information",
+      "stats_agency_fr": "Bureau des statistiques et de l'information de l'Alberta",
+      "stats_url": "https://economicdashboard.alberta.ca/",
+      "overview_en": "Alberta publishes grants, budgets, energy/environment, and health datasets via Open Alberta, complemented by Socrata portals in Calgary and Edmonton.",
+      "overview_fr": "L'Alberta publie des subventions, budgets et données de santé/environnement via Open Alberta, complétés par les portails de Calgary et d'Edmonton."
     },
     {
       "code": "SK",
@@ -70,7 +142,19 @@
       "name_fr": "Saskatchewan",
       "cartogram_row": 2,
       "cartogram_col": 3,
-      "primary_portal_id": "sk-geohub"
+      "primary_portal_id": "sk-geohub",
+      "license_id": "OGL-Saskatchewan-1.0",
+      "foi_statute_en": "Freedom of Information and Protection of Privacy Act (FOIP)",
+      "foi_statute_fr": "Freedom of Information and Protection of Privacy Act (SK)",
+      "legislature_en": "Legislative Assembly of Saskatchewan",
+      "legislature_fr": "Assemblée législative de la Saskatchewan",
+      "legislature_url": "https://www.legassembly.sk.ca/",
+      "laws_url": "https://publications.saskatchewan.ca/",
+      "stats_agency_en": "Saskatchewan Bureau of Statistics",
+      "stats_agency_fr": "Bureau de la statistique de la Saskatchewan",
+      "stats_url": "https://www.saskatchewan.ca/government/government-data/bureau-of-statistics",
+      "overview_en": "Saskatchewan exposes provincial geospatial, agriculture, energy, and public-infrastructure catalogs via ArcGIS Hub DCAT feeds.",
+      "overview_fr": "La Saskatchewan expose ses catalogues géospatiaux, agricoles, énergétiques et d'infrastructures via des flux DCAT ArcGIS Hub."
     },
     {
       "code": "MB",
@@ -80,7 +164,19 @@
       "name_fr": "Manitoba",
       "cartogram_row": 2,
       "cartogram_col": 4,
-      "primary_portal_id": "mb-geoportal"
+      "primary_portal_id": "mb-geoportal",
+      "license_id": "OGL-Manitoba-1.0",
+      "foi_statute_en": "Freedom of Information and Protection of Privacy Act (FIPPA)",
+      "foi_statute_fr": "Loi sur l'accès à l'information et la protection de la vie privée (MB)",
+      "legislature_en": "Legislative Assembly of Manitoba",
+      "legislature_fr": "Assemblée législative du Manitoba",
+      "legislature_url": "https://www.gov.mb.ca/legislature/",
+      "laws_url": "https://web2.gov.mb.ca/laws/",
+      "stats_agency_en": "Manitoba Bureau of Statistics",
+      "stats_agency_fr": "Bureau des statistiques du Manitoba",
+      "stats_url": "https://www.gov.mb.ca/mbs/",
+      "overview_en": "Manitoba shares provincial land, water, and environmental datasets through the Manitoba Geoportal alongside Winnipeg's Socrata open-data portal.",
+      "overview_fr": "Le Manitoba diffuse des données foncières, hydriques et environnementales via son géoportail, en complément du portail Socrata de Winnipeg."
     },
     {
       "code": "ON",
@@ -90,7 +186,19 @@
       "name_fr": "Ontario",
       "cartogram_row": 2,
       "cartogram_col": 5,
-      "primary_portal_id": "on-data-catalogue"
+      "primary_portal_id": "on-data-catalogue",
+      "license_id": "OGL-Ontario-1.0",
+      "foi_statute_en": "Freedom of Information and Protection of Privacy Act (FIPPA)",
+      "foi_statute_fr": "Loi sur l'accès à l'information et la protection de la vie privée (ON)",
+      "legislature_en": "Legislative Assembly of Ontario",
+      "legislature_fr": "Assemblée législative de l'Ontario",
+      "legislature_url": "https://www.ola.org/",
+      "laws_url": "https://www.ontario.ca/laws",
+      "stats_agency_en": "Ontario Ministry of Finance — Economic & Fiscal Reports",
+      "stats_agency_fr": "Ministère des Finances de l'Ontario — Rapports économiques",
+      "stats_url": "https://www.ontario.ca/page/ontario-economic-accounts",
+      "overview_en": "Ontario operates a bilingual CKAN catalogue covering public-sector compensation, transfer payments, health, and environment, plus major cities Toronto and Ottawa.",
+      "overview_fr": "L'Ontario exploite un catalogue CKAN bilingue couvrant les rémunérations publiques, paiements de transfert, santé et environnement, ainsi que Toronto et Ottawa."
     },
     {
       "code": "QC",
@@ -100,7 +208,19 @@
       "name_fr": "Québec",
       "cartogram_row": 2,
       "cartogram_col": 6,
-      "primary_portal_id": "qc-donnees-quebec"
+      "primary_portal_id": "qc-donnees-quebec",
+      "license_id": "CC-BY-4.0",
+      "foi_statute_en": "Act respecting Access to documents held by public bodies (Law 25)",
+      "foi_statute_fr": "Loi sur l'accès aux documents des organismes publics (Loi 25)",
+      "legislature_en": "National Assembly of Québec",
+      "legislature_fr": "Assemblée nationale du Québec",
+      "legislature_url": "https://www.assnat.qc.ca/",
+      "laws_url": "https://www.legisquebec.gouv.qc.ca/",
+      "stats_agency_en": "Institut de la statistique du Québec (ISQ)",
+      "stats_agency_fr": "Institut de la statistique du Québec (ISQ)",
+      "stats_url": "https://statistique.quebec.ca/",
+      "overview_en": "Données Québec unifies provincial and municipal open data (including Ville de Montréal, SEAO public contracts, and AMP RENA) under CC BY 4.0.",
+      "overview_fr": "Données Québec regroupe les données ouvertes provinciales et municipales (dont la Ville de Montréal, les contrats SEAO et le RENA) sous licence CC BY 4.0."
     },
     {
       "code": "NB",
@@ -110,17 +230,19 @@
       "name_fr": "Nouveau-Brunswick",
       "cartogram_row": 3,
       "cartogram_col": 6,
-      "primary_portal_id": "nb-geonb"
-    },
-    {
-      "code": "NS",
-      "slug": "ns",
-      "tier": "provincial",
-      "name_en": "Nova Scotia",
-      "name_fr": "Nouvelle-Écosse",
-      "cartogram_row": 3,
-      "cartogram_col": 7,
-      "primary_portal_id": "ns-open-data"
+      "primary_portal_id": "nb-geonb",
+      "license_id": "OGL-NB-1.0",
+      "foi_statute_en": "Right to Information and Protection of Privacy Act (RTIPPA)",
+      "foi_statute_fr": "Loi sur le droit à l'information et la protection de la vie privée",
+      "legislature_en": "Legislative Assembly of New Brunswick",
+      "legislature_fr": "Assemblée législative du Nouveau-Brunswick",
+      "legislature_url": "https://www.legnb.ca/",
+      "laws_url": "https://laws.gnb.ca/",
+      "stats_agency_en": "New Brunswick Statistics Agency",
+      "stats_agency_fr": "Agence statistique du Nouveau-Brunswick",
+      "stats_url": "https://www2.gnb.ca/content/gnb/en/departments/finance/promo/economic_indicators.html",
+      "overview_en": "New Brunswick provides bilingual GeoNB geospatial datasets alongside provincial/federal records indexed via Open Canada.",
+      "overview_fr": "Le Nouveau-Brunswick offre des jeux géospatiaux bilingues GéoNB ainsi que des ensembles provinciaux et fédéraux indexés via Gouvernement ouvert."
     },
     {
       "code": "PE",
@@ -130,7 +252,41 @@
       "name_fr": "Île-du-Prince-Édouard",
       "cartogram_row": 2,
       "cartogram_col": 7,
-      "primary_portal_id": "pe-open-data"
+      "primary_portal_id": "pe-open-data",
+      "license_id": "OGL-PEI-1.0",
+      "foi_statute_en": "Freedom of Information and Protection of Privacy Act (FOIPP)",
+      "foi_statute_fr": "Freedom of Information and Protection of Privacy Act (ÎPÉ)",
+      "legislature_en": "Legislative Assembly of Prince Edward Island",
+      "legislature_fr": "Assemblée législative de l'Île-du-Prince-Édouard",
+      "legislature_url": "https://www.assembly.pe.ca/",
+      "laws_url": "https://www.princeedwardisland.ca/en/legislation/all/all/a",
+      "stats_agency_en": "PEI Statistics Bureau",
+      "stats_agency_fr": "Bureau de la statistique de l'ÎPÉ",
+      "stats_url": "https://www.princeedwardisland.ca/en/topic/statistics",
+      "overview_en": "Prince Edward Island publishes provincial economic, health, and environmental open data alongside federal datasets indexed via Open Canada.",
+      "overview_fr": "L'Île-du-Prince-Édouard publie des données ouvertes économiques, sanitaires et environnementales complétées par Gouvernement ouvert Canada."
+    },
+    {
+      "code": "NS",
+      "slug": "ns",
+      "tier": "provincial",
+      "name_en": "Nova Scotia",
+      "name_fr": "Nouvelle-Écosse",
+      "cartogram_row": 3,
+      "cartogram_col": 7,
+      "primary_portal_id": "ns-open-data",
+      "license_id": "OGL-NS-1.0",
+      "foi_statute_en": "Freedom of Information and Protection of Privacy Act (FOIPOP)",
+      "foi_statute_fr": "Freedom of Information and Protection of Privacy Act (N.-É.)",
+      "legislature_en": "Nova Scotia House of Assembly",
+      "legislature_fr": "Assemblée législative de la Nouvelle-Écosse",
+      "legislature_url": "https://nslegislature.ca/",
+      "laws_url": "https://nslegislature.ca/legc/",
+      "stats_agency_en": "Nova Scotia Economics and Statistics Division",
+      "stats_agency_fr": "Division de l'économie et des statistiques de la N.-É.",
+      "stats_url": "https://novascotia.ca/finance/statistics/",
+      "overview_en": "Nova Scotia runs a modern Socrata Open Data portal spanning provincial finances, population, and infrastructure alongside Halifax's ArcGIS Hub catalogue.",
+      "overview_fr": "La Nouvelle-Écosse exploite un portail Socrata couvrant les finances, la population et les infrastructures, complété par le catalogue ArcGIS Hub d'Halifax."
     },
     {
       "code": "NL",
@@ -140,7 +296,19 @@
       "name_fr": "Terre-Neuve-et-Labrador",
       "cartogram_row": 1,
       "cartogram_col": 7,
-      "primary_portal_id": "nl-open-data"
+      "primary_portal_id": "nl-open-data",
+      "license_id": "OGL-NL-1.0",
+      "foi_statute_en": "Access to Information and Protection of Privacy Act (ATIPPA, 2015)",
+      "foi_statute_fr": "Access to Information and Protection of Privacy Act (TNL)",
+      "legislature_en": "House of Assembly of Newfoundland and Labrador",
+      "legislature_fr": "Chambre d'assemblée de Terre-Neuve-et-Labrador",
+      "legislature_url": "https://www.assembly.nl.ca/",
+      "laws_url": "https://www.assembly.nl.ca/legislation/",
+      "stats_agency_en": "NL Statistics Agency",
+      "stats_agency_fr": "Agence statistique de TNL",
+      "stats_url": "https://www.stats.gov.nl.ca/",
+      "overview_en": "Newfoundland and Labrador shares provincial fisheries, energy, health, and economic releases paired with federal Open Canada metadata.",
+      "overview_fr": "Terre-Neuve-et-Labrador diffuse des données sur les pêches, l'énergie, la santé et l'économie, associées aux métadonnées de Gouvernement ouvert."
     }
   ]
 }

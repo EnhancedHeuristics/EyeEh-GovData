@@ -6,7 +6,7 @@
     "domains": 6,
     "jurisdictions": 14,
     "portals": 27,
-    "datasets": 18,
+    "datasets": 42,
     "licenses": 25
   },
   "domains": [
@@ -18,6 +18,20 @@
       "short_fr": "Dépenses et contrats",
       "summary_en": "Federal proactive disclosure contracts, grants and contributions, public accounts, provincial transfer payments, salary disclosures, and municipal procurement awards.",
       "summary_fr": "Contrats fédéraux publiés de façon proactive, subventions et contributions, comptes publics, paiements de transfert provinciaux, rémunérations et appels d'offres municipaux.",
+      "guide_en": "Track where public funds flow across federal departments and provincial ministries using normalized proactive-disclosure indexes, grant catalogues, and public-sector compensation releases.",
+      "guide_fr": "Suivez les fonds publics fédéraux et provinciaux à l'aide des index normalisés de divulgation proactive, catalogues de subventions et publications salariales du secteur public.",
+      "key_questions_en": [
+        "Which federal departments publish the most contract and grant releases?",
+        "How do BC, Alberta, Ontario, and Québec structure open public-spending disclosures?",
+        "Where are the official SEAO, Open Canada, and Ontario Sunshine List source portals?"
+      ],
+      "key_questions_fr": [
+        "Quels ministères fédéraux publient le plus de contrats et de subventions ?",
+        "Comment la CB, l'Alberta, l'Ontario et le Québec publient-ils leurs dépenses publiques ?",
+        "Où trouver les portails officiels SEAO, Gouvernement ouvert et divulgation salariale de l'Ontario ?"
+      ],
+      "exclusions_en": "Personal home addresses, redacted procurement security clauses, and non-public bid submissions are never mirrored.",
+      "exclusions_fr": "Les adresses personnelles, clauses de sécurité caviardées et soumissions confidentielles ne sont jamais copiées.",
       "tiers": [
         "federal",
         "provincial",
@@ -33,6 +47,20 @@
       "short_fr": "Registres",
       "summary_en": "Open corporate registries (CBCA), CRA registered charities, OSFI federally regulated institutions, Bank of Canada RPAA payment providers, BC OrgBook, and Québec AMP RENA.",
       "summary_fr": "Registres corporatifs ouverts (LCSA), organismes de bienfaisance de l'ARC, institutions sous réglementation fédérale (BSIF), fournisseurs de paiement (LPAP), OrgBook CB et RENA du Québec.",
+      "guide_en": "Cross-check Canadian regulated entities across open federal rosters (OSFI banks/insurers, Bank of Canada RPAA payment service providers, CRA charities, CBCA corporations) and provincial verification registries (BC OrgBook, Québec AMP RENA).",
+      "guide_fr": "Vérifiez les entités canadiennes réglementées parmi les listes fédérales ouvertes (BSIF, LPAP de la Banque du Canada, organismes de l'ARC, LCSA) et les registres provinciaux (OrgBook CB, RENA du Québec).",
+      "key_questions_en": [
+        "Is a financial institution federally regulated by OSFI or registered under the Bank of Canada RPAA?",
+        "Which organizations appear on Québec's AMP RENA ineligible contractor register?",
+        "How can you verify a BC organization's active credential in OrgBook BC?"
+      ],
+      "key_questions_fr": [
+        "Une institution financière est-elle réglementée par le BSIF ou inscrite à la LPAP ?",
+        "Quelles entreprises figurent au registre RENA de l'AMP du Québec ?",
+        "Comment vérifier le statut actif d'une organisation dans OrgBook BC ?"
+      ],
+      "exclusions_en": "Paid corporate profile reports (e.g., fee-based provincial registry extracts) and director residential addresses are strictly excluded.",
+      "exclusions_fr": "Les rapports corporatifs payants et les adresses résidentielles des administrateurs sont strictement exclus.",
       "tiers": [
         "federal",
         "provincial",
@@ -46,8 +74,22 @@
       "name_fr": "Législation, Parlement et gazettes officielles",
       "short_en": "Legislation & Bills",
       "short_fr": "Lois et projets de loi",
-      "summary_en": "Parliament of Canada LEGISinfo bills and votes, Justice Laws consolidated XML indexes, Canada Gazette metadata, and provincial legislative trackers.",
-      "summary_fr": "Projets de loi et votes LEGISinfo du Parlement du Canada, index XML des lois fédérales, métadonnées de la Gazette du Canada et suivis législatifs provinciaux.",
+      "summary_en": "Parliament of Canada LEGISinfo bills and votes, Justice Laws consolidated statute indexes, Canada Gazette metadata, and Elections Canada open releases.",
+      "summary_fr": "Projets de loi et votes LEGISinfo du Parlement du Canada, index des lois codifiées, métadonnées de la Gazette du Canada et données d'Élections Canada.",
+      "guide_en": "Follow active federal legislation through House of Commons and Senate stages, discover consolidated statute indexes reproduced under SI/97-5, and explore official regulatory publication feeds.",
+      "guide_fr": "Suivez les projets de loi fédéraux à travers les étapes parlementaires, découvrez les index des lois codifiées (TR/97-5) et parcourez les publications réglementaires officielles.",
+      "key_questions_en": [
+        "Which federal bills are currently active in Parliament and at what legislative stage?",
+        "Which official statutes and regulations datasets cover consolidated federal law?",
+        "Where are Elections Canada and Canada Gazette open datasets hosted?"
+      ],
+      "key_questions_fr": [
+        "Quels projets de loi fédéraux sont actifs au Parlement et à quelle étape ?",
+        "Quels jeux de données couvrent les lois et règlements fédéraux codifiés ?",
+        "Où sont hébergées les données ouvertes d'Élections Canada et de la Gazette du Canada ?"
+      ],
+      "exclusions_en": "Full-text CanLII court decisions are never scraped or mirrored (respecting CanLII ToS); only official open-data/SI/97-5 sources are mirrored.",
+      "exclusions_fr": "Le texte intégral des décisions sur CanLII n'est jamais aspiré ni copié (conformité aux conditions CanLII).",
       "tiers": [
         "federal",
         "provincial",
@@ -61,8 +103,22 @@
       "name_fr": "Santé, rappels de sécurité et environnement",
       "short_en": "Health & Environment",
       "short_fr": "Santé et environnement",
-      "summary_en": "Health Canada and CFIA recalls, Drug Product Database extracts, Transport Canada vehicle safety recalls, ECCC pollutant inventories, water advisories, and local food inspections.",
-      "summary_fr": "Rappels de Santé Canada et de l'ACIA, base de données sur les produits pharmaceutiques, rappels de véhicules de Transports Canada, inventaire des polluants (INRP) et inspections alimentaires.",
+      "summary_en": "Health Canada and CFIA recalls, Transport Canada vehicle safety recalls, ECCC pollutant inventories, provincial health/environment catalogues, and Toronto DineSafe.",
+      "summary_fr": "Rappels de Santé Canada et de l'ACIA, rappels de véhicules de Transports Canada, inventaire des polluants (INRP), catalogues provinciaux et DineSafe Toronto.",
+      "guide_en": "Monitor public safety advisories, food and consumer product recalls, vehicle safety datasets, industrial pollutant releases (NPRI), and municipal food-safety inspection indexes.",
+      "guide_fr": "Surveillez les avis de sécurité publique, rappels alimentaires et de produits, rappels automobiles, rejets de polluants (INRP) et inspections alimentaires municipales.",
+      "key_questions_en": [
+        "What are the most recent federal food, health product, and consumer safety recalls?",
+        "Which ECCC NPRI and provincial environmental datasets cover air, water, and emissions?",
+        "Where can you download Toronto DineSafe raw inspection records?"
+      ],
+      "key_questions_fr": [
+        "Quels sont les plus récents rappels fédéraux d'aliments et de produits de santé ?",
+        "Quels jeux INRP et provinciaux couvrent l'air, l'eau et les émissions ?",
+        "Où télécharger les données brutes d'inspection alimentaire DineSafe de Toronto ?"
+      ],
+      "exclusions_en": "Individual patient records, personal health information, and unverified tips are never mirrored.",
+      "exclusions_fr": "Les dossiers médicaux individuels et signalements non vérifiés ne sont jamais copiés.",
       "tiers": [
         "federal",
         "provincial",
@@ -76,8 +132,22 @@
       "name_fr": "Statistiques, démographie et économie",
       "short_en": "Economy & Stats",
       "short_fr": "Économie et stats",
-      "summary_en": "Statistics Canada WDS indicator cubes (CPI, labour force, population, GDP), Bank of Canada Valet rates and FX series, housing data, and provincial statistical bureaus.",
-      "summary_fr": "Indicateurs de Statistique Canada (IPC, population active, population, PIB), séries de taux et change Valet de la Banque du Canada, habitation et instituts statistiques provinciaux.",
+      "summary_en": "Statistics Canada WDS changed cubes, Bank of Canada Valet rates, FX & bond yields, National Broadband Data, and provincial/territorial statistical catalogues.",
+      "summary_fr": "Cubes modifiés de Statistique Canada, taux, change et rendements obligataires Valet de la Banque du Canada, données large bande et statistiques provinciales.",
+      "guide_en": "Plot Bank of Canada policy rates, USD/CAD exchange rates, and 2Y/5Y/10Y Government of Canada bond yields directly in the browser, alongside Statistics Canada release tracking and regional open-data indexes.",
+      "guide_fr": "Visualisez le taux directeur, le taux de change USD/CAD et les rendements obligataires 2, 5 et 10 ans du Canada, avec le suivi des cubes de Statistique Canada et les index régionaux.",
+      "key_questions_en": [
+        "How have the Bank of Canada policy rate, USD/CAD FX, and 2Y/5Y/10Y yields moved over the last 90 days?",
+        "Which Statistics Canada data cubes were updated on the latest release date?",
+        "Where are broadband availability and provincial statistical releases published?"
+      ],
+      "key_questions_fr": [
+        "Comment ont évolué le taux directeur, le change USD/CAD et les rendements 2/5/10 ans ?",
+        "Quels cubes de Statistique Canada ont été mis à jour récemment ?",
+        "Où sont publiées les données sur la large bande et les statistiques provinciales ?"
+      ],
+      "exclusions_en": "Restricted microdata inside Statistics Canada Research Data Centres is excluded; only open aggregate releases are mirrored.",
+      "exclusions_fr": "Les microdonnées restreintes des CDR de Statistique Canada sont exclues ; seules les données agrégées ouvertes sont copiées.",
       "tiers": [
         "federal",
         "provincial",
@@ -91,8 +161,22 @@
       "name_fr": "Données ouvertes régionales et municipales",
       "short_en": "Regional & Municipal",
       "short_fr": "Régional et municipal",
-      "summary_en": "Federated municipal and regional open-data catalogs across Canada's major cities including Toronto, Montréal, Vancouver, Calgary, Edmonton, Ottawa, Winnipeg, and Halifax.",
-      "summary_fr": "Catalogues fédérés de données ouvertes municipales et régionales incluant Toronto, Montréal, Vancouver, Calgary, Edmonton, Ottawa, Winnipeg et Halifax.",
+      "summary_en": "Federated municipal open-data catalogs across 8 major Canadian cities: Toronto, Montréal, Vancouver, Calgary, Edmonton, Ottawa, Winnipeg, and Halifax.",
+      "summary_fr": "Catalogues fédérés de données ouvertes municipales couvrant 8 grandes villes canadiennes : Toronto, Montréal, Vancouver, Calgary, Edmonton, Ottawa, Winnipeg et Halifax.",
+      "guide_en": "Discover civic datasets covering permits, transit, zoning, 311 requests, libraries, and municipal budgets across Canada's largest cities via standardized CKAN, Socrata, OpenDataSoft, and DCAT-US indexes.",
+      "guide_fr": "Découvrez les données civiques (permis, transport, zonage, 311, budgets) des plus grandes villes canadiennes grâce aux index standardisés CKAN, Socrata, OpenDataSoft et DCAT-US.",
+      "key_questions_en": [
+        "Which API protocol (CKAN, Socrata, OpenDataSoft, ArcGIS Hub) does each major city use?",
+        "What open licence governs redistribution for Toronto, Montréal, Vancouver, Calgary, Edmonton, Ottawa, Winnipeg, and Halifax?",
+        "Which civic datasets were most recently refreshed across municipal portals?"
+      ],
+      "key_questions_fr": [
+        "Quel protocole API (CKAN, Socrata, OpenDataSoft, ArcGIS Hub) chaque grande ville utilise-t-elle ?",
+        "Quelle licence ouverte régit les données de Toronto, Montréal, Vancouver, Calgary, Edmonton, Ottawa, Winnipeg et Halifax ?",
+        "Quels jeux civiques ont été mis à jour le plus récemment ?"
+      ],
+      "exclusions_en": "Multi-gigabyte municipal LiDAR/orthophoto rasters remain link-only on the official municipal portals to stay inside the Cloudflare Free R2 ceiling.",
+      "exclusions_fr": "Les fichiers matriciels LiDAR/orthophotos de plusieurs gigaoctets demeurent en lien externe vers les portails municipaux.",
       "tiers": [
         "regional",
         "municipal"
@@ -108,7 +192,19 @@
       "name_fr": "Canada (Fédéral)",
       "cartogram_row": 1,
       "cartogram_col": 1,
-      "primary_portal_id": "ca-open-canada"
+      "primary_portal_id": "ca-open-canada",
+      "license_id": "OGL-Canada-2.0",
+      "foi_statute_en": "Access to Information Act & Privacy Act",
+      "foi_statute_fr": "Loi sur l'accès à l'information et Loi sur la protection des renseignements personnels",
+      "legislature_en": "Parliament of Canada",
+      "legislature_fr": "Parlement du Canada",
+      "legislature_url": "https://www.parl.ca/",
+      "laws_url": "https://laws-lois.justice.gc.ca/eng/",
+      "stats_agency_en": "Statistics Canada",
+      "stats_agency_fr": "Statistique Canada",
+      "stats_url": "https://www.statcan.gc.ca/en/start",
+      "overview_en": "Federal open data spans proactive disclosures, corporate/charity registries, consolidated statutes, economic indicators, and national safety recalls.",
+      "overview_fr": "Les données ouvertes fédérales couvrent la divulgation proactive, les registres d'entreprises et d'organismes, les lois codifiées, les indicateurs économiques et les rappels."
     },
     {
       "code": "YT",
@@ -118,7 +214,19 @@
       "name_fr": "Yukon",
       "cartogram_row": 1,
       "cartogram_col": 2,
-      "primary_portal_id": "yt-open-gov"
+      "primary_portal_id": "yt-open-gov",
+      "license_id": "OGL-Yukon-1.0",
+      "foi_statute_en": "Access to Information and Protection of Privacy Act (ATIPPA)",
+      "foi_statute_fr": "Loi sur l'accès à l'information et la protection de la vie privée",
+      "legislature_en": "Yukon Legislative Assembly",
+      "legislature_fr": "Assemblée législative du Yukon",
+      "legislature_url": "https://yukonassembly.ca/",
+      "laws_url": "https://laws.yukon.ca/",
+      "stats_agency_en": "Yukon Bureau of Statistics",
+      "stats_agency_fr": "Bureau de la statistique du Yukon",
+      "stats_url": "https://yukon.ca/en/statistics-and-data",
+      "overview_en": "Yukon publishes territorial datasets across natural resources, climate, highways, and community demographics, supplemented by federal Open Canada releases.",
+      "overview_fr": "Le Yukon publie des données territoriales sur les ressources naturelles, le climat, les routes et la démographie, complétées par Gouvernement ouvert Canada."
     },
     {
       "code": "NT",
@@ -128,7 +236,19 @@
       "name_fr": "Territoires du Nord-Ouest",
       "cartogram_row": 1,
       "cartogram_col": 3,
-      "primary_portal_id": "nt-geomatics"
+      "primary_portal_id": "nt-geomatics",
+      "license_id": "OGL-NWT-1.0",
+      "foi_statute_en": "Access to Information and Protection of Privacy Act (ATIPPA)",
+      "foi_statute_fr": "Loi sur l'accès à l'information et la protection de la vie privée",
+      "legislature_en": "Legislative Assembly of the Northwest Territories",
+      "legislature_fr": "Assemblée législative des Territoires du Nord-Ouest",
+      "legislature_url": "https://www.ntassembly.ca/",
+      "laws_url": "https://www.justice.gov.nt.ca/en/legislation/",
+      "stats_agency_en": "NWT Bureau of Statistics",
+      "stats_agency_fr": "Bureau de la statistique des TNO",
+      "stats_url": "https://www.statsnwt.ca/",
+      "overview_en": "Northwest Territories focuses on northern geospatial mapping, wildlife/permafrost monitoring, infrastructure, and territorial community statistics.",
+      "overview_fr": "Les Territoires du Nord-Ouest mettent l'accent sur la géomatique nordique, le suivi environnemental, les infrastructures et les statistiques communautaires."
     },
     {
       "code": "NU",
@@ -138,7 +258,19 @@
       "name_fr": "Nunavut",
       "cartogram_row": 1,
       "cartogram_col": 4,
-      "primary_portal_id": "nu-stats"
+      "primary_portal_id": "nu-stats",
+      "license_id": "OGL-Nunavut-1.0",
+      "foi_statute_en": "Access to Information and Protection of Privacy Act (ATIPPA)",
+      "foi_statute_fr": "Loi sur l'accès à l'information et la protection de la vie privée",
+      "legislature_en": "Legislative Assembly of Nunavut",
+      "legislature_fr": "Assemblée législative du Nunavut",
+      "legislature_url": "https://assembly.nu.ca/",
+      "laws_url": "https://www.nunavutlegislation.ca/",
+      "stats_agency_en": "Nunavut Bureau of Statistics",
+      "stats_agency_fr": "Bureau de la statistique du Nunavut",
+      "stats_url": "https://www.gov.nu.ca/en/stats",
+      "overview_en": "Nunavut publishes key population, housing, and economic tables via the Nunavut Bureau of Statistics alongside Arctic datasets on Open Canada.",
+      "overview_fr": "Le Nunavut diffuse des tableaux clés sur la population, le logement et l'économie ainsi que des ensembles de données arctiques sur Gouvernement ouvert."
     },
     {
       "code": "BC",
@@ -148,7 +280,19 @@
       "name_fr": "Colombie-Britannique",
       "cartogram_row": 2,
       "cartogram_col": 1,
-      "primary_portal_id": "bc-data-catalogue"
+      "primary_portal_id": "bc-data-catalogue",
+      "license_id": "OGL-BC-2.0",
+      "foi_statute_en": "Freedom of Information and Protection of Privacy Act (FIPPA)",
+      "foi_statute_fr": "Freedom of Information and Protection of Privacy Act (FIPPA — CB)",
+      "legislature_en": "Legislative Assembly of British Columbia",
+      "legislature_fr": "Assemblée législative de la Colombie-Britannique",
+      "legislature_url": "https://www.leg.bc.ca/",
+      "laws_url": "https://www.bclaws.gov.bc.ca/",
+      "stats_agency_en": "BC Stats",
+      "stats_agency_fr": "BC Stats",
+      "stats_url": "https://www2.gov.bc.ca/gov/content/data/statistics",
+      "overview_en": "BC maintains one of Canada's richest CKAN open-data catalogues plus OrgBook BC for verified organization credentials and municipal portals like Vancouver.",
+      "overview_fr": "La Colombie-Britannique propose un vaste catalogue CKAN, OrgBook BC pour la vérification d'organisations et des portails municipaux dont Vancouver."
     },
     {
       "code": "AB",
@@ -158,7 +302,19 @@
       "name_fr": "Alberta",
       "cartogram_row": 2,
       "cartogram_col": 2,
-      "primary_portal_id": "ab-open-gov"
+      "primary_portal_id": "ab-open-gov",
+      "license_id": "OGL-Alberta-2.1",
+      "foi_statute_en": "Access to Information Act & Protection of Privacy Act (AB)",
+      "foi_statute_fr": "Lois albertaines sur l'accès à l'information et la protection de la vie privée",
+      "legislature_en": "Legislative Assembly of Alberta",
+      "legislature_fr": "Assemblée législative de l'Alberta",
+      "legislature_url": "https://www.assembly.ab.ca/",
+      "laws_url": "https://kings-printer.alberta.ca/",
+      "stats_agency_en": "Alberta Office of Statistics and Information",
+      "stats_agency_fr": "Bureau des statistiques et de l'information de l'Alberta",
+      "stats_url": "https://economicdashboard.alberta.ca/",
+      "overview_en": "Alberta publishes grants, budgets, energy/environment, and health datasets via Open Alberta, complemented by Socrata portals in Calgary and Edmonton.",
+      "overview_fr": "L'Alberta publie des subventions, budgets et données de santé/environnement via Open Alberta, complétés par les portails de Calgary et d'Edmonton."
     },
     {
       "code": "SK",
@@ -168,7 +324,19 @@
       "name_fr": "Saskatchewan",
       "cartogram_row": 2,
       "cartogram_col": 3,
-      "primary_portal_id": "sk-geohub"
+      "primary_portal_id": "sk-geohub",
+      "license_id": "OGL-Saskatchewan-1.0",
+      "foi_statute_en": "Freedom of Information and Protection of Privacy Act (FOIP)",
+      "foi_statute_fr": "Freedom of Information and Protection of Privacy Act (SK)",
+      "legislature_en": "Legislative Assembly of Saskatchewan",
+      "legislature_fr": "Assemblée législative de la Saskatchewan",
+      "legislature_url": "https://www.legassembly.sk.ca/",
+      "laws_url": "https://publications.saskatchewan.ca/",
+      "stats_agency_en": "Saskatchewan Bureau of Statistics",
+      "stats_agency_fr": "Bureau de la statistique de la Saskatchewan",
+      "stats_url": "https://www.saskatchewan.ca/government/government-data/bureau-of-statistics",
+      "overview_en": "Saskatchewan exposes provincial geospatial, agriculture, energy, and public-infrastructure catalogs via ArcGIS Hub DCAT feeds.",
+      "overview_fr": "La Saskatchewan expose ses catalogues géospatiaux, agricoles, énergétiques et d'infrastructures via des flux DCAT ArcGIS Hub."
     },
     {
       "code": "MB",
@@ -178,7 +346,19 @@
       "name_fr": "Manitoba",
       "cartogram_row": 2,
       "cartogram_col": 4,
-      "primary_portal_id": "mb-geoportal"
+      "primary_portal_id": "mb-geoportal",
+      "license_id": "OGL-Manitoba-1.0",
+      "foi_statute_en": "Freedom of Information and Protection of Privacy Act (FIPPA)",
+      "foi_statute_fr": "Loi sur l'accès à l'information et la protection de la vie privée (MB)",
+      "legislature_en": "Legislative Assembly of Manitoba",
+      "legislature_fr": "Assemblée législative du Manitoba",
+      "legislature_url": "https://www.gov.mb.ca/legislature/",
+      "laws_url": "https://web2.gov.mb.ca/laws/",
+      "stats_agency_en": "Manitoba Bureau of Statistics",
+      "stats_agency_fr": "Bureau des statistiques du Manitoba",
+      "stats_url": "https://www.gov.mb.ca/mbs/",
+      "overview_en": "Manitoba shares provincial land, water, and environmental datasets through the Manitoba Geoportal alongside Winnipeg's Socrata open-data portal.",
+      "overview_fr": "Le Manitoba diffuse des données foncières, hydriques et environnementales via son géoportail, en complément du portail Socrata de Winnipeg."
     },
     {
       "code": "ON",
@@ -188,7 +368,19 @@
       "name_fr": "Ontario",
       "cartogram_row": 2,
       "cartogram_col": 5,
-      "primary_portal_id": "on-data-catalogue"
+      "primary_portal_id": "on-data-catalogue",
+      "license_id": "OGL-Ontario-1.0",
+      "foi_statute_en": "Freedom of Information and Protection of Privacy Act (FIPPA)",
+      "foi_statute_fr": "Loi sur l'accès à l'information et la protection de la vie privée (ON)",
+      "legislature_en": "Legislative Assembly of Ontario",
+      "legislature_fr": "Assemblée législative de l'Ontario",
+      "legislature_url": "https://www.ola.org/",
+      "laws_url": "https://www.ontario.ca/laws",
+      "stats_agency_en": "Ontario Ministry of Finance — Economic & Fiscal Reports",
+      "stats_agency_fr": "Ministère des Finances de l'Ontario — Rapports économiques",
+      "stats_url": "https://www.ontario.ca/page/ontario-economic-accounts",
+      "overview_en": "Ontario operates a bilingual CKAN catalogue covering public-sector compensation, transfer payments, health, and environment, plus major cities Toronto and Ottawa.",
+      "overview_fr": "L'Ontario exploite un catalogue CKAN bilingue couvrant les rémunérations publiques, paiements de transfert, santé et environnement, ainsi que Toronto et Ottawa."
     },
     {
       "code": "QC",
@@ -198,7 +390,19 @@
       "name_fr": "Québec",
       "cartogram_row": 2,
       "cartogram_col": 6,
-      "primary_portal_id": "qc-donnees-quebec"
+      "primary_portal_id": "qc-donnees-quebec",
+      "license_id": "CC-BY-4.0",
+      "foi_statute_en": "Act respecting Access to documents held by public bodies (Law 25)",
+      "foi_statute_fr": "Loi sur l'accès aux documents des organismes publics (Loi 25)",
+      "legislature_en": "National Assembly of Québec",
+      "legislature_fr": "Assemblée nationale du Québec",
+      "legislature_url": "https://www.assnat.qc.ca/",
+      "laws_url": "https://www.legisquebec.gouv.qc.ca/",
+      "stats_agency_en": "Institut de la statistique du Québec (ISQ)",
+      "stats_agency_fr": "Institut de la statistique du Québec (ISQ)",
+      "stats_url": "https://statistique.quebec.ca/",
+      "overview_en": "Données Québec unifies provincial and municipal open data (including Ville de Montréal, SEAO public contracts, and AMP RENA) under CC BY 4.0.",
+      "overview_fr": "Données Québec regroupe les données ouvertes provinciales et municipales (dont la Ville de Montréal, les contrats SEAO et le RENA) sous licence CC BY 4.0."
     },
     {
       "code": "NB",
@@ -208,17 +412,19 @@
       "name_fr": "Nouveau-Brunswick",
       "cartogram_row": 3,
       "cartogram_col": 6,
-      "primary_portal_id": "nb-geonb"
-    },
-    {
-      "code": "NS",
-      "slug": "ns",
-      "tier": "provincial",
-      "name_en": "Nova Scotia",
-      "name_fr": "Nouvelle-Écosse",
-      "cartogram_row": 3,
-      "cartogram_col": 7,
-      "primary_portal_id": "ns-open-data"
+      "primary_portal_id": "nb-geonb",
+      "license_id": "OGL-NB-1.0",
+      "foi_statute_en": "Right to Information and Protection of Privacy Act (RTIPPA)",
+      "foi_statute_fr": "Loi sur le droit à l'information et la protection de la vie privée",
+      "legislature_en": "Legislative Assembly of New Brunswick",
+      "legislature_fr": "Assemblée législative du Nouveau-Brunswick",
+      "legislature_url": "https://www.legnb.ca/",
+      "laws_url": "https://laws.gnb.ca/",
+      "stats_agency_en": "New Brunswick Statistics Agency",
+      "stats_agency_fr": "Agence statistique du Nouveau-Brunswick",
+      "stats_url": "https://www2.gnb.ca/content/gnb/en/departments/finance/promo/economic_indicators.html",
+      "overview_en": "New Brunswick provides bilingual GeoNB geospatial datasets alongside provincial/federal records indexed via Open Canada.",
+      "overview_fr": "Le Nouveau-Brunswick offre des jeux géospatiaux bilingues GéoNB ainsi que des ensembles provinciaux et fédéraux indexés via Gouvernement ouvert."
     },
     {
       "code": "PE",
@@ -228,7 +434,41 @@
       "name_fr": "Île-du-Prince-Édouard",
       "cartogram_row": 2,
       "cartogram_col": 7,
-      "primary_portal_id": "pe-open-data"
+      "primary_portal_id": "pe-open-data",
+      "license_id": "OGL-PEI-1.0",
+      "foi_statute_en": "Freedom of Information and Protection of Privacy Act (FOIPP)",
+      "foi_statute_fr": "Freedom of Information and Protection of Privacy Act (ÎPÉ)",
+      "legislature_en": "Legislative Assembly of Prince Edward Island",
+      "legislature_fr": "Assemblée législative de l'Île-du-Prince-Édouard",
+      "legislature_url": "https://www.assembly.pe.ca/",
+      "laws_url": "https://www.princeedwardisland.ca/en/legislation/all/all/a",
+      "stats_agency_en": "PEI Statistics Bureau",
+      "stats_agency_fr": "Bureau de la statistique de l'ÎPÉ",
+      "stats_url": "https://www.princeedwardisland.ca/en/topic/statistics",
+      "overview_en": "Prince Edward Island publishes provincial economic, health, and environmental open data alongside federal datasets indexed via Open Canada.",
+      "overview_fr": "L'Île-du-Prince-Édouard publie des données ouvertes économiques, sanitaires et environnementales complétées par Gouvernement ouvert Canada."
+    },
+    {
+      "code": "NS",
+      "slug": "ns",
+      "tier": "provincial",
+      "name_en": "Nova Scotia",
+      "name_fr": "Nouvelle-Écosse",
+      "cartogram_row": 3,
+      "cartogram_col": 7,
+      "primary_portal_id": "ns-open-data",
+      "license_id": "OGL-NS-1.0",
+      "foi_statute_en": "Freedom of Information and Protection of Privacy Act (FOIPOP)",
+      "foi_statute_fr": "Freedom of Information and Protection of Privacy Act (N.-É.)",
+      "legislature_en": "Nova Scotia House of Assembly",
+      "legislature_fr": "Assemblée législative de la Nouvelle-Écosse",
+      "legislature_url": "https://nslegislature.ca/",
+      "laws_url": "https://nslegislature.ca/legc/",
+      "stats_agency_en": "Nova Scotia Economics and Statistics Division",
+      "stats_agency_fr": "Division de l'économie et des statistiques de la N.-É.",
+      "stats_url": "https://novascotia.ca/finance/statistics/",
+      "overview_en": "Nova Scotia runs a modern Socrata Open Data portal spanning provincial finances, population, and infrastructure alongside Halifax's ArcGIS Hub catalogue.",
+      "overview_fr": "La Nouvelle-Écosse exploite un portail Socrata couvrant les finances, la population et les infrastructures, complété par le catalogue ArcGIS Hub d'Halifax."
     },
     {
       "code": "NL",
@@ -238,7 +478,19 @@
       "name_fr": "Terre-Neuve-et-Labrador",
       "cartogram_row": 1,
       "cartogram_col": 7,
-      "primary_portal_id": "nl-open-data"
+      "primary_portal_id": "nl-open-data",
+      "license_id": "OGL-NL-1.0",
+      "foi_statute_en": "Access to Information and Protection of Privacy Act (ATIPPA, 2015)",
+      "foi_statute_fr": "Access to Information and Protection of Privacy Act (TNL)",
+      "legislature_en": "House of Assembly of Newfoundland and Labrador",
+      "legislature_fr": "Chambre d'assemblée de Terre-Neuve-et-Labrador",
+      "legislature_url": "https://www.assembly.nl.ca/",
+      "laws_url": "https://www.assembly.nl.ca/legislation/",
+      "stats_agency_en": "NL Statistics Agency",
+      "stats_agency_fr": "Agence statistique de TNL",
+      "stats_url": "https://www.stats.gov.nl.ca/",
+      "overview_en": "Newfoundland and Labrador shares provincial fisheries, energy, health, and economic releases paired with federal Open Canada metadata.",
+      "overview_fr": "Terre-Neuve-et-Labrador diffuse des données sur les pêches, l'énergie, la santé et l'économie, associées aux métadonnées de Gouvernement ouvert."
     }
   ],
   "portals": [
@@ -676,7 +928,7 @@
       "title_fr": "Divulgation proactive fédérale — Contrats",
       "summary_en": "Normalized index of Government of Canada contracts over $10,000 CAD published via Open Canada CKAN.",
       "summary_fr": "Index normalisé des contrats du gouvernement du Canada de plus de 10 000 $ CA publiés sur Gouvernement ouvert.",
-      "status": "planned_wave1"
+      "status": "active"
     },
     {
       "dataset_id": "ca-proactive-grants",
@@ -691,7 +943,7 @@
       "title_fr": "Divulgation proactive fédérale — Subventions et contributions",
       "summary_en": "Federal grants and contributions disclosures over $25,000 CAD normalized by department, recipient, and fiscal year.",
       "summary_fr": "Divulgations fédérales de subventions et contributions de plus de 25 000 $ CA normalisées par ministère et exercice.",
-      "status": "planned_wave1"
+      "status": "active"
     },
     {
       "dataset_id": "on-public-sector-salary",
@@ -706,7 +958,52 @@
       "title_fr": "Divulgation des traitements du secteur public de l'Ontario (agrégé)",
       "summary_en": "Annual sector-level and employer-level summary extracts of Ontario Public Sector Salary Disclosure releases.",
       "summary_fr": "Résumés annuels par secteur et employeur des divulgations salariales publiques de l'Ontario.",
-      "status": "planned_wave1"
+      "status": "active"
+    },
+    {
+      "dataset_id": "bc-spending-catalogue",
+      "domain": "spending",
+      "tier": "provincial",
+      "jurisdiction": "BC",
+      "portal_id": "bc-data-catalogue",
+      "license_id": "OGL-BC-2.0",
+      "cadence": "weekly",
+      "portal_page_url": "https://catalogue.data.gov.bc.ca/",
+      "title_en": "BC Public Budgets, Contracts & Grants Index",
+      "title_fr": "Index des budgets, contrats et subventions de la CB",
+      "summary_en": "British Columbia CKAN catalogue index of provincial budgets, public-sector contracts, and grant releases.",
+      "summary_fr": "Index du catalogue CKAN de la Colombie-Britannique couvrant budgets, contrats publics et subventions.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "ab-grants-spending",
+      "domain": "spending",
+      "tier": "provincial",
+      "jurisdiction": "AB",
+      "portal_id": "ab-open-gov",
+      "license_id": "OGL-Alberta-2.1",
+      "cadence": "weekly",
+      "portal_page_url": "https://open.alberta.ca/opendata",
+      "title_en": "Alberta Grants, Budgets & Spending Index",
+      "title_fr": "Index des subventions, budgets et dépenses de l'Alberta",
+      "summary_en": "Open Alberta CKAN snapshot covering provincial grant disclosures, fiscal plans, and spending tables.",
+      "summary_fr": "Instantané Open Alberta CKAN couvrant les subventions, plans fiscaux et tableaux de dépenses.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "qc-seao-contracts",
+      "domain": "spending",
+      "tier": "provincial",
+      "jurisdiction": "QC",
+      "portal_id": "qc-donnees-quebec",
+      "license_id": "CC-BY-4.0",
+      "cadence": "weekly",
+      "portal_page_url": "https://www.donneesquebec.ca/",
+      "title_en": "Québec SEAO Contracts & Grants Index",
+      "title_fr": "Index des contrats SEAO et subventions du Québec",
+      "summary_en": "Données Québec CKAN index of public procurement awards, SEAO contract feeds, and grant registries under CC BY 4.0.",
+      "summary_fr": "Index Données Québec des contrats publics SEAO et registres de subventions sous licence CC BY 4.0.",
+      "status": "active"
     },
     {
       "dataset_id": "ca-osfi-frfi",
@@ -721,7 +1018,7 @@
       "title_fr": "Institutions financières fédérales réglementées par le BSIF",
       "summary_en": "Open roster of banks, trust/loan companies, and federally regulated insurers published by OSFI via Open Canada.",
       "summary_fr": "Liste ouverte des banques, sociétés de fiducie et assureurs sous réglementation fédérale publiée par le BSIF.",
-      "status": "planned_wave1"
+      "status": "active"
     },
     {
       "dataset_id": "ca-boc-rpaa-psp",
@@ -736,7 +1033,7 @@
       "title_fr": "Registre des fournisseurs de services de paiement (LPAP)",
       "summary_en": "Public registry snapshot of retail payment service providers registered under the Retail Payment Activities Act.",
       "summary_fr": "Instantané du registre public des fournisseurs de services de paiement inscrits en vertu de la LPAP.",
-      "status": "planned_wave1"
+      "status": "active"
     },
     {
       "dataset_id": "qc-amp-rena",
@@ -751,7 +1048,52 @@
       "title_fr": "RENA du Québec — Entreprises non admissibles aux contrats publics",
       "summary_en": "Official register of enterprises ineligible for Québec public contracts published under CC BY 4.0.",
       "summary_fr": "Registre officiel des entreprises non admissibles aux contrats publics du Québec sous licence CC BY 4.0.",
-      "status": "planned_wave1"
+      "status": "active"
+    },
+    {
+      "dataset_id": "ca-cra-charities",
+      "domain": "registries",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-open-canada",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "monthly",
+      "portal_page_url": "https://open.canada.ca/en/open-data",
+      "title_en": "CRA Registered Charities Dataset Index",
+      "title_fr": "Index des organismes de bienfaisance enregistrés de l'ARC",
+      "summary_en": "Index of Canada Revenue Agency annual registered charity datasets covering identification and financial schedules.",
+      "summary_fr": "Index des ensembles annuels de l'ARC couvrant l'identification et les déclarations financières des organismes de bienfaisance.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "ca-cbca-corporations",
+      "domain": "registries",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-open-canada",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "monthly",
+      "portal_page_url": "https://open.canada.ca/en/open-data",
+      "title_en": "Corporations Canada (CBCA) Open Dataset Index",
+      "title_fr": "Index des données ouvertes de Corporations Canada (LCSA)",
+      "summary_en": "Metadata index for federal CBCA active corporations and open registry extracts published by ISED.",
+      "summary_fr": "Index des métadonnées pour les sociétés fédérales actives sous la LCSA publiées par ISDE.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "bc-orgbook-orgs",
+      "domain": "registries",
+      "tier": "provincial",
+      "jurisdiction": "BC",
+      "portal_id": "bc-data-catalogue",
+      "license_id": "OGL-BC-2.0",
+      "cadence": "weekly",
+      "portal_page_url": "https://orgbook.gov.bc.ca/",
+      "title_en": "BC OrgBook — Verified Organizations Sample",
+      "title_fr": "OrgBook CB — Échantillon d'organisations vérifiées",
+      "summary_en": "Live snapshot of verified British Columbia organization credentials queried from OrgBook BC v4 API.",
+      "summary_fr": "Instantané d'attestations d'organisations vérifiées interrogé depuis l'API OrgBook BC v4.",
+      "status": "active"
     },
     {
       "dataset_id": "ca-parl-bills",
@@ -766,7 +1108,7 @@
       "title_fr": "Parlement du Canada — Projets de loi actifs (LEGISinfo)",
       "summary_en": "Structured JSON feed of current federal bills, sponsors, parliamentary stages, and Royal Assent dates.",
       "summary_fr": "Flux JSON structuré des projets de loi fédéraux, parrains, étapes parlementaires et sanctions royales.",
-      "status": "planned_wave1"
+      "status": "active"
     },
     {
       "dataset_id": "ca-justice-acts-index",
@@ -781,7 +1123,7 @@
       "title_fr": "Index des lois et règlements fédéraux codifiés",
       "summary_en": "Metadata index of consolidated federal statutes and regulations published by Justice Canada via Open Canada.",
       "summary_fr": "Index des métadonnées des lois et règlements fédéraux codifiés publiés par Justice Canada sur Gouvernement ouvert.",
-      "status": "planned_wave1"
+      "status": "active"
     },
     {
       "dataset_id": "ca-gazette-catalog",
@@ -796,7 +1138,22 @@
       "title_fr": "Index des métadonnées ouvertes de la Gazette du Canada",
       "summary_en": "Catalog index of Canada Gazette open datasets, statutory notices, and regulatory publication feeds.",
       "summary_fr": "Index des ensembles de données ouvertes, avis statutaires et publications réglementaires de la Gazette du Canada.",
-      "status": "planned_wave1"
+      "status": "active"
+    },
+    {
+      "dataset_id": "ca-elections-canada",
+      "domain": "legislation",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-open-canada",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "monthly",
+      "portal_page_url": "https://open.canada.ca/en/open-data",
+      "title_en": "Elections Canada Open Results & Riding Index",
+      "title_fr": "Index des résultats et circonscriptions d'Élections Canada",
+      "summary_en": "Open Canada index of federal election results, electoral district boundaries, and voter turnout datasets.",
+      "summary_fr": "Index des résultats d'élections fédérales, limites des circonscriptions et taux de participation.",
+      "status": "active"
     },
     {
       "dataset_id": "ca-recalls-safety",
@@ -811,7 +1168,7 @@
       "title_fr": "Flux des rappels et avis de sécurité du Canada",
       "summary_en": "Daily normalized advisories covering food, health products, consumer items, and vehicle recalls.",
       "summary_fr": "Avis quotidiens normalisés couvrant les aliments, produits de santé, biens de consommation et véhicules.",
-      "status": "planned_wave1"
+      "status": "active"
     },
     {
       "dataset_id": "ca-eccc-npri",
@@ -826,7 +1183,22 @@
       "title_fr": "Inventaire national des rejets de polluants (résumé INRP)",
       "summary_en": "Facility-level pollutant release summaries by province, sector, and substance class from ECCC.",
       "summary_fr": "Résumés des rejets de polluants par installation, province, secteur et substance d'ECCC.",
-      "status": "planned_wave1"
+      "status": "active"
+    },
+    {
+      "dataset_id": "ca-tc-vehicle-recalls",
+      "domain": "health-environment",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-open-canada",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "weekly",
+      "portal_page_url": "https://open.canada.ca/en/open-data",
+      "title_en": "Transport Canada Motor Vehicle Safety Recalls Index",
+      "title_fr": "Index des rappels de sécurité automobile (Transports Canada)",
+      "summary_en": "Catalogue index of Transport Canada VRDB motor vehicle defect and safety recall open datasets.",
+      "summary_fr": "Index du catalogue de rappels de sécurité automobile de Transports Canada.",
+      "status": "active"
     },
     {
       "dataset_id": "on-dinesafe-metadata",
@@ -841,7 +1213,82 @@
       "title_fr": "Instantané des inspections alimentaires DineSafe de Toronto",
       "summary_en": "Normalized metadata and inspection summary slices for Toronto public food safety inspections.",
       "summary_fr": "Métadonnées normalisées et synthèses des inspections municipales de salubrité alimentaire à Toronto.",
-      "status": "planned_wave1"
+      "status": "active"
+    },
+    {
+      "dataset_id": "ab-health-environment",
+      "domain": "health-environment",
+      "tier": "provincial",
+      "jurisdiction": "AB",
+      "portal_id": "ab-open-gov",
+      "license_id": "OGL-Alberta-2.1",
+      "cadence": "weekly",
+      "portal_page_url": "https://open.alberta.ca/opendata",
+      "title_en": "Alberta Health & Environment Open Data Index",
+      "title_fr": "Index santé et environnement de l'Alberta",
+      "summary_en": "Open Alberta index of public health, air/water monitoring, and environmental reporting datasets.",
+      "summary_fr": "Index Open Alberta couvrant santé publique, air, eau et rapports environnementaux.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "mb-geoportal-catalog",
+      "domain": "health-environment",
+      "tier": "provincial",
+      "jurisdiction": "MB",
+      "portal_id": "mb-geoportal",
+      "license_id": "OGL-Manitoba-1.0",
+      "cadence": "weekly",
+      "portal_page_url": "https://geoportal.gov.mb.ca/",
+      "title_en": "Manitoba Geoportal Environmental & Land Index",
+      "title_fr": "Index environnemental et foncier du Géoportail du Manitoba",
+      "summary_en": "DCAT-US 1.1 metadata index harvested from the Government of Manitoba Geoportal.",
+      "summary_fr": "Index DCAT-US 1.1 extrait du Géoportail du gouvernement du Manitoba.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "nl-open-datasets",
+      "domain": "health-environment",
+      "tier": "provincial",
+      "jurisdiction": "NL",
+      "portal_id": "ca-open-canada",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "monthly",
+      "portal_page_url": "https://open.canada.ca/en/open-data",
+      "title_en": "Newfoundland & Labrador Open Data Index (Open Canada)",
+      "title_fr": "Index des données ouvertes de Terre-Neuve-et-Labrador",
+      "summary_en": "Federated Open Canada datasets focused on Newfoundland and Labrador fisheries, coasts, energy, and public services.",
+      "summary_fr": "Jeux de données fédérés visant Terre-Neuve-et-Labrador (pêches, côtes, énergie et services publics).",
+      "status": "active"
+    },
+    {
+      "dataset_id": "yt-open-datasets",
+      "domain": "health-environment",
+      "tier": "territorial",
+      "jurisdiction": "YT",
+      "portal_id": "ca-open-canada",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "monthly",
+      "portal_page_url": "https://open.canada.ca/en/open-data",
+      "title_en": "Yukon Open Data Index (Open Canada)",
+      "title_fr": "Index des données ouvertes du Yukon",
+      "summary_en": "Open Canada index of datasets covering Yukon environment, geology, climate, and northern communities.",
+      "summary_fr": "Index des données couvrant l'environnement, la géologie, le climat et les communautés du Yukon.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "nt-open-datasets",
+      "domain": "health-environment",
+      "tier": "territorial",
+      "jurisdiction": "NT",
+      "portal_id": "ca-open-canada",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "monthly",
+      "portal_page_url": "https://open.canada.ca/en/open-data",
+      "title_en": "Northwest Territories Open Data Index (Open Canada)",
+      "title_fr": "Index des données ouvertes des Territoires du Nord-Ouest",
+      "summary_en": "Open Canada index of Northwest Territories environmental, permafrost, hydrology, and community datasets.",
+      "summary_fr": "Index des données des TNO couvrant environnement, pergélisol, hydrologie et communautés.",
+      "status": "active"
     },
     {
       "dataset_id": "ca-boc-valet-rates",
@@ -856,7 +1303,22 @@
       "title_fr": "Taux directeur et taux de change USD/CAD de la Banque du Canada",
       "summary_en": "Daily Bank of Canada Valet observations for the target overnight policy rate and USD/CAD exchange rate.",
       "summary_fr": "Observations quotidiennes Valet de la Banque du Canada pour le taux directeur et le change USD/CAD.",
-      "status": "planned_wave1"
+      "status": "active"
+    },
+    {
+      "dataset_id": "ca-boc-bond-yields",
+      "domain": "economy-stats",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-bankofcanada",
+      "license_id": "BoC-Open",
+      "cadence": "daily",
+      "portal_page_url": "https://www.bankofcanada.ca/valet/docs",
+      "title_en": "Government of Canada Benchmark Bond Yields (2Y/5Y/10Y)",
+      "title_fr": "Rendements obligataires de référence du Canada (2, 5 et 10 ans)",
+      "summary_en": "Daily 90-day Bank of Canada Valet series for 2-year, 5-year, and 10-year Government of Canada benchmark bond yields.",
+      "summary_fr": "Séries quotidiennes Valet (90 jours) des rendements obligataires fédéraux à 2, 5 et 10 ans.",
+      "status": "active"
     },
     {
       "dataset_id": "ca-statcan-cpi",
@@ -871,7 +1333,22 @@
       "title_fr": "Cubes modifiés et indicateurs clés de Statistique Canada",
       "summary_en": "Monthly metadata and headline indicator feed from Statistics Canada Web Data Service.",
       "summary_fr": "Métadonnées mensuelles et indicateurs principaux du Service de données Web de Statistique Canada.",
-      "status": "planned_wave1"
+      "status": "active"
+    },
+    {
+      "dataset_id": "ca-ised-broadband",
+      "domain": "economy-stats",
+      "tier": "federal",
+      "jurisdiction": "CA",
+      "portal_id": "ca-open-canada",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "monthly",
+      "portal_page_url": "https://open.canada.ca/en/open-data",
+      "title_en": "ISED National Broadband Data Index",
+      "title_fr": "Index des données nationales sur la large bande (ISDE)",
+      "summary_en": "Open Canada index of Innovation, Science and Economic Development Canada broadband availability releases.",
+      "summary_fr": "Index des publications d'ISDE sur la disponibilité de la large bande au Canada.",
+      "status": "active"
     },
     {
       "dataset_id": "ns-open-indicators",
@@ -886,7 +1363,67 @@
       "title_fr": "Catalogue économique et public de la Nouvelle-Écosse",
       "summary_en": "Catalog snapshot of provincial Nova Scotia datasets harvested via the Socrata Discovery API.",
       "summary_fr": "Instantané du catalogue de données provinciales de la Nouvelle-Écosse via l'API Socrata.",
-      "status": "planned_wave1"
+      "status": "active"
+    },
+    {
+      "dataset_id": "sk-geohub-catalog",
+      "domain": "economy-stats",
+      "tier": "provincial",
+      "jurisdiction": "SK",
+      "portal_id": "sk-geohub",
+      "license_id": "OGL-Saskatchewan-1.0",
+      "cadence": "weekly",
+      "portal_page_url": "https://geohub.saskatchewan.ca/",
+      "title_en": "Saskatchewan GeoHub Open Data Index",
+      "title_fr": "Index des données ouvertes GeoHub de la Saskatchewan",
+      "summary_en": "ArcGIS Hub DCAT-US 1.1 catalog index covering Saskatchewan geospatial, resource, and civic datasets.",
+      "summary_fr": "Index DCAT-US 1.1 ArcGIS Hub couvrant les données géospatiales et civiques de la Saskatchewan.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "nb-open-datasets",
+      "domain": "economy-stats",
+      "tier": "provincial",
+      "jurisdiction": "NB",
+      "portal_id": "ca-open-canada",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "monthly",
+      "portal_page_url": "https://open.canada.ca/en/open-data",
+      "title_en": "New Brunswick Open Data Index (Open Canada)",
+      "title_fr": "Index des données ouvertes du Nouveau-Brunswick",
+      "summary_en": "Open Canada datasets covering New Brunswick economy, infrastructure, environment, and demographics.",
+      "summary_fr": "Jeux de données couvrant l'économie, les infrastructures et la démographie du Nouveau-Brunswick.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "pe-open-datasets",
+      "domain": "economy-stats",
+      "tier": "provincial",
+      "jurisdiction": "PE",
+      "portal_id": "ca-open-canada",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "monthly",
+      "portal_page_url": "https://open.canada.ca/en/open-data",
+      "title_en": "Prince Edward Island Open Data Index (Open Canada)",
+      "title_fr": "Index des données ouvertes de l'Île-du-Prince-Édouard",
+      "summary_en": "Open Canada index of Prince Edward Island agricultural, economic, coastal, and demographic datasets.",
+      "summary_fr": "Index des données agricoles, économiques, côtières et démographiques de l'Île-du-Prince-Édouard.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "nu-open-datasets",
+      "domain": "economy-stats",
+      "tier": "territorial",
+      "jurisdiction": "NU",
+      "portal_id": "ca-open-canada",
+      "license_id": "OGL-Canada-2.0",
+      "cadence": "monthly",
+      "portal_page_url": "https://open.canada.ca/en/open-data",
+      "title_en": "Nunavut Open Data Index (Open Canada)",
+      "title_fr": "Index des données ouvertes du Nunavut",
+      "summary_en": "Open Canada index of Arctic, housing, ecological, and socioeconomic datasets covering Nunavut.",
+      "summary_fr": "Index des données arctiques, de logement, écologiques et socioéconomiques couvrant le Nunavut.",
+      "status": "active"
     },
     {
       "dataset_id": "muni-vancouver-catalog",
@@ -901,7 +1438,7 @@
       "title_fr": "Index fédéré des données de la Ville de Vancouver",
       "summary_en": "Federated OpenDataSoft v2.1 catalog snapshot covering permits, zoning, transit, and civic services.",
       "summary_fr": "Instantané du catalogue OpenDataSoft v2.1 couvrant permis, zonage, transport et services civiques.",
-      "status": "planned_wave1"
+      "status": "active"
     },
     {
       "dataset_id": "muni-calgary-catalog",
@@ -916,7 +1453,7 @@
       "title_fr": "Index fédéré des données de la Ville de Calgary",
       "summary_en": "Federated Socrata catalog snapshot of Calgary civic datasets, infrastructure, and 311 metrics.",
       "summary_fr": "Instantané Socrata des données civiques, infrastructures et indicateurs 311 de Calgary.",
-      "status": "planned_wave1"
+      "status": "active"
     },
     {
       "dataset_id": "muni-ottawa-catalog",
@@ -931,7 +1468,82 @@
       "title_fr": "Index DCAT-US des données ouvertes d'Ottawa",
       "summary_en": "Bilingual federated ArcGIS Hub DCAT-US catalog snapshot for the City of Ottawa.",
       "summary_fr": "Instantané bilingue DCAT-US du catalogue ArcGIS Hub de la Ville d'Ottawa.",
-      "status": "planned_wave1"
+      "status": "active"
+    },
+    {
+      "dataset_id": "muni-toronto-catalog",
+      "domain": "regional-municipal",
+      "tier": "municipal",
+      "jurisdiction": "ON",
+      "portal_id": "muni-toronto",
+      "license_id": "OGL-Toronto-1.0",
+      "cadence": "weekly",
+      "portal_page_url": "https://open.toronto.ca/",
+      "title_en": "City of Toronto Federated Dataset Index",
+      "title_fr": "Index fédéré des données de la Ville de Toronto",
+      "summary_en": "City of Toronto CKAN v3 catalogue snapshot spanning transit, shelters, permits, and civic operations.",
+      "summary_fr": "Instantané CKAN v3 de Toronto couvrant transport, permis et opérations municipales.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "muni-montreal-catalog",
+      "domain": "regional-municipal",
+      "tier": "municipal",
+      "jurisdiction": "QC",
+      "portal_id": "muni-montreal",
+      "license_id": "CC-BY-4.0",
+      "cadence": "weekly",
+      "portal_page_url": "https://donnees.montreal.ca/",
+      "title_en": "Ville de Montréal Federated Dataset Index",
+      "title_fr": "Index fédéré des données de la Ville de Montréal",
+      "summary_en": "Ville de Montréal open datasets federated through Données Québec under Creative Commons Attribution 4.0.",
+      "summary_fr": "Jeux de données ouvertes de la Ville de Montréal fédérés via Données Québec sous licence CC BY 4.0.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "muni-edmonton-catalog",
+      "domain": "regional-municipal",
+      "tier": "municipal",
+      "jurisdiction": "AB",
+      "portal_id": "muni-edmonton",
+      "license_id": "OGL-Edmonton-1.0",
+      "cadence": "weekly",
+      "portal_page_url": "https://data.edmonton.ca/",
+      "title_en": "City of Edmonton Federated Dataset Index",
+      "title_fr": "Index fédéré des données de la Ville d'Edmonton",
+      "summary_en": "Socrata catalog index of Edmonton civic datasets, assessments, transit, and infrastructure.",
+      "summary_fr": "Index Socrata des données civiques, évaluations, transport et infrastructures d'Edmonton.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "muni-winnipeg-catalog",
+      "domain": "regional-municipal",
+      "tier": "municipal",
+      "jurisdiction": "MB",
+      "portal_id": "muni-winnipeg",
+      "license_id": "OGL-Winnipeg-1.0",
+      "cadence": "weekly",
+      "portal_page_url": "https://data.winnipeg.ca/",
+      "title_en": "City of Winnipeg Federated Dataset Index",
+      "title_fr": "Index fédéré des données de la Ville de Winnipeg",
+      "summary_en": "Socrata catalog index covering Winnipeg transit, 311 service calls, budgets, and urban planning.",
+      "summary_fr": "Index Socrata couvrant le transport, le 311, les budgets et l'urbanisme de Winnipeg.",
+      "status": "active"
+    },
+    {
+      "dataset_id": "muni-halifax-catalog",
+      "domain": "regional-municipal",
+      "tier": "municipal",
+      "jurisdiction": "NS",
+      "portal_id": "muni-halifax",
+      "license_id": "OGL-Halifax-1.0",
+      "cadence": "weekly",
+      "portal_page_url": "https://catalogue-hrm.opendata.arcgis.com/",
+      "title_en": "Halifax Regional Municipality DCAT-US Index",
+      "title_fr": "Index DCAT-US de la Municipalité régionale d'Halifax",
+      "summary_en": "ArcGIS Hub DCAT-US 1.1 metadata index for Halifax Regional Municipality open datasets.",
+      "summary_fr": "Index DCAT-US 1.1 ArcGIS Hub des données ouvertes de la Municipalité régionale d'Halifax.",
+      "status": "active"
     }
   ]
 }

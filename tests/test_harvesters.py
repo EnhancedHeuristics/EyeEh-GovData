@@ -83,6 +83,34 @@ class HarvestersTests(unittest.TestCase):
         self.assertEqual(r2.records[0]["usd_cad_fx"], 1.391)
         self.assertEqual(r2.records[0]["policy_rate_pct"], 3.25)
 
+        yields = {"observations": [{"d": "2026-12-20", "BD.CDN.2YR.DQ.YLD": {"v": "2.95"}, "BD.CDN.5YR.DQ.YLD": {"v": "3.05"}, "BD.CDN.10YR.DQ.YLD": {"v": "3.35"}}]}
+        r3 = harvest_dataset(_spec("boc_valet", "https://www.bankofcanada.ca/valet", "www.bankofcanada.ca"), opener=_FakeOpener([json.dumps(yields).encode("utf-8")]))  # type: ignore[arg-type]
+        self.assertEqual(r3.records[0]["yield_2y_pct"], 2.95)
+        self.assertEqual(r3.records[0]["yield_5y_pct"], 3.05)
+        self.assertEqual(r3.records[0]["yield_10y_pct"], 3.35)
+
+    def test_bc_orgbook(self) -> None:
+        payload = {
+            "results": [
+                {
+                    "source_id": "BC1234567",
+                    "inactive": False,
+                    "effective_date": "2025-04-01T00:00:00Z",
+                    "names": [{"text": "Pacific Credit Union"}],
+                    "attributes": [
+                        {"type": "entity_type", "value": "BC"},
+                        {"type": "entity_status", "value": "ACT"},
+                    ],
+                }
+            ]
+        }
+        res = harvest_dataset(
+            _spec("bc_orgbook", "https://orgbook.gov.bc.ca/api/v4/search/topic?q=credit", "orgbook.gov.bc.ca"),
+            opener=_FakeOpener([json.dumps(payload).encode("utf-8")]),  # type: ignore[arg-type]
+        )
+        self.assertEqual(res.records[0]["name"], "Pacific Credit Union")
+        self.assertEqual(res.records[0]["status"], "ACT")
+
     def test_parl_legisinfo(self) -> None:
         bills = [{"BillNumberFormatted": "C-1", "ShortTitleEn": "Sample Act", "CurrentStatusEn": "First Reading", "OriginatingChamberEn": "House of Commons", "SponsorPersonName": "Minister", "LatestActivityDateTime": "2026-12-15T12:00:00", "ParlSessionCode": "45-1"}]
         res = harvest_dataset(_spec("parl_legisinfo", "https://www.parl.ca/legisinfo/en/bills/json", "www.parl.ca"), opener=_FakeOpener([json.dumps(bills).encode("utf-8")]))  # type: ignore[arg-type]

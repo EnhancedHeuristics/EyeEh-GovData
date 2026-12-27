@@ -258,6 +258,11 @@ def verify_repo(repo_root: Path) -> str:
     for j in jurs:
         if j["primary_portal_id"] not in portal_by_id:
             raise AssertionError(f"Jurisdiction {j['code']} unknown primary_portal_id {j['primary_portal_id']}")
+        if j.get("license_id") not in lic_by_id:
+            raise AssertionError(f"Jurisdiction {j['code']} unknown license_id {j.get('license_id')!r}")
+        for url_key in ("legislature_url", "laws_url", "stats_url"):
+            if url_key in j:
+                validate_public_https_url(j[url_key], label=f"jurisdiction.{j['code']}.{url_key}")
 
     datasets = datasets_cfg["datasets"]
     ds_ids = set()
