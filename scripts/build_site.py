@@ -1643,7 +1643,12 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
     )
 
     # robots.txt, llms.txt, security.txt, _headers
-    out["robots.txt"] = f"User-agent: *\nAllow: /\nSitemap: {SITE_ORIGIN}/sitemap.xml\n"
+    out["robots.txt"] = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /region-unavailable/\n"
+        f"Sitemap: {SITE_ORIGIN}/sitemap.xml\n"
+    )
     domain_llms = "".join(
         f"- Domain — {d['name_en']}: {SITE_ORIGIN}/domains/{d['slug']}/\n"
         for d in domains

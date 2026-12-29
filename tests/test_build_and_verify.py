@@ -204,6 +204,7 @@ class BuildAndVerifyTests(unittest.TestCase):
         self.assertIn("https://govdata.eyeeh.ca/domains/spending/", llms)
         self.assertIn("https://govdata.eyeeh.ca/domains/regional-municipal/", llms)
         self.assertNotIn("343 MPs", llms)
+        self.assertIn("Disallow: /region-unavailable/", files["robots.txt"])
 
     def test_build_site_check_cli_matches_disk(self) -> None:
         self.assertEqual(build_site_main(["--check"]), 0)
