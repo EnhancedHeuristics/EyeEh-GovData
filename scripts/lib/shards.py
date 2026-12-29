@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 import csv
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import io
 import json
 from pathlib import Path
@@ -16,6 +16,7 @@ from scripts.lib.fetch_quarantine import fetch_bytes_quarantined, validate_publi
 from scripts.lib.harvesters import _apply_row_transforms, records_to_csv_bytes
 from scripts.lib.normalize import canonical_json_bytes, sha256_hex
 from scripts.lib.openapi_spec import build_openapi_31
+from scripts.lib.r2_publish import is_partition_immutable
 
 API_ORIGIN = "https://govdata-api.eyeeh.ca"
 
@@ -34,6 +35,13 @@ PARTITION_SPECS: dict[str, tuple[str, str]] = {
 }
 
 _AB_HIST_YEARS = ("2025-2026", "2024-2025", "2023-2024")
+
+
+def _ref_date_from_iso(generated_at: str) -> date:
+    try:
+        return date.fromisoformat(str(generated_at or "")[:10])
+    except ValueError:
+        return datetime.now(timezone.utc).date()
 
 
 def _norm_partition(raw_val: Any, mode: str) -> str:
@@ -157,14 +165,42 @@ def build_all_shards(
     *,
     dataset_ids: list[str] | None = None,
     fetch_ab_history: bool = False,
+    prev_shards_index: dict[str, Any] | None = None,
+    active_dataset_ids: set[str] | None = None,
 ) -> dict[str, int]:
     """Partition staged multi-year datasets into shards, write shards-index.json & openapi.json."""
-    cur_year = datetime.now(timezone.utc).year
+    ref_date = _ref_date_from_iso(generated_at)
+
+    cat_dir = out_dir / "v1" / "catalog"
+    existing_idx_path = cat_dir / "shards-index.json"
+    if prev_shards_index is None and existing_idx_path.is_file():
+        try:
+            loaded = json.loads(existing_idx_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                prev_shards_index = loaded
+        except Exception:  # noqa: BLE001
+            prev_shards_index = None
+
+    prev_by_ds: dict[str, dict[str, dict[str, Any]]] = {}
+    for ds_entry in (prev_shards_index or {}).get("datasets") or []:
+        if not isinstance(ds_entry, dict):
+            continue
+        ds_id = str(ds_entry.get("dataset_id") or "")
+        if not ds_id:
+            continue
+        part_map: dict[str, dict[str, Any]] = {}
+        for sh in ds_entry.get("shards") or []:
+            if isinstance(sh, dict) and sh.get("partition"):
+                part_map[str(sh["partition"])] = dict(sh)
+        if part_map:
+            prev_by_ds[ds_id] = part_map
 
     if fetch_ab_history:
         sync_alberta_historical_shards(out_dir, generated_at)
 
     for did, (col, mode) in PARTITION_SPECS.items():
+        if active_dataset_ids is not None and did not in active_dataset_ids:
+            continue
         latest_path = out_dir / "v1" / "datasets" / did / "latest.json"
         if not latest_path.is_file():
             continue
@@ -181,53 +217,65 @@ def build_all_shards(
             if part:
                 buckets.setdefault(part, []).append(rec)
         for part, part_rows in buckets.items():
-            # Preserve existing richer Alberta historical shards if fetched separately
+            # Preserve existing richer Alberta historical shards if fetched locally or already indexed
             shard_json = out_dir / "v1" / "datasets" / did / "shards" / f"{part}.json"
-            if did == "ab-grant-payments" and part in _AB_HIST_YEARS and shard_json.is_file():
-                continue
+            if did == "ab-grant-payments" and part in _AB_HIST_YEARS:
+                if shard_json.is_file() or part in prev_by_ds.get(did, {}):
+                    continue
             _write_shard(out_dir, did, part, fields, part_rows, generated_at)
 
-    # Build shards-index.json from all staged shard directories
+    # Build shards-index.json merging local staged shards with prior index entries
     index_datasets: list[dict[str, Any]] = []
     total_shards = 0
     immutable_shards = 0
     for did in sorted(PARTITION_SPECS.keys()):
+        merged: dict[str, dict[str, Any]] = {}
+        for part, prev_entry in prev_by_ds.get(did, {}).items():
+            entry = dict(prev_entry)
+            entry["immutable"] = is_partition_immutable(part, today=ref_date)
+            merged[part] = entry
+
         shard_dir = out_dir / "v1" / "datasets" / did / "shards"
-        if not shard_dir.is_dir():
-            continue
-        entries: list[dict[str, Any]] = []
-        for jf in sorted(shard_dir.glob("*.json"), reverse=True):
-            part = jf.stem
-            raw = jf.read_bytes()
-            obj = json.loads(raw.decode("utf-8"))
-            is_immutable = not part.startswith(str(cur_year))
-            entries.append(
-                {
+        if shard_dir.is_dir():
+            for jf in sorted(shard_dir.glob("*.json"), reverse=True):
+                part = jf.stem
+                raw = jf.read_bytes()
+                obj = json.loads(raw.decode("utf-8"))
+                merged[part] = {
                     "partition": part,
-                    "immutable": is_immutable,
+                    "immutable": is_partition_immutable(part, today=ref_date),
                     "record_count": int(obj.get("record_count") or 0),
                     "json_url": f"{API_ORIGIN}/v1/datasets/{did}/shards/{part}.json",
                     "csv_url": f"{API_ORIGIN}/v1/datasets/{did}/shards/{part}.csv",
                     "bytes_json": len(raw),
                     "sha256_json": sha256_hex(raw),
                 }
-            )
-            total_shards += 1
-            if is_immutable:
-                immutable_shards += 1
-        if entries:
+
+        if merged:
+            entries = [merged[p] for p in sorted(merged.keys(), reverse=True)]
+            total_shards += len(entries)
+            immutable_shards += sum(1 for e in entries if e.get("immutable"))
             index_datasets.append({"dataset_id": did, "shards": entries})
 
-    cat_dir = out_dir / "v1" / "catalog"
     cat_dir.mkdir(parents=True, exist_ok=True)
+    summary_obj = {
+        "sharded_datasets": len(index_datasets),
+        "total_shards": total_shards,
+        "immutable_shards": immutable_shards,
+    }
+    effective_gen_at = generated_at
+    if (
+        isinstance(prev_shards_index, dict)
+        and prev_shards_index.get("generated_at")
+        and prev_shards_index.get("summary") == summary_obj
+        and prev_shards_index.get("datasets") == index_datasets
+    ):
+        effective_gen_at = str(prev_shards_index["generated_at"])
+
     shards_index = {
         "schema_version": 1,
-        "generated_at": generated_at,
-        "summary": {
-            "sharded_datasets": len(index_datasets),
-            "total_shards": total_shards,
-            "immutable_shards": immutable_shards,
-        },
+        "generated_at": effective_gen_at,
+        "summary": summary_obj,
         "datasets": index_datasets,
     }
     si_bytes = canonical_json_bytes(shards_index)

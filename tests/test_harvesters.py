@@ -4,9 +4,20 @@ from email.message import Message
 import io
 import json
 import unittest
+from unittest import mock
 import zipfile
 
-from scripts.lib.harvesters import harvest_dataset, records_to_csv_bytes
+from scripts.lib.fetch_quarantine import QuarantineError
+from scripts.lib.harvesters import (
+    _BoundedZipStream,
+    _decode_text,
+    _normalize_cell_text,
+    _parse_number,
+    _read_zip_member_bounded,
+    _sanitize_csv_cell,
+    harvest_dataset,
+    records_to_csv_bytes,
+)
 
 
 class _FakeResponse:
@@ -435,6 +446,330 @@ class HarvestersTests(unittest.TestCase):
         self.assertEqual(fatal_row["collisions"], 1)
         self.assertEqual(fatal_row["persons_involved"], 2)
         self.assertEqual(fatal_row["fatal_injuries"], 1)
+
+    def test_zip_and_xlsx_bomb_rejection(self) -> None:
+        # 1. Pre-check file_size cap
+        zbuf = io.BytesIO()
+        with zipfile.ZipFile(zbuf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+            zf.writestr("big.csv", b"A" * (2 * 1024 * 1024))
+        with zipfile.ZipFile(io.BytesIO(zbuf.getvalue())) as zf:
+            with self.assertRaises(QuarantineError):
+                _read_zip_member_bounded(zf, "big.csv", 1024 * 1024)
+            with self.assertRaises(QuarantineError):
+                _BoundedZipStream(zf, "big.csv", 1024 * 1024)
+
+        # 2. Actual streaming read cap even when ZipInfo.file_size is spoofed smaller
+        sbuf = io.BytesIO()
+        with zipfile.ZipFile(sbuf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+            zf.writestr("spoof.csv", b"small")
+        with zipfile.ZipFile(io.BytesIO(sbuf.getvalue())) as zf:
+            with mock.patch.object(zf, "open", return_value=io.BytesIO(b"A" * (120 * 1024))):
+                with self.assertRaises(QuarantineError):
+                    _read_zip_member_bounded(zf, "spoof.csv", 100 * 1024)
+            with mock.patch.object(zf, "open", return_value=io.BytesIO(b"A" * (120 * 1024))):
+                with _BoundedZipStream(zf, "spoof.csv", 100 * 1024) as bs:
+                    with self.assertRaises(QuarantineError):
+                        bs.read(65536)
+                        bs.read(65536)
+
+        # 3. >100x expansion ratio rejection (>16 MiB floor)
+        rbuf = io.BytesIO()
+        with zipfile.ZipFile(rbuf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+            zf.writestr("ratio.xml", b"0" * (17 * 1024 * 1024))
+        with zipfile.ZipFile(io.BytesIO(rbuf.getvalue())) as zf:
+            with self.assertRaises(QuarantineError):
+                _read_zip_member_bounded(zf, "ratio.xml", 32 * 1024 * 1024)
+            with self.assertRaises(QuarantineError):
+                _BoundedZipStream(zf, "ratio.xml", 128 * 1024 * 1024)
+
+    def test_parse_number_decode_text_and_dates(self) -> None:
+        for bad in ("NaN", "nan", "Infinity", "-Infinity", float("nan"), float("inf"), float("-inf")):
+            with self.subTest(bad=bad):
+                self.assertIsNone(_parse_number(bad))
+        self.assertEqual(_parse_number("1 234,56 $"), 1234.56)
+        self.assertEqual(_parse_number("1\u00a0234,50"), 1234.5)
+        self.assertEqual(_parse_number("($1,234.56)"), -1234.56)
+        self.assertEqual(_parse_number("(500)"), -500)
+
+        self.assertEqual(_decode_text(b"\xef\xbb\xbfQu\xc3\xa9bec"), "Qu\u00e9bec")
+        cp1252_bytes = "Montr\u00e9al \u2014 Qu\u00e9bec".encode("cp1252")
+        decoded = _decode_text(cp1252_bytes)
+        self.assertEqual(decoded, "Montr\u00e9al \u2014 Qu\u00e9bec")
+        self.assertNotIn("\ufffd", decoded)
+
+        self.assertEqual(_normalize_cell_text("25/04/2026", "date"), "2026-04-25")
+        self.assertEqual(_normalize_cell_text("04/25/2026", "date"), "2026-04-25")
+        self.assertEqual(_normalize_cell_text("31/02/2026", "date"), "31/02/2026")
+
+    def test_csv_formula_neutralization_preserves_negative_numbers(self) -> None:
+        fields = [
+            {"name": "label", "type": "string"},
+            {"name": "note", "type": "string"},
+            {"name": "amount", "type": "number"},
+        ]
+        records = [
+            {"label": "=CMD|' /C calc'!A0", "note": "+SUM(A1:A2)", "amount": -123.45},
+            {"label": "@A1", "note": "-HYPERLINK(\"https://x.ca\")", "amount": 42},
+        ]
+        csv_text = records_to_csv_bytes(records, fields).decode("utf-8")
+        self.assertNotIn("\r", csv_text)
+        self.assertIn("'=CMD", csv_text)
+        self.assertIn("'+SUM(A1:A2)", csv_text)
+        self.assertIn("'@A1", csv_text)
+        self.assertIn("'-HYPERLINK", csv_text)
+        self.assertIn(",-123.45\n", csv_text)
+        self.assertNotIn("'-123.45", csv_text)
+
+        # Direct _sanitize_csv_cell edge cases: bool, string formula inside numeric col, leading space/newline/tab, NaN
+        self.assertEqual(_sanitize_csv_cell(True, True), "yes")
+        self.assertEqual(_sanitize_csv_cell(False, True), "no")
+        self.assertEqual(_sanitize_csv_cell("=CMD|calc!A0", True), "'=CMD|calc!A0")
+        self.assertEqual(_sanitize_csv_cell("\n=CMD", False), "'\n=CMD")
+        self.assertEqual(_sanitize_csv_cell("\t=1+1", False), "'\t=1+1")
+        self.assertEqual(_sanitize_csv_cell(" =SUM(A1)", False), "' =SUM(A1)")
+        self.assertEqual(_sanitize_csv_cell(-42.5, True), -42.5)
+        self.assertEqual(_sanitize_csv_cell("-42.5", True), "-42.5")
+        self.assertEqual(_sanitize_csv_cell(float("nan"), True), "")
+
+    def test_ckan_search_and_dcat_field_parity(self) -> None:
+        ckan_data = {
+            "result": {
+                "results": [
+                    {
+                        "name": "pkg-1",
+                        "title_translated": {"en": "Contracts"},
+                        "organization": {"title": "TBS"},
+                        "metadata_modified": "2026-12-01",
+                        "license_title": "OGL-Canada-2.0",
+                        "resources": [{"url": "https://open.canada.ca/a.csv"}],
+                        "notes_translated": {"en": "Notes"},
+                    }
+                ]
+            }
+        }
+        r_ckan = harvest_dataset(_spec("ckan_search"), opener=_FakeOpener([json.dumps(ckan_data).encode("utf-8")]))  # type: ignore[arg-type]
+        ckan_fnames = {f["name"] for f in r_ckan.fields}
+        self.assertIn("name", ckan_fnames)
+        self.assertTrue(ckan_fnames >= set().union(*(r.keys() for r in r_ckan.records)))
+
+        dcat_data = {
+            "dataset": [
+                {
+                    "title": "Ottawa Roads",
+                    "publisher": {"name": "City of Ottawa"},
+                    "modified": "2026-12-05",
+                    "license": "OGL-Ottawa-1.0",
+                    "landingPage": "https://open.ottawa.ca/roads",
+                    "distribution": [{}],
+                }
+            ]
+        }
+        r_dcat = harvest_dataset(
+            _spec("dcat_catalog", "https://open.ottawa.ca/dcat.json", "open.ottawa.ca"),
+            opener=_FakeOpener([json.dumps(dcat_data).encode("utf-8")]),  # type: ignore[arg-type]
+        )
+        dcat_fnames = {f["name"] for f in r_dcat.fields}
+        self.assertIn("license", dcat_fnames)
+        self.assertTrue(dcat_fnames >= set().union(*(r.keys() for r in r_dcat.records)))
+
+    def test_statcan_csv_zip_scalar_factor_thousands(self) -> None:
+        zbuf = io.BytesIO()
+        with zipfile.ZipFile(zbuf, "w") as zf:
+            zf.writestr(
+                "34100158.csv",
+                "REF_DATE,GEO,UOM,SCALAR_FACTOR,VALUE\n"
+                "2026-11,Alberta,Units,thousands,64.26\n"
+                "2026-11,Canada,Units,millions,1.5\n",
+            )
+        res = harvest_dataset(
+            _spec("statcan_csv_zip", "https://www150.statcan.gc.ca/n1/tbl/csv/34100158-eng.zip", "www150.statcan.gc.ca"),
+            opener=_FakeOpener([zbuf.getvalue()]),  # type: ignore[arg-type]
+        )
+        by_geo = {r["geo"]: r["value"] for r in res.records}
+        self.assertEqual(by_geo["Alberta"], 64260)
+        self.assertEqual(by_geo["Canada"], 1500000)
+
+    def test_ckan_csv_blank_header_alignment_and_pii_skip(self) -> None:
+        search = {"result": {"results": [{"resources": [{"url": "https://open.canada.ca/osfi.csv", "format": "CSV"}]}]}}
+        csv_bytes = (
+            "Company Name,,FI Type Name,Representative Name,Address Line 1,City\n"
+            "Acme Bank,ignored,Banks,Jane Doe,100 Main St,Toronto\n"
+        ).encode("utf-8")
+        # Default mode skips blank headers without column shift and excludes PII columns
+        r1 = harvest_dataset(
+            _spec("ckan_csv", resource_match="osfi.csv"),
+            opener=_FakeOpener([json.dumps(search).encode("utf-8"), csv_bytes]),  # type: ignore[arg-type]
+        )
+        self.assertEqual(r1.records[0]["Company Name"], "Acme Bank")
+        self.assertEqual(r1.records[0]["FI Type Name"], "Banks")
+        self.assertEqual(r1.records[0]["City"], "Toronto")
+        self.assertNotIn("Representative Name", r1.records[0])
+        self.assertNotIn("Address Line 1", r1.records[0])
+
+        # Explicit keep_fields mode (including foreign bank branch with blank Company Name)
+        csv_foreign = (
+            "Company Name,Canadian Trade Company Name,FI Type Name,Representative Name,Address Line 1\n"
+            ",E.SUN Commercial Bank,Banks,Jane Doe,100 Main St\n"
+        ).encode("utf-8")
+        r2 = harvest_dataset(
+            _spec("ckan_csv", resource_match="osfi.csv", keep_fields=["Company Name", "Canadian Trade Company Name", "FI Type Name"]),
+            opener=_FakeOpener([json.dumps(search).encode("utf-8"), csv_foreign]),  # type: ignore[arg-type]
+        )
+        self.assertEqual(list(r2.records[0].keys()), ["Company Name", "Canadian Trade Company Name", "FI Type Name"])
+        self.assertIsNone(r2.records[0]["Company Name"])
+        self.assertEqual(r2.records[0]["Canadian Trade Company Name"], "E.SUN Commercial Bank")
+
+        # null_strings option converts literal placeholder strings (e.g. DineSafe "None") to None
+        ds_pkg = {"result": {"resources": [{"id": "ds-1", "name": "DineSafe", "datastore_active": True, "url": "https://open.canada.ca/d"}]}}
+        ds_rows = {"result": {"records": [{"estName": "Cafe A", "typeDesc": "None", "severity": "M - Minor"}]}}
+        r3 = harvest_dataset(
+            _spec(
+                "ckan_datastore",
+                "https://open.canada.ca/data/api/3/action/package_search?q=dinesafe",
+                keep_fields=["estName", "typeDesc", "severity"],
+                null_strings=["None"],
+            ),
+            opener=_FakeOpener([json.dumps(ds_pkg).encode("utf-8"), json.dumps(ds_rows).encode("utf-8")]),  # type: ignore[arg-type]
+        )
+        self.assertEqual(r3.records[0]["estName"], "Cafe A")
+        self.assertIsNone(r3.records[0]["typeDesc"])
+        self.assertEqual(r3.records[0]["severity"], "M - Minor")
+
+    def test_wave2_harvester_fixes(self) -> None:
+        # 1. HoC MP expenses honorific stripping
+        idx_html = b'<a href="/ProactiveDisclosure/en/members/2027/2?summaryId=abc-123">Q2</a>'
+        q_html = b'<a href="/ProactiveDisclosure/en/members/fed-789/csv">CSV</a>'
+        exp_csv = (
+            "Name,Constituency,Caucus,Salaries,Travel,Hospitality,Contracts\n"
+            '"Alty, Hon. Rebecca",Northwest Territories,Liberal,1000,200,0,0\n'
+            '"Carney, Right Hon. Mark",Nepean,Liberal,2000,300,0,0\n'
+        ).encode("utf-8")
+        r_exp = harvest_dataset(
+            _spec("hoc_mp_expenses", "https://www.ourcommons.ca/ProactiveDisclosure/en/members", "www.ourcommons.ca"),
+            opener=_FakeOpener([idx_html, q_html, exp_csv]),  # type: ignore[arg-type]
+        )
+        names = [r["name"] for r in r_exp.records]
+        self.assertEqual(names, ["Mark Carney", "Rebecca Alty"])
+
+        # 2. LEGISinfo chamber derivation + sort-before-slice
+        bills = [
+            {
+                "NumberCode": "S-1",
+                "LongTitleEn": "Old Senate Bill",
+                "StatusNameEn": "First reading",
+                "OriginatingChamberNameEn": None,
+                "IsSenateBill": True,
+                "OriginatingChamberOrganizationId": 2,
+                "SponsorPersonName": " ",
+                "BillDocumentTypeNameEn": "Senate Public Bill",
+                "PassedSenateFirstReadingDateTime": "2025-05-26T20:00:00-04:00",
+                "ParliamentNumber": 45,
+                "SessionNumber": 1,
+            },
+            {
+                "NumberCode": "C-12",
+                "LongTitleEn": "New House Bill",
+                "StatusNameEn": "Second reading",
+                "OriginatingChamberNameEn": None,
+                "IsHouseBill": True,
+                "OriginatingChamberOrganizationId": 1,
+                "SponsorPersonName": "",
+                "BillDocumentTypeNameEn": "House Government Bill",
+                "LatestCompletedBillStageDateTime": "2026-12-09T10:00:00-05:00",
+                "ParliamentNumber": 45,
+                "SessionNumber": 1,
+            },
+        ]
+        r_bills = harvest_dataset(
+            _spec("parl_legisinfo", "https://www.parl.ca/legisinfo/en/bills/json", "www.parl.ca", max_records=1),
+            opener=_FakeOpener([json.dumps(bills).encode("utf-8")]),  # type: ignore[arg-type]
+        )
+        self.assertEqual(len(r_bills.records), 1)
+        self.assertEqual(r_bills.records[0]["bill_number"], "C-12")
+        self.assertEqual(r_bills.records[0]["chamber"], "House of Commons")
+        self.assertEqual(r_bills.records[0]["sponsor"], "House Government Bill")
+
+        # 3. IRCC TSV rollup emit_other_bucket preserves exact totals
+        tsv = (
+            "EN_YEAR\tEN_COUNTRY_OF_CITIZENSHIP\tTOTAL\n"
+            "2026\tIndia\t500\n"
+            "2026\tChina\t300\n"
+            "2026\tFrance\t120\n"
+            "2026\tBrazil\t80\n"
+        ).encode("utf-8")
+        r_ircc = harvest_dataset(
+            _spec(
+                "ircc_tsv_rollup",
+                "https://www.ircc.canada.ca/study.csv",
+                "www.ircc.canada.ca",
+                group_by=[["EN_YEAR", "year"], ["EN_COUNTRY_OF_CITIZENSHIP", "country"]],
+                value_col="TOTAL",
+                top_n_per_year=3,
+                emit_other_bucket=True,
+            ),
+            opener=_FakeOpener([tsv]),  # type: ignore[arg-type]
+        )
+        self.assertEqual(len(r_ircc.records), 3)
+        self.assertEqual(sum(r["total"] for r in r_ircc.records), 1000)
+        self.assertEqual(r_ircc.records[-1], {"year": 2026, "country": "Other", "total": 200})
+
+        # 4. CKAN datastore compute_total_gov, filter_min, and enrich_cra_ident
+        cra_pkg = {
+            "result": {
+                "results": [
+                    {
+                        "title": "2025 List of charities",
+                        "resources": [
+                            {"id": "fin-1", "name": "Financial data", "datastore_active": True, "url": "https://open.canada.ca/f"},
+                            {"id": "id-1", "name": "Identification", "datastore_active": True, "url": "https://open.canada.ca/i"},
+                        ],
+                    }
+                ]
+            }
+        }
+        fin_rows = {
+            "result": {
+                "records": [
+                    {"BN": "100000001RR0001", "year": 0, "4540": "10", "4550": "20", "4560": None, "4570": None, "4700": "100"},
+                    {"BN": "200000002RR0001", "year": 2025, "4540": "100", "4550": "250", "4560": "50", "4570": None, "4700": "1000"},
+                ]
+            }
+        }
+        id_rows = {"result": {"records": [{"BN": "200000002RR0001", "Legal Name": "Maple Leaf Hospital Foundation"}]}}
+        r_cra = harvest_dataset(
+            _spec(
+                "ckan_datastore",
+                "https://open.canada.ca/data/api/3/action/package_search?q=charities",
+                resource_match="Financial data",
+                rename_fields={"BN": "bn", "year": "year", "4540": "fed_gov_cad", "4550": "prov_gov_cad", "4560": "muni_gov_cad", "4570": "total_gov_cad", "4700": "total_rev_cad"},
+                numeric_fields=["year", "fed_gov_cad", "prov_gov_cad", "muni_gov_cad", "total_gov_cad", "total_rev_cad"],
+                filter_min={"year": 2000},
+                compute_total_gov=True,
+                enrich_cra_ident=True,
+            ),
+            opener=_FakeOpener([json.dumps(cra_pkg).encode("utf-8"), json.dumps(fin_rows).encode("utf-8"), json.dumps(id_rows).encode("utf-8")]),  # type: ignore[arg-type]
+        )
+        self.assertEqual(len(r_cra.records), 1)
+        self.assertEqual(r_cra.records[0]["total_gov_cad"], 400)
+        self.assertEqual(r_cra.records[0]["legal_name"], "Maple Leaf Hospital Foundation")
+
+        # 5. Ontario PSSD pssdfiles.json streaming format
+        pssd_idx = {"2025": {"Compendium": {"en": {"csv": "/pssd-2025.csv"}}}}
+        pssd_csv = (
+            "Sector,Last Name,First Name,Salary,Benefits,Employer,Job Title,Year\n"
+            "Hospitals,Smith,Pat,150000.00,100.00,General Hospital,Director,2025\n"
+            "Hospitals,Brown,Lee,130000.00,50.00,General Hospital,Manager,2025\n"
+        ).encode("utf-8")
+        r_pssd = harvest_dataset(
+            _spec("on_pssd_aggregate", "https://www.ontario.ca/pssdfiles.json", "www.ontario.ca"),
+            opener=_FakeOpener([json.dumps(pssd_idx).encode("utf-8"), pssd_csv]),  # type: ignore[arg-type]
+        )
+        self.assertEqual(len(r_pssd.records), 1)
+        self.assertEqual(r_pssd.records[0]["year"], 2025)
+        self.assertEqual(r_pssd.records[0]["disclosed_count"], 2)
+        self.assertEqual(r_pssd.records[0]["total_salary_cad"], 280000.0)
+        self.assertNotIn("Smith", json.dumps(r_pssd.records))
+        self.assertNotIn("Director", json.dumps(r_pssd.records))
 
 
 if __name__ == "__main__":

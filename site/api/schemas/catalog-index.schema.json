@@ -29,22 +29,148 @@
     },
     "counts": {
       "type": "object",
+      "required": [
+        "total",
+        "mirrored_live",
+        "total_records"
+      ],
       "properties": {
         "total": {
-          "type": "integer"
+          "type": "integer",
+          "minimum": 0
         },
         "mirrored_live": {
-          "type": "integer"
+          "type": "integer",
+          "minimum": 0
         },
         "total_records": {
-          "type": "integer"
+          "type": "integer",
+          "minimum": 0
         }
       }
     },
     "datasets": {
       "type": "array",
       "items": {
-        "type": "object"
+        "type": "object",
+        "required": [
+          "dataset_id",
+          "domain",
+          "tier",
+          "jurisdiction",
+          "cadence",
+          "data_kind",
+          "status",
+          "title_en",
+          "title_fr",
+          "record_count",
+          "license_id",
+          "sha256_json",
+          "sha256_csv"
+        ],
+        "properties": {
+          "dataset_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "federal",
+              "provincial",
+              "territorial",
+              "regional",
+              "municipal"
+            ]
+          },
+          "jurisdiction": {
+            "type": "string"
+          },
+          "cadence": {
+            "type": "string",
+            "enum": [
+              "daily",
+              "weekly",
+              "monthly"
+            ]
+          },
+          "data_kind": {
+            "type": "string",
+            "enum": [
+              "row_level",
+              "catalog_index"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "title_en": {
+            "type": "string"
+          },
+          "title_fr": {
+            "type": "string"
+          },
+          "record_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "mirrored_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "license_id": {
+            "type": "string"
+          },
+          "license_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "attribution_en": {
+            "type": "string"
+          },
+          "attribution_fr": {
+            "type": "string"
+          },
+          "manifest_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "json_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "csv_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sha256_json": {
+            "type": "string",
+            "pattern": "^(|[0-9a-f]{64})$"
+          },
+          "sha256_csv": {
+            "type": "string",
+            "pattern": "^(|[0-9a-f]{64})$"
+          },
+          "bytes_json": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "bytes_csv": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
       }
     }
   }

@@ -1,7 +1,7 @@
 {
   "api_origin": "https://govdata-api.eyeeh.ca",
   "bucket": "eyeeh-govdata-snapshots",
-  "hard_limit_bytes": 9126805504,
+  "hard_limit_bytes": 8500000000,
   "objects": {
     "feeds/updates.xml": {
       "bytes": 37076,
@@ -2819,7 +2819,7 @@
     }
   },
   "schema_version": 1,
-  "soft_limit_bytes": 8589934592,
+  "soft_limit_bytes": 8000000000,
   "total_bytes": 5203411,
   "updated_at": "2026-12-27T22:19:33Z"
 }

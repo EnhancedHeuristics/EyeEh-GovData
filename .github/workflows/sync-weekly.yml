@@ -9,17 +9,21 @@ permissions:
   contents: read
 
 concurrency:
-  group: sync-weekly-eyeeh-govdata
+  group: r2-sync-eyeeh-govdata
   cancel-in-progress: false
 
 jobs:
   sync:
     runs-on: ubuntu-latest
+    environment: production
     timeout-minutes: 15
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          fetch-depth: 20
 
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -32,16 +36,39 @@ jobs:
           node-version: "24"
 
       - name: Mirror weekly datasets and federated portal samples
+        id: sync
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          flags="--out-dir output/r2 --best-effort"
-          if [ -n "${CLOUDFLARE_API_TOKEN}" ] && [ -n "${CLOUDFLARE_ACCOUNT_ID}" ]; then
-            flags="${flags} --publish-r2"
-          else
-            echo "::notice::CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID not set; running harvest dry-run without R2 upload."
+          set -euo pipefail
+          flags="--out-dir output/r2 --best-effort --publish-r2"
+          live="true"
+          if [ -z "${CLOUDFLARE_API_TOKEN}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID}" ]; then
+            echo "::notice::CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID not set; running harvest + R2 publish dry-run."
             flags="${flags} --dry-run"
+            live="false"
           fi
+          echo "published_live=${live}" >> "${GITHUB_OUTPUT}"
           python3 scripts/sync_datasets.py --cadence weekly ${flags}
           python3 scripts/sync_catalog.py ${flags}
+
+      - name: Persist updated R2 manifest
+        if: (success() || failure()) && steps.sync.outputs.published_live == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- state/r2-manifest.json; then
+            echo "No changes to state/r2-manifest.json."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/r2-manifest.json
+          git commit -m "chore(sync): update r2-manifest.json (weekly) [skip ci]"
+          auth_header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "${GITHUB_TOKEN}" | base64 | tr -d '\n')"
+          if ! git -c "http.${GITHUB_SERVER_URL}/.extraheader=${auth_header}" push origin HEAD:main; then
+            git -c "http.${GITHUB_SERVER_URL}/.extraheader=${auth_header}" pull --rebase origin main
+            git -c "http.${GITHUB_SERVER_URL}/.extraheader=${auth_header}" push origin HEAD:main
+          fi

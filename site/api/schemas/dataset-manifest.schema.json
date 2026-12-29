@@ -45,11 +45,37 @@
     "title_fr": {
       "type": "string"
     },
+    "summary_en": {
+      "type": "string"
+    },
+    "summary_fr": {
+      "type": "string"
+    },
     "publisher_en": {
       "type": "string"
     },
     "publisher_fr": {
       "type": "string"
+    },
+    "upstream_portal_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "upstream_download_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "upstream_etag": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "upstream_last_modified": {
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "license_id": {
       "type": "string"
@@ -58,13 +84,26 @@
       "type": "string",
       "format": "uri"
     },
-    "upstream_portal_url": {
-      "type": "string",
-      "format": "uri"
+    "attribution_en": {
+      "type": "string"
+    },
+    "attribution_fr": {
+      "type": "string"
     },
     "mirrored_at": {
       "type": "string",
       "format": "date-time"
+    },
+    "sync_cadence": {
+      "type": "string",
+      "enum": [
+        "daily",
+        "weekly",
+        "monthly"
+      ]
+    },
+    "note": {
+      "type": "string"
     },
     "record_count": {
       "type": "integer",

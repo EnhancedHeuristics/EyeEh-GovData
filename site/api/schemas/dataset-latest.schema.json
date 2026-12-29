@@ -16,20 +16,41 @@
       "const": 1
     },
     "dataset_id": {
-      "type": "string"
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
     },
     "partition": {
       "type": "string"
     },
     "mirrored_at": {
-      "type": "string"
+      "type": "string",
+      "format": "date-time"
     },
     "record_count": {
       "type": "integer",
       "minimum": 0
     },
     "fields": {
-      "type": "array"
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "string",
+              "number"
+            ]
+          }
+        }
+      }
     },
     "records": {
       "type": "array",

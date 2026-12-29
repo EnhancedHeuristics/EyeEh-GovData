@@ -43,6 +43,16 @@
       "mirror_allowed": true
     },
     {
+      "license_id": "Parl-Canada-Open",
+      "name_en": "Parliament of Canada Important Notices (Open Parliamentary Data)",
+      "name_fr": "Avis importants du Parlement du Canada (données parlementaires ouvertes)",
+      "jurisdiction": "CA",
+      "url": "https://www.ourcommons.ca/en/important-notices",
+      "attribution_en": "Source: Parliament of Canada / House of Commons Open Data. Reproduced in accordance with Parliament of Canada Important Notices.",
+      "attribution_fr": "Source : Parlement du Canada / Données ouvertes de la Chambre des communes. Reproduit conformément aux avis importants du Parlement du Canada.",
+      "mirror_allowed": true
+    },
+    {
       "license_id": "OGL-BC-2.0",
       "name_en": "Open Government Licence — British Columbia (2.0)",
       "name_fr": "Licence du gouvernement ouvert — Colombie-Britannique (2.0)",

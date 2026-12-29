@@ -60,6 +60,50 @@ class NormalizeTests(unittest.TestCase):
                 artifacts=[],
             )
 
+    def test_strip_html_removes_c0_control_chars_preserves_whitespace_and_accents(self) -> None:
+        raw = "Montr\u00e9al\x00\x07\x08\x0b\x0c\x1f\x7f\tQu\u00e9bec\n<b>Canada</b>"
+        cleaned = strip_html(raw)
+        self.assertEqual(cleaned, "Montr\u00e9al Qu\u00e9bec Canada")
+        for ch in ("\x00", "\x07", "\x08", "\x0b", "\x0c", "\x1f", "\x7f"):
+            self.assertNotIn(ch, cleaned)
+
+    def test_canonical_json_bytes_rejects_nan_and_inf(self) -> None:
+        for bad in (float("nan"), float("inf"), float("-inf")):
+            with self.subTest(bad=bad):
+                with self.assertRaises(ValueError):
+                    canonical_json_bytes({"value": bad})
+
+    def test_build_provenance_manifest_note_and_download_url(self) -> None:
+        licenses = json.loads((REPO_ROOT / "config" / "licenses.json").read_text(encoding="utf-8"))["licenses"]
+        lic_by_id = {lic["license_id"]: lic for lic in licenses}
+        datasets = json.loads((REPO_ROOT / "config" / "datasets.json").read_text(encoding="utf-8"))["datasets"]
+        ds = datasets[0]
+        digest = sha256_hex(b"sample")
+        manifest = build_provenance_manifest(
+            dataset=ds,
+            licenses_by_id=lic_by_id,
+            record_count=5,
+            fields=[{"name": "id", "type": "string"}],
+            artifacts=[{"format": "json", "path": "/v1/datasets/test/latest.json", "bytes": 6, "sha256": digest}],
+            mirrored_at="2026-12-27T20:00:00Z",
+            publisher_en="Treasury Board",
+            publisher_fr="Conseil du Tr\u00e9sor",
+            note="<b>Quarter 2026Q2</b>\x07",
+            upstream_download_url="https://open.canada.ca/data/resolved.json",
+        )
+        self.assertEqual(manifest["note"], "Quarter 2026Q2")
+        self.assertEqual(manifest["upstream_download_url"], "https://open.canada.ca/data/resolved.json")
+
+        manifest_no_note = build_provenance_manifest(
+            dataset=ds,
+            licenses_by_id=lic_by_id,
+            record_count=5,
+            fields=[{"name": "id", "type": "string"}],
+            artifacts=[{"format": "json", "path": "/v1/datasets/test/latest.json", "bytes": 6, "sha256": digest}],
+            mirrored_at="2026-12-27T20:00:00Z",
+        )
+        self.assertNotIn("note", manifest_no_note)
+
 
 if __name__ == "__main__":
     unittest.main()

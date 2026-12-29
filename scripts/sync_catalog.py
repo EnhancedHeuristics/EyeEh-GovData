@@ -7,7 +7,9 @@ import argparse
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+import re
 import sys
+import time
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -24,6 +26,19 @@ PROTOCOL_TO_HARVESTER = {
     "opendatasoft": ("opendatasoft_catalog", "/catalog/datasets?limit=15"),
     "arcgis_hub": ("dcat_catalog", ""),
 }
+
+_TRANSIENT_5XX_RE = re.compile(r"\bHTTP\s+50[0234]\b")
+
+
+def _harvest_with_5xx_retry(spec: dict[str, Any]) -> Any:
+    """Harvest a portal catalog with one retry on transient 5xx responses."""
+    try:
+        return harvest_dataset(spec)
+    except Exception as exc:  # noqa: BLE001
+        if _TRANSIENT_5XX_RE.search(str(exc)):
+            time.sleep(2.0)
+            return harvest_dataset(spec)
+        raise
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -47,6 +62,7 @@ def main(argv: list[str] | None = None) -> int:
             "tier": p["tier"],
             "jurisdiction": p["jurisdiction"],
             "name_en": p["name_en"],
+            "name_fr": p.get("name_fr", p["name_en"]),
             "protocol": proto,
             "portal_url": p["portal_url"],
             "status": "directory_only",
@@ -70,7 +86,7 @@ def main(argv: list[str] | None = None) -> int:
                 "max_records": 15,
             }
             try:
-                res = harvest_dataset(spec)
+                res = _harvest_with_5xx_retry(spec)
                 entry["status"] = "ok"
                 entry["sampled_count"] = len(res.records)
                 entry["samples"] = res.records[:10]
@@ -102,9 +118,14 @@ def main(argv: list[str] | None = None) -> int:
             out_dir,
             REPO_ROOT / "state" / "r2-manifest.json",
             cache_control=edge_cfg["cache_control_mutable"],
+            immutable_cache_control=edge_cfg["cache_control_immutable_shard"],
             dry_run=args.dry_run,
+            only_keys={"v1/catalog/federated-portals.json"},
         )
-        print(f"r2_publish: uploaded={summary.uploaded} skipped={summary.skipped_unchanged} total_bytes={summary.total_bytes}")
+        mode = "DRY-RUN" if args.dry_run else "UPLOADED"
+        print(
+            f"r2_publish {mode}: uploaded={summary.uploaded} skipped={summary.skipped_unchanged} total_bytes={summary.total_bytes}"
+        )
     return 0
 
 

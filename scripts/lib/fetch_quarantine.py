@@ -8,7 +8,9 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 import ipaddress
 import re
-from typing import Iterable
+import socket
+import time
+from typing import Callable, Iterable
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -16,9 +18,14 @@ import urllib.request
 USER_AGENT = "EyeEh-GovDataMirror/1.0 (+https://govdata.eyeeh.ca)"
 DEFAULT_MAX_BYTES = 5 * 1024 * 1024
 MAX_REDIRECTS = 1
+MAX_TRANSIENT_RETRIES = 1
+MAX_INLINE_429_WAIT_S = 5
 STREAM_CHUNK_BYTES = 64 * 1024
 MIN_RETRY_AFTER_S = 60
 MAX_RETRY_AFTER_S = 86400
+_TRANSIENT_STATUSES = frozenset({502, 503, 504})
+_NAT64_WELL_KNOWN_NET = ipaddress.IPv6Network("64:ff9b::/96")
+_NAT64_LOCAL_USE_NET = ipaddress.IPv6Network("64:ff9b:1::/48")
 
 PUBLIC_FQDN_RE = re.compile(
     r"^(?=.{4,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$"
@@ -56,12 +63,16 @@ def validate_public_https_url(
         raise QuarantineError(f"{label} must be a non-empty https:// URL")
     if any(ord(ch) < 0x20 or ord(ch) == 0x7F or ch.isspace() or ch == "\\" for ch in url):
         raise QuarantineError(f"{label} contains control, whitespace, or backslash characters")
+    if "#" in url:
+        raise QuarantineError(f"{label} must not contain a URL fragment")
 
     parsed = urllib.parse.urlparse(url)
     if parsed.scheme != "https":
         raise QuarantineError(f"{label} must use https:// scheme")
     if parsed.username is not None or parsed.password is not None:
         raise QuarantineError(f"{label} must not contain URL credentials")
+    if parsed.netloc.endswith(":"):
+        raise QuarantineError(f"{label} must not have an empty port")
 
     try:
         port = parsed.port
@@ -98,6 +109,39 @@ def validate_public_https_url(
     return url
 
 
+def _validate_resolved_ips(host: str, port: int = 443) -> None:
+    """Resolve host via DNS and reject any non-public, private, loopback, or link-local IP."""
+    try:
+        infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+    except OSError as exc:
+        raise QuarantineError(f"DNS lookup failed for {host!r}: {exc}") from exc
+    if not infos:
+        raise QuarantineError(f"DNS lookup returned no addresses for {host!r}")
+    for info in infos:
+        raw_addr = str(info[4][0]).split("%", 1)[0]
+        try:
+            ip = ipaddress.ip_address(raw_addr)
+        except ValueError as exc:
+            raise QuarantineError(f"Invalid resolved IP {raw_addr!r} for {host!r}") from exc
+        if isinstance(ip, ipaddress.IPv6Address):
+            if ip in _NAT64_LOCAL_USE_NET:
+                raise QuarantineError(f"DNS resolved {host!r} to local-use NAT64 IP {ip}")
+            if ip in _NAT64_WELL_KNOWN_NET:
+                ip = ipaddress.IPv4Address(int(ip) & 0xFFFFFFFF)
+            elif ip.ipv4_mapped is not None:
+                ip = ip.ipv4_mapped
+        if (
+            not ip.is_global
+            or ip.is_private
+            or ip.is_loopback
+            or ip.is_link_local
+            or ip.is_multicast
+            or ip.is_reserved
+            or ip.is_unspecified
+        ):
+            raise QuarantineError(f"DNS resolved {host!r} to non-public IP {ip}")
+
+
 def parse_retry_after(value: str | None, default_seconds: int = 360) -> int:
     """Parse numeric seconds or HTTP-date Retry-After header clamped to [60, 86400]."""
     if not value or not value.strip():
@@ -130,16 +174,32 @@ def _read_bounded(stream: object, max_bytes: int) -> bytes:
     return b"".join(chunks)
 
 
-def fetch_bytes_quarantined(
+def _stream_bounded(stream: object, max_bytes: int, on_chunk: Callable[[bytes], None]) -> None:
+    total = 0
+    read = getattr(stream, "read")
+    while True:
+        chunk = read(STREAM_CHUNK_BYTES)
+        if not chunk:
+            break
+        total += len(chunk)
+        if total > max_bytes:
+            raise QuarantineError(f"Response exceeded max_bytes cap ({max_bytes})")
+        on_chunk(chunk)
+
+
+def _fetch_quarantined_impl(
     url: str,
     allowed_hosts: Iterable[str],
-    max_bytes: int = DEFAULT_MAX_BYTES,
-    timeout_s: float = 15.0,
-    etag: str | None = None,
-    last_modified: str | None = None,
-    opener: urllib.request.OpenerDirector | None = None,
+    *,
+    max_bytes: int,
+    timeout_s: float,
+    etag: str | None,
+    last_modified: str | None,
+    opener: urllib.request.OpenerDirector | None,
+    check_dns: bool | None,
+    sleep_fn: Callable[[float], None] | None,
+    on_chunk: Callable[[bytes], None] | None,
 ) -> FetchResult:
-    """Fetch HTTPS bytes with strict host allowlisting, 1 redirect hop, and streaming byte cap."""
     if max_bytes <= 0:
         raise QuarantineError("max_bytes must be positive")
     allowed = tuple(h.strip().lower() for h in allowed_hosts if h and h.strip())
@@ -155,10 +215,20 @@ def fetch_bytes_quarantined(
     if last_modified:
         headers["If-Modified-Since"] = last_modified
 
-    director = opener or urllib.request.build_opener(_NoRedirectHandler())
+    should_check_dns = check_dns if check_dns is not None else (opener is None)
+    director = opener or urllib.request.build_opener(
+        urllib.request.ProxyHandler({}),
+        _NoRedirectHandler(),
+    )
+    do_sleep = sleep_fn if sleep_fn is not None else (time.sleep if opener is None else (lambda _s: None))
     redirects_used = 0
+    retries_used = 0
 
     while True:
+        if should_check_dns:
+            host = (urllib.parse.urlparse(current_url).hostname or "").lower()
+            _validate_resolved_ips(host, 443)
+
         req = urllib.request.Request(current_url, headers=headers, method="GET")
         try:
             with director.open(req, timeout=timeout_s) as resp:
@@ -180,7 +250,11 @@ def fetch_bytes_quarantined(
                         raise QuarantineError(
                             f"Content-Length {content_length.strip()} exceeds max_bytes ({max_bytes})"
                         )
-                body = _read_bounded(resp, max_bytes)
+                if on_chunk is not None:
+                    _stream_bounded(resp, max_bytes, on_chunk)
+                    body = b""
+                else:
+                    body = _read_bounded(resp, max_bytes)
                 return FetchResult(
                     url=current_url,
                     status=int(status),
@@ -217,8 +291,21 @@ def fetch_bytes_quarantined(
                     )
                     redirects_used += 1
                     continue
+                if code in _TRANSIENT_STATUSES and retries_used < MAX_TRANSIENT_RETRIES:
+                    retries_used += 1
+                    do_sleep(1.0)
+                    continue
                 if code == 429:
-                    retry_s = parse_retry_after(resp_headers.get("Retry-After"))
+                    raw_ra = (resp_headers.get("Retry-After") or "").strip()
+                    if (
+                        raw_ra.isdigit()
+                        and 0 < int(raw_ra) <= MAX_INLINE_429_WAIT_S
+                        and retries_used < MAX_TRANSIENT_RETRIES
+                    ):
+                        retries_used += 1
+                        do_sleep(float(int(raw_ra)))
+                        continue
+                    retry_s = parse_retry_after(raw_ra)
                     return FetchResult(
                         url=current_url,
                         status=429,
@@ -238,3 +325,58 @@ def fetch_bytes_quarantined(
                 )
             finally:
                 err.close()
+
+
+def fetch_bytes_quarantined(
+    url: str,
+    allowed_hosts: Iterable[str],
+    max_bytes: int = DEFAULT_MAX_BYTES,
+    timeout_s: float = 15.0,
+    etag: str | None = None,
+    last_modified: str | None = None,
+    opener: urllib.request.OpenerDirector | None = None,
+    *,
+    check_dns: bool | None = None,
+    sleep_fn: Callable[[float], None] | None = None,
+) -> FetchResult:
+    """Fetch HTTPS bytes with strict host allowlisting, DNS IP validation, 1 redirect hop, and byte cap."""
+    return _fetch_quarantined_impl(
+        url,
+        allowed_hosts,
+        max_bytes=max_bytes,
+        timeout_s=timeout_s,
+        etag=etag,
+        last_modified=last_modified,
+        opener=opener,
+        check_dns=check_dns,
+        sleep_fn=sleep_fn,
+        on_chunk=None,
+    )
+
+
+def fetch_stream_quarantined(
+    url: str,
+    allowed_hosts: Iterable[str],
+    on_chunk: Callable[[bytes], None],
+    *,
+    max_bytes: int = DEFAULT_MAX_BYTES,
+    timeout_s: float = 30.0,
+    etag: str | None = None,
+    last_modified: str | None = None,
+    opener: urllib.request.OpenerDirector | None = None,
+    check_dns: bool | None = None,
+    sleep_fn: Callable[[float], None] | None = None,
+) -> FetchResult:
+    """Stream HTTPS response chunks through on_chunk with strict quarantine and bounded byte cap."""
+    return _fetch_quarantined_impl(
+        url,
+        allowed_hosts,
+        max_bytes=max_bytes,
+        timeout_s=timeout_s,
+        etag=etag,
+        last_modified=last_modified,
+        opener=opener,
+        check_dns=check_dns,
+        sleep_fn=sleep_fn,
+        on_chunk=on_chunk,
+    )

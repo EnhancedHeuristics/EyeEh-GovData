@@ -7,8 +7,15 @@
 - Federated Portals: https://govdata-api.eyeeh.ca/v1/catalog/federated-portals.json
 - Atom Feed: https://govdata-api.eyeeh.ca/feeds/updates.xml
 - Dataset Explorer: https://govdata.eyeeh.ca/explore/
+- Jurisdictions Directory (CA + 13 P/Ts): https://govdata.eyeeh.ca/jurisdictions/
+- Domain — Public Spending, Contracts & Grants: https://govdata.eyeeh.ca/domains/spending/
+- Domain — Business, Charity & Regulator Registries: https://govdata.eyeeh.ca/domains/registries/
+- Domain — Legislation, Parliament & Gazettes: https://govdata.eyeeh.ca/domains/legislation/
+- Domain — Health, Safety Recalls & Environment: https://govdata.eyeeh.ca/domains/health-environment/
+- Domain — Statistics, Demographics & Economy: https://govdata.eyeeh.ca/domains/economy-stats/
+- Domain — Regional & Municipal Open Data: https://govdata.eyeeh.ca/domains/regional-municipal/
 - Live Briefings: https://govdata.eyeeh.ca/insights/
-- Parliament (343 MPs, Expenses & Votes): https://govdata.eyeeh.ca/parliament/
+- Parliament (Sitting MPs, Expenses & Votes): https://govdata.eyeeh.ca/parliament/
 - Immigration, Permits & LMIA: https://govdata.eyeeh.ca/immigration/
 - Parliament Dossiers JSON: https://govdata-api.eyeeh.ca/v1/catalog/parliament-dossiers.json
 - Immigration Summary JSON: https://govdata-api.eyeeh.ca/v1/catalog/immigration-summary.json

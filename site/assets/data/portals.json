@@ -59,7 +59,7 @@
       "authority_fr": "Parlement du Canada",
       "protocol": "rest_json",
       "portal_url": "https://www.parl.ca/legisinfo/en/bills",
-      "license_id": "SI-97-5-Federal-Law",
+      "license_id": "Parl-Canada-Open",
       "languages": [
         "en",
         "fr"
@@ -89,7 +89,7 @@
       "name_fr": "Rappels et avis de sécurité (Canada)",
       "authority_en": "Health Canada, CFIA, Transport Canada & ECCC",
       "authority_fr": "Santé Canada, ACIA, Transports Canada et ECCC",
-      "protocol": "rest_json",
+      "protocol": "csv_tables",
       "portal_url": "https://recalls-rappels.canada.ca/en",
       "license_id": "OGL-Canada-2.0",
       "languages": [
@@ -123,7 +123,7 @@
       "authority_fr": "Chambre des communes du Canada",
       "protocol": "csv_tables",
       "portal_url": "https://www.ourcommons.ca/Members/en",
-      "license_id": "SI-97-5-Federal-Law",
+      "license_id": "Parl-Canada-Open",
       "languages": [
         "en",
         "fr"
@@ -138,7 +138,7 @@
       "authority_en": "Immigration, Refugees and Citizenship Canada",
       "authority_fr": "Immigration, Réfugiés et Citoyenneté Canada",
       "protocol": "csv_tables",
-      "portal_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/",
+      "portal_url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/reports-statistics/statistics-open-data.html",
       "license_id": "OGL-Canada-2.0",
       "languages": [
         "en",
@@ -277,7 +277,7 @@
       "name_fr": "Données ouvertes de l'Île-du-Prince-Édouard",
       "authority_en": "Government of Prince Edward Island",
       "authority_fr": "Gouvernement de l'Île-du-Prince-Édouard",
-      "protocol": "socrata_soda",
+      "protocol": "arcgis_hub",
       "portal_url": "https://data.princeedwardisland.ca/",
       "license_id": "OGL-PEI-1.0",
       "languages": [
@@ -340,7 +340,7 @@
       "authority_en": "Government of Nunavut",
       "authority_fr": "Gouvernement du Nunavut",
       "protocol": "csv_tables",
-      "portal_url": "https://www.gov.nu.ca/en/stats",
+      "portal_url": "https://www.gov.nu.ca/en/department-finance",
       "license_id": "OGL-Nunavut-1.0",
       "languages": [
         "en",

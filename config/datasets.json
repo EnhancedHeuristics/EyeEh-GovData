@@ -25,13 +25,18 @@
       "status": "active",
       "data_kind": "row_level",
       "resource_match": "Contracts over",
+      "datastore_sort": "contract_date desc",
       "keep_fields": [
+        "reference_number",
         "vendor_name",
         "owner_org_title",
         "contract_date",
         "contract_value",
         "description_en",
         "delivery_date"
+      ],
+      "numeric_fields": [
+        "contract_value"
       ]
     },
     {
@@ -56,13 +61,18 @@
       "summary_fr": "Extrait ligne par ligne des subventions et contributions fédérales via le magasin de données ouvertes.",
       "status": "active",
       "data_kind": "row_level",
+      "datastore_sort": "agreement_start_date desc",
       "keep_fields": [
+        "ref_number",
         "recipient_legal_name",
         "owner_org_title",
         "agreement_start_date",
         "agreement_value",
         "prog_name_en",
         "recipient_province"
+      ],
+      "numeric_fields": [
+        "agreement_value"
       ],
       "exclude_match": "Nothing to Report"
     },
@@ -77,9 +87,10 @@
       "harvester": "on_pssd_aggregate",
       "max_records": 250,
       "max_bytes": 26214400,
-      "upstream_url": "https://data.ontario.ca/api/3/action/package_search?q=public+sector+salary+disclosure&rows=100",
-      "portal_page_url": "https://data.ontario.ca/dataset/public-sector-salary-disclosure",
+      "upstream_url": "https://www.ontario.ca/public-sector-salary-disclosure_artifacts/pssdfiles.json",
+      "portal_page_url": "https://www.ontario.ca/page/public-sector-salary-disclosure",
       "allowed_hosts": [
+        "www.ontario.ca",
         "data.ontario.ca"
       ],
       "title_en": "Ontario Public Sector Salary Disclosure (Aggregate)",
@@ -177,6 +188,15 @@
         "open.canada.ca",
         "opencanada.blob.core.windows.net"
       ],
+      "keep_fields": [
+        "Company Name",
+        "Canadian Trade Company Name",
+        "FI Type Name",
+        "FI Group Name",
+        "FI Industry Name",
+        "City",
+        "Province State"
+      ],
       "title_en": "OSFI Federally Regulated Financial Institutions",
       "title_fr": "Institutions financières fédérales réglementées par le BSIF",
       "summary_en": "Open roster of banks, trust/loan companies, and federally regulated insurers published by OSFI via Open Canada.",
@@ -247,7 +267,8 @@
       "harvester": "ckan_datastore",
       "max_records": 150,
       "max_bytes": 5242880,
-      "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=title:%222025+List+of+charities%22&rows=1",
+      "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=title:%22List+of+charities%22&rows=25",
+      "pick_package": "latest_year",
       "portal_page_url": "https://open.canada.ca/en/open-data",
       "allowed_hosts": [
         "open.canada.ca"
@@ -304,7 +325,7 @@
       "harvester": "bc_orgbook",
       "max_records": 100,
       "max_bytes": 5242880,
-      "upstream_url": "https://orgbook.gov.bc.ca/api/v4/search/topic?q=credit+union&inactive=false&latest=true",
+      "upstream_url": "https://orgbook.gov.bc.ca/api/v4/search/topic?q=credit+union&inactive=false&latest=true&page_size=100",
       "portal_page_url": "https://orgbook.gov.bc.ca/",
       "allowed_hosts": [
         "orgbook.gov.bc.ca"
@@ -322,7 +343,7 @@
       "tier": "federal",
       "jurisdiction": "CA",
       "portal_id": "ca-parl-legisinfo",
-      "license_id": "SI-97-5-Federal-Law",
+      "license_id": "Parl-Canada-Open",
       "cadence": "daily",
       "harvester": "parl_legisinfo",
       "max_records": 250,
@@ -345,7 +366,7 @@
       "tier": "federal",
       "jurisdiction": "CA",
       "portal_id": "ca-justice-laws",
-      "license_id": "SI-97-5-Federal-Law",
+      "license_id": "OGL-Canada-2.0",
       "cadence": "monthly",
       "harvester": "ckan_search",
       "max_records": 100,
@@ -515,6 +536,10 @@
       "summary_fr": "Inspections alimentaires DineSafe de Toronto ligne par ligne via le magasin CKAN municipal.",
       "status": "active",
       "data_kind": "row_level",
+      "datastore_sort": "inspectionDate desc",
+      "null_strings": [
+        "None"
+      ],
       "keep_fields": [
         "estName",
         "typeDesc",
@@ -522,6 +547,9 @@
         "inspectionDate",
         "severity",
         "deficiencyDesc",
+        "amountFined"
+      ],
+      "numeric_fields": [
         "amountFined"
       ]
     },
@@ -582,7 +610,7 @@
       "harvester": "ckan_search",
       "max_records": 100,
       "max_bytes": 5242880,
-      "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=Newfoundland+and+Labrador&rows=25",
+      "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=Newfoundland+and+Labrador&sort=metadata_modified+desc&rows=25",
       "portal_page_url": "https://open.canada.ca/en/open-data",
       "allowed_hosts": [
         "open.canada.ca"
@@ -605,7 +633,7 @@
       "harvester": "ckan_search",
       "max_records": 100,
       "max_bytes": 5242880,
-      "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=Yukon&rows=25",
+      "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=Yukon&sort=metadata_modified+desc&rows=25",
       "portal_page_url": "https://open.canada.ca/en/open-data",
       "allowed_hosts": [
         "open.canada.ca"
@@ -628,7 +656,7 @@
       "harvester": "ckan_search",
       "max_records": 100,
       "max_bytes": 5242880,
-      "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=Northwest+Territories&rows=25",
+      "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=Northwest+Territories&sort=metadata_modified+desc&rows=25",
       "portal_page_url": "https://open.canada.ca/en/open-data",
       "allowed_hosts": [
         "open.canada.ca"
@@ -790,7 +818,7 @@
       "harvester": "ckan_search",
       "max_records": 100,
       "max_bytes": 5242880,
-      "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=New+Brunswick&rows=25",
+      "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=New+Brunswick&sort=metadata_modified+desc&rows=25",
       "portal_page_url": "https://open.canada.ca/en/open-data",
       "allowed_hosts": [
         "open.canada.ca"
@@ -813,7 +841,7 @@
       "harvester": "ckan_search",
       "max_records": 100,
       "max_bytes": 5242880,
-      "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=Prince+Edward+Island&rows=25",
+      "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=Prince+Edward+Island&sort=metadata_modified+desc&rows=25",
       "portal_page_url": "https://open.canada.ca/en/open-data",
       "allowed_hosts": [
         "open.canada.ca"
@@ -836,7 +864,7 @@
       "harvester": "ckan_search",
       "max_records": 100,
       "max_bytes": 5242880,
-      "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=Nunavut&rows=25",
+      "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=Nunavut&sort=metadata_modified+desc&rows=25",
       "portal_page_url": "https://open.canada.ca/en/open-data",
       "allowed_hosts": [
         "open.canada.ca"
@@ -1193,6 +1221,7 @@
       "summary_en": "Aggregate daily occupancy, bed/room capacity, and sector metrics from City of Toronto shelter services (no personal data).",
       "summary_fr": "Occupation quotidienne agrégée et capacité des refuges municipaux de Toronto (aucune donnée personnelle).",
       "status": "active",
+      "datastore_sort": "OCCUPANCY_DATE desc",
       "keep_fields": [
         "OCCUPANCY_DATE",
         "ORGANIZATION_NAME",
@@ -1200,7 +1229,18 @@
         "SECTOR",
         "CAPACITY_ACTUAL_BED",
         "OCCUPIED_BEDS",
-        "OCCUPANCY_RATE_BEDS"
+        "OCCUPANCY_RATE_BEDS",
+        "CAPACITY_ACTUAL_ROOM",
+        "OCCUPIED_ROOMS",
+        "OCCUPANCY_RATE_ROOMS"
+      ],
+      "numeric_fields": [
+        "CAPACITY_ACTUAL_BED",
+        "OCCUPIED_BEDS",
+        "OCCUPANCY_RATE_BEDS",
+        "CAPACITY_ACTUAL_ROOM",
+        "OCCUPIED_ROOMS",
+        "OCCUPANCY_RATE_ROOMS"
       ]
     },
     {
@@ -1254,7 +1294,7 @@
         "localarea",
         "issueddate"
       ],
-      "upstream_url": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/business-licences/records?limit=100",
+      "upstream_url": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/business-licences/records?limit=100&order_by=issueddate%20DESC",
       "portal_page_url": "https://opendata.vancouver.ca/explore/dataset/business-licences/",
       "allowed_hosts": [
         "opendata.vancouver.ca"
@@ -1287,7 +1327,10 @@
         "communityname",
         "estprojectcost"
       ],
-      "upstream_url": "https://data.calgary.ca/resource/c2es-76ed.json?$limit=100",
+      "numeric_fields": [
+        "estprojectcost"
+      ],
+      "upstream_url": "https://data.calgary.ca/resource/c2es-76ed.json?$limit=100&$where=issueddate%20IS%20NOT%20NULL&$order=issueddate%20DESC",
       "portal_page_url": "https://data.calgary.ca/Business-and-Economic-Activity/Building-Permits/c2es-76ed",
       "allowed_hosts": [
         "data.calgary.ca"
@@ -1310,7 +1353,18 @@
       "data_kind": "row_level",
       "max_records": 100,
       "max_bytes": 5242880,
-      "upstream_url": "https://data.winnipeg.ca/resource/vrzk-mj7v.json?$limit=100",
+      "keep_fields": [
+        "timestamp",
+        "wait_time",
+        "talk_time",
+        "wait_time_seconds",
+        "talk_time_seconds"
+      ],
+      "numeric_fields": [
+        "wait_time_seconds",
+        "talk_time_seconds"
+      ],
+      "upstream_url": "https://data.winnipeg.ca/resource/vrzk-mj7v.json?$limit=100&$order=timestamp%20DESC",
       "portal_page_url": "https://data.winnipeg.ca/Contact-Centre-311/311-Call-Wait-Times/vrzk-mj7v",
       "allowed_hosts": [
         "data.winnipeg.ca"
@@ -1327,7 +1381,7 @@
       "tier": "federal",
       "jurisdiction": "CA",
       "portal_id": "ca-ourcommons",
-      "license_id": "SI-97-5-Federal-Law",
+      "license_id": "Parl-Canada-Open",
       "cadence": "weekly",
       "harvester": "direct_csv",
       "data_kind": "row_level",
@@ -1361,7 +1415,7 @@
       "tier": "federal",
       "jurisdiction": "CA",
       "portal_id": "ca-ourcommons",
-      "license_id": "SI-97-5-Federal-Law",
+      "license_id": "Parl-Canada-Open",
       "cadence": "daily",
       "harvester": "direct_csv",
       "data_kind": "row_level",
@@ -1404,11 +1458,11 @@
       "tier": "federal",
       "jurisdiction": "CA",
       "portal_id": "ca-ourcommons",
-      "license_id": "SI-97-5-Federal-Law",
+      "license_id": "Parl-Canada-Open",
       "cadence": "weekly",
       "harvester": "hoc_mp_expenses",
       "data_kind": "row_level",
-      "max_records": 400,
+      "max_records": 500,
       "max_bytes": 5242880,
       "upstream_url": "https://www.ourcommons.ca/ProactiveDisclosure/en/members",
       "portal_page_url": "https://www.ourcommons.ca/ProactiveDisclosure/en/members",
@@ -1431,12 +1485,13 @@
       "cadence": "monthly",
       "harvester": "ircc_tsv_rollup",
       "data_kind": "row_level",
-      "max_records": 350,
+      "max_records": 800,
       "max_bytes": 10485760,
       "upstream_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/ODP-PR-PT_IMMCAT.csv",
-      "portal_page_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/",
+      "portal_page_url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/reports-statistics/statistics-open-data.html",
       "allowed_hosts": [
-        "www.ircc.canada.ca"
+        "www.ircc.canada.ca",
+        "www.canada.ca"
       ],
       "group_by": [
         ["EN_YEAR", "year"],
@@ -1444,7 +1499,8 @@
         ["EN_IMMIGRATION_CATEGORY-MAIN_CATEGORY", "category"]
       ],
       "value_col": "TOTAL",
-      "top_n_per_year": 35,
+      "top_n_per_year": 65,
+      "emit_other_bucket": true,
       "title_en": "IRCC Permanent Residents by Province & Category",
       "title_fr": "IRCC — Résidents permanents par province et catégorie",
       "summary_en": "Annual rollup of official IRCC permanent resident admissions grouped by province/territory and main immigration category.",
@@ -1461,12 +1517,13 @@
       "cadence": "monthly",
       "harvester": "ircc_tsv_rollup",
       "data_kind": "row_level",
-      "max_records": 300,
+      "max_records": 350,
       "max_bytes": 5242880,
       "upstream_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/ODP-PR-Citz.csv",
-      "portal_page_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/",
+      "portal_page_url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/reports-statistics/statistics-open-data.html",
       "allowed_hosts": [
-        "www.ircc.canada.ca"
+        "www.ircc.canada.ca",
+        "www.canada.ca"
       ],
       "group_by": [
         ["EN_YEAR", "year"],
@@ -1474,6 +1531,7 @@
       ],
       "value_col": "TOTAL",
       "top_n_per_year": 25,
+      "emit_other_bucket": true,
       "title_en": "IRCC Permanent Residents by Country of Citizenship",
       "title_fr": "IRCC — Résidents permanents par pays de citoyenneté",
       "summary_en": "Annual rollup of top countries of citizenship for official IRCC permanent resident admissions (rounded source cube).",
@@ -1490,12 +1548,13 @@
       "cadence": "monthly",
       "harvester": "ircc_tsv_rollup",
       "data_kind": "row_level",
-      "max_records": 300,
+      "max_records": 350,
       "max_bytes": 5242880,
       "upstream_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/ODP-TR-Study-IS_CITZ.csv",
-      "portal_page_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/",
+      "portal_page_url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/reports-statistics/statistics-open-data.html",
       "allowed_hosts": [
-        "www.ircc.canada.ca"
+        "www.ircc.canada.ca",
+        "www.canada.ca"
       ],
       "group_by": [
         ["EN_YEAR", "year"],
@@ -1503,6 +1562,7 @@
       ],
       "value_col": "TOTAL",
       "top_n_per_year": 25,
+      "emit_other_bucket": true,
       "title_en": "IRCC Study Permit Holders by Citizenship",
       "title_fr": "IRCC — Titulaires de permis d'études par citoyenneté",
       "summary_en": "Annual rollup of international study permit holders grouped by top country of citizenship from official IRCC open data.",
@@ -1519,12 +1579,13 @@
       "cadence": "monthly",
       "harvester": "ircc_tsv_rollup",
       "data_kind": "row_level",
-      "max_records": 350,
+      "max_records": 400,
       "max_bytes": 26214400,
       "upstream_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/ODP-TR-Work-IMP-PT_program.csv",
-      "portal_page_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/",
+      "portal_page_url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/reports-statistics/statistics-open-data.html",
       "allowed_hosts": [
-        "www.ircc.canada.ca"
+        "www.ircc.canada.ca",
+        "www.canada.ca"
       ],
       "group_by": [
         ["EN_YEAR", "year"],
@@ -1533,6 +1594,7 @@
       ],
       "value_col": "TOTAL",
       "top_n_per_year": 30,
+      "emit_other_bucket": true,
       "title_en": "IRCC Work Permit Holders (IMP) by Province & Program",
       "title_fr": "IRCC — Titulaires de permis de travail (PMI) par province et programme",
       "summary_en": "Annual rollup of International Mobility Program (IMP) work permit holders grouped by province/territory and program level.",
@@ -1549,12 +1611,13 @@
       "cadence": "monthly",
       "harvester": "ircc_tsv_rollup",
       "data_kind": "row_level",
-      "max_records": 350,
+      "max_records": 550,
       "max_bytes": 5242880,
       "upstream_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/ODP-Asylum-PT_OfficeType.csv",
-      "portal_page_url": "https://www.ircc.canada.ca/opendata-donneesouvertes/data/",
+      "portal_page_url": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/reports-statistics/statistics-open-data.html",
       "allowed_hosts": [
-        "www.ircc.canada.ca"
+        "www.ircc.canada.ca",
+        "www.canada.ca"
       ],
       "group_by": [
         ["EN_YEAR", "year"],
@@ -1562,7 +1625,8 @@
         ["EN_CLAIM_OFFICE_TYPE", "office_type"]
       ],
       "value_col": "TOTAL",
-      "top_n_per_year": 35,
+      "top_n_per_year": 45,
+      "emit_other_bucket": true,
       "title_en": "IRCC Asylum Claimants by Province & Office Type",
       "title_fr": "IRCC — Demandeurs d'asile par province et type de bureau",
       "summary_en": "Annual rollup of official IRCC asylum claimant counts grouped by province/territory and claim office type (Airport, Border, Inland).",
@@ -1588,6 +1652,7 @@
         "opencanada.blob.core.windows.net"
       ],
       "header_contains": "Approved Positions",
+      "include_quarter_field": true,
       "rename_fields": {
         "Province/Territory": "province",
         "Program Stream": "program_stream",
@@ -1620,14 +1685,17 @@
       "harvester": "ckan_datastore",
       "data_kind": "row_level",
       "max_records": 250,
-      "fetch_limit": 1000,
+      "fetch_limit": 2500,
       "max_bytes": 10485760,
-      "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=title:%222025+List+of+charities%22&rows=1",
+      "upstream_url": "https://open.canada.ca/data/api/3/action/package_search?q=title:%22List+of+charities%22&rows=25",
+      "pick_package": "latest_year",
       "portal_page_url": "https://open.canada.ca/en/open-data",
       "allowed_hosts": [
         "open.canada.ca"
       ],
       "resource_match": "Financial data",
+      "compute_total_gov": true,
+      "enrich_cra_ident": true,
       "rename_fields": {
         "BN": "bn",
         "FPE": "fiscal_period_end",
@@ -1714,6 +1782,11 @@
         "catalogue.data.gov.bc.ca"
       ],
       "pick_resource": "last",
+      "datastore_sort": "Amount desc",
+      "numeric_fields": [
+        "Count",
+        "Amount"
+      ],
       "title_en": "BC Public Accounts — BTA Account Expenditures",
       "title_fr": "Comptes publics de la CB — Dépenses par compte BTA",
       "summary_en": "Latest British Columbia BTA transaction account expenditure extract published through the BC Data Catalogue datastore.",
@@ -1756,7 +1829,7 @@
       "cadence": "monthly",
       "harvester": "statcan_csv_zip",
       "data_kind": "row_level",
-      "max_records": 500,
+      "max_records": 900,
       "max_bytes": 5242880,
       "upstream_url": "https://www150.statcan.gc.ca/n1/tbl/csv/35100026-eng.zip",
       "portal_page_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3510002601",
@@ -1791,7 +1864,7 @@
       "cadence": "monthly",
       "harvester": "statcan_csv_zip",
       "data_kind": "row_level",
-      "max_records": 400,
+      "max_records": 850,
       "max_bytes": 5242880,
       "upstream_url": "https://www150.statcan.gc.ca/n1/tbl/csv/34100158-eng.zip",
       "portal_page_url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3410015801",
@@ -1902,6 +1975,9 @@
         "construction_cad",
         "acq_card_cad"
       ],
+      "filter_min": {
+        "year": 2000
+      },
       "sort_by": "acq_card_cad",
       "sort_desc": true,
       "title_en": "Federal Department Contract & Acquisition Card Totals",

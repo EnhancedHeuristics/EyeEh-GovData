@@ -13,6 +13,7 @@ from typing import Any
 from scripts.lib.fetch_quarantine import validate_public_https_url
 
 _WS_RE = re.compile(r"\s+")
+_CTRL_CHAR_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 
 
 class _TextExtractor(HTMLParser):
@@ -40,11 +41,12 @@ class _TextExtractor(HTMLParser):
             self._parts.append(data)
 
     def get_text(self) -> str:
-        return _WS_RE.sub(" ", "".join(self._parts)).strip()
+        cleaned = _CTRL_CHAR_RE.sub("", "".join(self._parts))
+        return _WS_RE.sub(" ", cleaned).strip()
 
 
 def strip_html(raw: str, max_len: int | None = None) -> str:
-    """Strip HTML tags and ignored active blocks into normalized plain text."""
+    """Strip HTML tags, disallowed XML C0 control chars, and active blocks into plain text."""
     if not raw:
         return ""
     parser = _TextExtractor()
@@ -59,9 +61,10 @@ def strip_html(raw: str, max_len: int | None = None) -> str:
 
 
 def canonical_json_bytes(obj: Any) -> bytes:
-    """Serialize obj as deterministic compact UTF-8 JSON with trailing LF."""
+    """Serialize obj as deterministic compact UTF-8 JSON with trailing LF (strict RFC 8259)."""
     return (
-        json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
+        json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+        + "\n"
     ).encode("utf-8")
 
 
@@ -82,6 +85,8 @@ def build_provenance_manifest(
     mirrored_at: str | None = None,
     publisher_en: str = "",
     publisher_fr: str = "",
+    note: str | None = None,
+    upstream_download_url: str | None = None,
 ) -> dict[str, Any]:
     """Build a schema_version=1 dataset provenance manifest enforcing open-licence rules."""
     license_id = dataset.get("license_id")
@@ -96,7 +101,9 @@ def build_provenance_manifest(
         dataset.get("portal_page_url"), allowed_hosts=allowed_hosts, label="portal_page_url"
     )
     download_url = validate_public_https_url(
-        dataset.get("upstream_url"), allowed_hosts=allowed_hosts, label="upstream_url"
+        upstream_download_url or dataset.get("upstream_url"),
+        allowed_hosts=allowed_hosts,
+        label="upstream_url",
     )
     ts = mirrored_at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -114,7 +121,7 @@ def build_provenance_manifest(
             }
         )
 
-    return {
+    manifest: dict[str, Any] = {
         "schema_version": 1,
         "dataset_id": str(dataset["dataset_id"]),
         "domain": str(dataset["domain"]),
@@ -140,3 +147,7 @@ def build_provenance_manifest(
         "fields": fields,
         "artifacts": normalized_artifacts,
     }
+    clean_note = strip_html(str(note or ""), max_len=240)
+    if clean_note:
+        manifest["note"] = clean_note
+    return manifest

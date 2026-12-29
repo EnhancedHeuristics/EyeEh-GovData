@@ -3,10 +3,11 @@
 
 from __future__ import annotations
 
+from contextlib import contextmanager
 import hashlib
 import json
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 from scripts.lib.fetch_quarantine import fetch_bytes_quarantined
 from scripts.lib.normalize import canonical_json_bytes
@@ -14,20 +15,45 @@ from scripts.lib.normalize import canonical_json_bytes
 API_ORIGIN = "https://govdata-api.eyeeh.ca"
 API_HOST = "govdata-api.eyeeh.ca"
 
+# Full-population rosters where missing keys represent genuine upstream removals.
+# Rolling top-N / recent-window feeds track additions and modifications only (zero false deletion noise).
+FULL_POPULATION_DATASETS: frozenset[str] = frozenset(
+    {
+        "ca-hoc-members",
+        "ca-parl-bills",
+        "qc-amp-rena",
+        "ca-osfi-frfi",
+    }
+)
+
 MONITORED_KEYS: dict[str, tuple[str, ...]] = {
     "ca-hoc-members": ("person_id",),
     "ca-hoc-votes": ("parliament", "session", "vote_number"),
     "ca-parl-bills": ("session", "bill_number"),
     "ca-recalls-safety": ("url", "title"),
-    "ca-esdc-lmia-positive": ("province", "employer", "occupation"),
-    "ca-proactive-contracts": ("vendor_name", "contract_date", "contract_value"),
-    "ca-proactive-grants": ("recipient_legal_name", "agreement_start_date", "agreement_value"),
+    "ca-esdc-lmia-positive": ("province", "program_stream", "employer", "occupation"),
+    "ca-proactive-contracts": ("vendor_name", "owner_org_title", "contract_date", "contract_value", "description_en"),
+    "ca-proactive-grants": ("recipient_legal_name", "owner_org_title", "agreement_start_date", "agreement_value", "prog_name_en"),
     "ca-contracts-department-agg": ("year", "department"),
-    "ab-grant-payments": ("ministry", "recipient", "payment_date", "amount_cad"),
+    "ab-grant-payments": ("ministry", "recipient", "program", "payment_date", "amount_cad"),
     "qc-seao-contracts": ("ocid",),
     "qc-amp-rena": ("NEQ",),
-    "ca-osfi-frfi": ("_fallback_",),
+    "ca-osfi-frfi": ("Company Name", "Canadian Trade Company Name", "FI Type Name", "FI Group Name", "FI Industry Name"),
 }
+
+_ACTIVE_DATASET_IDS: set[str] | None = None
+
+
+@contextmanager
+def scoped_active_datasets(dataset_ids: set[str] | None) -> Iterator[None]:
+    """Temporarily scope update_change_artifacts() to harvested dataset IDs on partial runs."""
+    global _ACTIVE_DATASET_IDS
+    prev = _ACTIVE_DATASET_IDS
+    _ACTIVE_DATASET_IDS = set(dataset_ids) if dataset_ids is not None else None
+    try:
+        yield
+    finally:
+        _ACTIVE_DATASET_IDS = prev
 
 _LABEL_CANDIDATES = (
     "title",
@@ -39,6 +65,8 @@ _LABEL_CANDIDATES = (
     "supplier",
     "department",
     "Nom_entreprise",
+    "Company Name",
+    "Canadian Trade Company Name",
     "subject",
     "bill_number",
     "ocid",
@@ -117,10 +145,9 @@ def _summarize_record(rec: dict[str, Any]) -> tuple[str, str]:
 
 
 def _row_key(rec: dict[str, Any], key_cols: tuple[str, ...]) -> str:
-    if key_cols == ("_fallback_",):
-        vals = [str(v or "").strip() for v in list(rec.values())[:2]]
-    else:
-        vals = [str(rec.get(c) or "").strip() for c in key_cols]
+    vals = [str(rec.get(c) or "").strip() for c in key_cols]
+    if not any(vals):
+        vals = [str(v or "").strip() for v in list(rec.values())[:3]]
     joined = "|".join(vals)
     return _short_hash(joined)
 
@@ -130,8 +157,10 @@ def update_change_artifacts(
     generated_at: str,
     *,
     allow_remote_seed: bool = False,
+    active_dataset_ids: set[str] | None = None,
 ) -> dict[str, int]:
     """Diff monitored datasets against prior baseline and persist change/deleted archives."""
+    effective_active = active_dataset_ids if active_dataset_ids is not None else _ACTIVE_DATASET_IDS
     cat_dir = out_dir / "v1" / "catalog"
     cat_dir.mkdir(parents=True, exist_ok=True)
 
@@ -147,10 +176,17 @@ def update_change_artifacts(
     ) or {"records": []}
     prev_history = _load_local_or_remote_json(
         history_path, "/v1/catalog/change-history.json", allow_remote_seed=allow_remote_seed
-    ) or {"runs": []}
+    ) or {"runs": [], "monitored": []}
 
     prev_ds_map: dict[str, dict[str, Any]] = dict(prev_baseline.get("datasets") or {})
-    new_ds_map: dict[str, dict[str, Any]] = {}
+    # Preserve prior baselines for datasets not staged in this partial-cadence run!
+    new_ds_map: dict[str, dict[str, Any]] = dict(prev_ds_map)
+    prev_monitored_by_id: dict[str, dict[str, Any]] = {
+        str(m.get("dataset_id") or ""): dict(m)
+        for m in (prev_history.get("monitored") or [])
+        if isinstance(m, dict) and m.get("dataset_id")
+    }
+
     deleted_records: list[dict[str, Any]] = list(prev_deleted.get("records") or [])
     seen_deleted = {
         (str(r.get("dataset_id") or ""), str(r.get("key_hash") or ""))
@@ -158,77 +194,117 @@ def update_change_artifacts(
     }
 
     monitored_summary: list[dict[str, Any]] = []
-    total_rows = 0
     total_added = 0
     total_modified = 0
     total_removed = 0
 
+    def _preserve_monitored(did: str, key_cols: tuple[str, ...]) -> None:
+        if did in prev_monitored_by_id:
+            preserved = dict(prev_monitored_by_id[did])
+            preserved["added"] = 0
+            preserved["modified"] = 0
+            preserved["removed"] = 0
+            preserved.setdefault("deletion_tracking", did in FULL_POPULATION_DATASETS)
+            monitored_summary.append(preserved)
+        elif did in prev_ds_map:
+            pinfo = prev_ds_map[did] if isinstance(prev_ds_map[did], dict) else {}
+            monitored_summary.append(
+                {
+                    "dataset_id": did,
+                    "key_fields": list(pinfo.get("key_fields") or key_cols),
+                    "deletion_tracking": did in FULL_POPULATION_DATASETS,
+                    "rows": len(pinfo.get("entries") or {}),
+                    "added": 0,
+                    "modified": 0,
+                    "removed": 0,
+                    "baseline_initialized": True,
+                    "checked_at": str(pinfo.get("checked_at") or generated_at),
+                }
+            )
+
     for did, key_cols in MONITORED_KEYS.items():
         ds_file = out_dir / "v1" / "datasets" / did / "latest.json"
-        if not ds_file.is_file():
+        if (effective_active is not None and did not in effective_active) or not ds_file.is_file():
+            # Preserve prior baseline & summary entry for datasets outside this cadence slice
+            _preserve_monitored(did, key_cols)
             continue
         payload = json.loads(ds_file.read_text(encoding="utf-8"))
         rows = payload.get("records") or []
         if not isinstance(rows, list) or not rows:
+            _preserve_monitored(did, key_cols)
             continue
 
         cur_entries: dict[str, dict[str, str]] = {}
+        occ_counts: dict[str, int] = {}
         for rec in rows:
             if not isinstance(rec, dict):
                 continue
-            kh = _row_key(rec, key_cols)
+            base_kh = _row_key(rec, key_cols)
+            occ = occ_counts.get(base_kh, 0)
+            occ_counts[base_kh] = occ + 1
+            kh = base_kh if occ == 0 else _short_hash(f"{base_kh}#{occ}")
             rh = _short_hash(canonical_json_bytes(rec).decode("utf-8"))
             label, detail = _summarize_record(rec)
             cur_entries[kh] = {"h": rh, "l": label, "d": detail}
 
         prev_info = prev_ds_map.get(did) or {}
         prev_entries: dict[str, dict[str, str]] = dict(prev_info.get("entries") or {})
+        prev_key_fields = prev_info.get("key_fields")
         prev_ts = str(prev_info.get("checked_at") or generated_at)
+        track_deletions = did in FULL_POPULATION_DATASETS
+        key_schema_migrated = bool(prev_entries) and prev_key_fields != list(key_cols)
 
         added = 0
         modified = 0
         removed = 0
-        if prev_entries:
+        if prev_entries and not key_schema_migrated:
             for kh, cur_e in cur_entries.items():
                 if kh not in prev_entries:
                     added += 1
                 elif prev_entries[kh].get("h") != cur_e.get("h"):
                     modified += 1
-            for kh, old_e in prev_entries.items():
-                if kh not in cur_entries:
-                    removed += 1
-                    pair = (did, kh)
-                    if pair not in seen_deleted:
-                        seen_deleted.add(pair)
-                        deleted_records.append(
-                            {
-                                "dataset_id": did,
-                                "key_hash": kh,
-                                "record_hash": str(old_e.get("h") or ""),
-                                "label": str(old_e.get("l") or ""),
-                                "detail": str(old_e.get("d") or ""),
-                                "last_seen_at": prev_ts,
-                                "detected_at": generated_at,
-                            }
-                        )
+            if track_deletions:
+                for kh, old_e in prev_entries.items():
+                    if kh not in cur_entries:
+                        removed += 1
+                        pair = (did, kh)
+                        if pair not in seen_deleted:
+                            seen_deleted.add(pair)
+                            deleted_records.append(
+                                {
+                                    "dataset_id": did,
+                                    "key_hash": kh,
+                                    "record_hash": str(old_e.get("h") or ""),
+                                    "label": str(old_e.get("l") or ""),
+                                    "detail": str(old_e.get("d") or ""),
+                                    "last_seen_at": prev_ts,
+                                    "detected_at": generated_at,
+                                }
+                            )
 
-        new_ds_map[did] = {"checked_at": generated_at, "entries": cur_entries}
-        total_rows += len(cur_entries)
+        new_ds_map[did] = {
+            "checked_at": generated_at,
+            "key_fields": list(key_cols),
+            "entries": cur_entries,
+        }
         total_added += added
         total_modified += modified
         total_removed += removed
         monitored_summary.append(
             {
                 "dataset_id": did,
-                "key_fields": list(key_cols) if key_cols != ("_fallback_",) else ["first_2_columns"],
+                "key_fields": list(key_cols),
+                "deletion_tracking": track_deletions,
                 "rows": len(cur_entries),
                 "added": added,
                 "modified": modified,
                 "removed": removed,
-                "baseline_initialized": bool(prev_entries),
+                "baseline_initialized": bool(prev_entries) and not key_schema_migrated,
                 "checked_at": generated_at,
             }
         )
+
+    total_rows = sum(len((v or {}).get("entries") or {}) for v in new_ds_map.values() if isinstance(v, dict))
 
     # Sort newest detected deletions first, cap at 1000 entries
     deleted_records.sort(key=lambda r: str(r.get("detected_at") or ""), reverse=True)

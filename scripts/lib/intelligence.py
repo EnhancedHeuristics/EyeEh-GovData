@@ -10,6 +10,7 @@ import re
 import statistics
 from typing import Any
 import unicodedata
+import urllib.parse
 
 from scripts.lib.change_tracker import update_change_artifacts
 from scripts.lib.normalize import canonical_json_bytes
@@ -50,14 +51,43 @@ _JUR_NAMES = {
 
 _JUR_ORDER = ("CA", "BC", "AB", "SK", "MB", "ON", "QC", "NB", "NS", "PE", "NL", "YT", "NT", "NU")
 
+_APOSTROPHE_RE = re.compile(r"[\u2018\u2019\u02bc']")
+_HONORIFIC_RE = re.compile(r"^(?:(?:right\s+hon\.?|rt\.?\s*hon\.?|hon\.?|dr\.?)\s+)+", re.IGNORECASE)
 _DASH_RE = re.compile(r"[\u2010-\u2015\u2212]+")
 _NON_ALNUM_RE = re.compile(r"[^a-z0-9]+")
 
+CADENCE_SLA_HOURS: dict[str, int] = {
+    "daily": 120,  # 5 days absorbs 3-4 day statutory holiday weekends when content is unchanged
+    "weekly": 14 * 24,
+    "monthly": 62 * 24,
+}
+
 
 def _norm_key(text: str) -> str:
-    s = unicodedata.normalize("NFKD", str(text or "")).encode("ascii", "ignore").decode("ascii")
+    """Normalize names and riding titles consistently across ASCII/Unicode punctuation."""
+    s = _APOSTROPHE_RE.sub("", str(text or ""))
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii")
     s = _DASH_RE.sub("-", s).lower()
     return _NON_ALNUM_RE.sub(" ", s).strip()
+
+
+def _norm_person_name(text: str) -> str:
+    """Normalize a person's name after stripping parliamentary honorific prefixes."""
+    stripped = _HONORIFIC_RE.sub("", str(text or "").strip())
+    return _norm_key(stripped)
+
+
+def _parse_iso_utc(raw: str | None) -> datetime | None:
+    text = str(raw or "").strip()
+    if not text:
+        return None
+    try:
+        dt = datetime.fromisoformat(text.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
+    except ValueError:
+        return None
 
 
 def _load_staged_records(out_dir: Path, dataset_id: str) -> tuple[list[dict[str, Any]], str]:
@@ -69,6 +99,17 @@ def _load_staged_records(out_dir: Path, dataset_id: str) -> tuple[list[dict[str,
     return (recs if isinstance(recs, list) else []), str(data.get("mirrored_at") or "")
 
 
+def _load_charity_names_by_bn(out_dir: Path) -> dict[str, str]:
+    char_id, _ = _load_staged_records(out_dir, "ca-cra-charities")
+    out: dict[str, str] = {}
+    for c in char_id:
+        bn = str(c.get("BN") or c.get("bn") or "").strip()
+        name = str(c.get("Legal Name") or c.get("legal_name") or c.get("Account Name") or "").strip()
+        if bn and name:
+            out[bn] = name
+    return out
+
+
 def build_parliament_dossiers(out_dir: Path, generated_at: str) -> dict[str, Any]:
     members_rows, members_ts = _load_staged_records(out_dir, "ca-hoc-members")
     exp_rows, exp_ts = _load_staged_records(out_dir, "ca-hoc-mp-expenses")
@@ -76,20 +117,24 @@ def build_parliament_dossiers(out_dir: Path, generated_at: str) -> dict[str, Any
     votes_rows, _ = _load_staged_records(out_dir, "ca-hoc-votes")
 
     exp_by_name_const: dict[tuple[str, str], dict[str, Any]] = {}
-    exp_by_const: dict[str, dict[str, Any]] = {}
-    exp_by_name: dict[str, dict[str, Any]] = {}
+    exp_by_name_map: dict[str, dict[str, dict[str, Any]]] = {}
     period = ""
     for e in exp_rows:
         if not period and e.get("period"):
             period = str(e["period"])
-        nk = _norm_key(str(e.get("name") or ""))
+        nk = _norm_person_name(str(e.get("name") or ""))
         ck = _norm_key(str(e.get("constituency") or ""))
-        if nk and ck:
-            exp_by_name_const[(nk, ck)] = e
+        if not nk or nk == "vacant":
+            continue
+        cur_tot = float(e.get("total_cad") or 0.0)
         if ck:
-            exp_by_const[ck] = e
-        if nk:
-            exp_by_name[nk] = e
+            prev_nc = exp_by_name_const.get((nk, ck))
+            if prev_nc is None or cur_tot > float(prev_nc.get("total_cad") or 0.0):
+                exp_by_name_const[(nk, ck)] = e
+        by_const = exp_by_name_map.setdefault(nk, {})
+        prev_c = by_const.get(ck)
+        if prev_c is None or cur_tot > float(prev_c.get("total_cad") or 0.0):
+            by_const[ck] = e
 
     members: list[dict[str, Any]] = []
     seen_ids: set[str] = set()
@@ -105,9 +150,14 @@ def build_parliament_dossiers(out_dir: Path, generated_at: str) -> dict[str, Any
         const = str(m.get("constituency") or "").strip()
         prov = str(m.get("province") or "").strip()
         party = str(m.get("party") or "").strip() or "Independent"
-        nk = _norm_key(full_name)
+        nk = _norm_person_name(full_name)
         ck = _norm_key(const)
-        exp = exp_by_name_const.get((nk, ck)) or exp_by_const.get(ck) or exp_by_name.get(nk)
+        # Strict match: (norm_name, norm_const) first, then unique norm_name; NEVER constituency-only fallback
+        exp = exp_by_name_const.get((nk, ck))
+        if exp is None:
+            name_candidates = exp_by_name_map.get(nk) or {}
+            if len(name_candidates) == 1:
+                exp = next(iter(name_candidates.values()))
         entry: dict[str, Any] = {
             "person_id": pid,
             "name": full_name,
@@ -230,7 +280,6 @@ def build_immigration_summary(out_dir: Path, generated_at: str) -> dict[str, Any
     ]
 
     latest_yr = max(all_years) if all_years else 0
-    # Prefer latest year with PR data for cross-section if current year is partial/missing
     pr_latest_yr = max(pr_yr.keys()) if pr_yr else latest_yr
     study_latest_yr = max(study_yr.keys()) if study_yr else latest_yr
     asylum_latest_yr = max(asylum_yr.keys()) if asylum_yr else latest_yr
@@ -305,22 +354,25 @@ def build_search_index(
     items: list[dict[str, str]] = []
 
     for ds in catalog_items:
+        did = str(ds.get("dataset_id") or "")
         items.append(
             {
                 "kind": "dataset",
-                "title": str(ds.get("title_en") or ds.get("dataset_id") or ""),
+                "domain": str(ds.get("domain") or ""),
+                "title": str(ds.get("title_en") or did),
                 "subtitle": f"{ds.get('domain', '')} · {ds.get('record_count', 0)} rows · {ds.get('license_id', '')}",
                 "jur": str(ds.get("jurisdiction") or "CA"),
-                "href": f"/explore/?dataset={ds.get('dataset_id', '')}",
+                "href": f"/explore/?dataset={urllib.parse.quote(did, safe='')}",
             }
         )
 
     for m in parl.get("members") or []:
         const = str(m.get("constituency") or "")
-        q = const.replace(" ", "%20")
+        q = urllib.parse.quote(const, safe="")
         items.append(
             {
                 "kind": "mp",
+                "domain": "legislation",
                 "title": str(m.get("name") or ""),
                 "subtitle": f"{const} ({m.get('province', '')}) · {m.get('party', '')}",
                 "jur": "CA",
@@ -336,6 +388,7 @@ def build_search_index(
             items.append(
                 {
                     "kind": "bill",
+                    "domain": "legislation",
                     "title": f"{num} — {title}" if num else title,
                     "subtitle": f"{b.get('status', '')} · {b.get('chamber', '')}".strip(" ·"),
                     "jur": "CA",
@@ -350,10 +403,11 @@ def build_search_index(
         if not emp or emp.lower() in seen_lmia:
             continue
         seen_lmia.add(emp.lower())
-        q = emp.replace(" ", "%20")
+        q = urllib.parse.quote(emp, safe="")
         items.append(
             {
                 "kind": "lmia_employer",
+                "domain": "economy-stats",
                 "title": emp,
                 "subtitle": f"{r.get('province', '')} · {r.get('program_stream', '')} · {r.get('approved_positions', '')} pos.",
                 "jur": "CA",
@@ -371,6 +425,7 @@ def build_search_index(
         items.append(
             {
                 "kind": "recipient",
+                "domain": "spending",
                 "title": rec,
                 "subtitle": f"AB Grant · {r.get('ministry', '')}",
                 "jur": "AB",
@@ -387,6 +442,7 @@ def build_search_index(
         items.append(
             {
                 "kind": "recipient",
+                "domain": "spending",
                 "title": ven,
                 "subtitle": f"Federal Contract · {r.get('owner_org_title', '')}",
                 "jur": "CA",
@@ -395,16 +451,16 @@ def build_search_index(
         )
 
     char_fin, _ = _load_staged_records(out_dir, "ca-cra-charities-financial")
-    char_id, _ = _load_staged_records(out_dir, "ca-cra-charities")
-    name_by_bn = {str(c.get("BN") or "").strip(): str(c.get("Legal Name") or c.get("Account Name") or "").strip() for c in char_id}
+    name_by_bn = _load_charity_names_by_bn(out_dir)
     for r in char_fin[:100]:
         bn = str(r.get("bn") or "").strip()
         if not bn:
             continue
-        label = name_by_bn.get(bn) or f"CRA Charity {bn}"
+        label = str(r.get("legal_name") or "").strip() or name_by_bn.get(bn) or f"CRA Charity {bn}"
         items.append(
             {
                 "kind": "charity",
+                "domain": "registries",
                 "title": label,
                 "subtitle": f"BN {bn} · Rev {r.get('total_rev_cad') or '—'} CAD",
                 "jur": "CA",
@@ -421,6 +477,7 @@ def build_search_index(
         items.append(
             {
                 "kind": "recipient",
+                "domain": "spending",
                 "title": sup,
                 "subtitle": f"QC SEAO · {r.get('buyer', '')}",
                 "jur": "QC",
@@ -438,6 +495,7 @@ def build_search_index(
         items.append(
             {
                 "kind": "recipient",
+                "domain": "spending",
                 "title": dept,
                 "subtitle": f"Federal Dept Rollup · {r.get('year', '')}",
                 "jur": "CA",
@@ -504,6 +562,7 @@ def build_audit_flags(
                 )
 
     char_fin, _ = _load_staged_records(out_dir, "ca-cra-charities-financial")
+    name_by_bn = _load_charity_names_by_bn(out_dir)
     high_gov_charities: list[dict[str, Any]] = []
     for r in char_fin:
         gov_raw = r.get("total_gov_cad")
@@ -517,10 +576,13 @@ def build_audit_flags(
             )
         rev = r.get("total_rev_cad")
         if gov > 0 and isinstance(rev, (int, float)) and rev >= 1_000_000:
+            bn = str(r.get("bn") or "").strip()
+            legal_name = str(r.get("legal_name") or "").strip() or name_by_bn.get(bn) or ""
             ratio = round((gov / float(rev)) * 100.0, 1)
             high_gov_charities.append(
                 {
-                    "bn": str(r.get("bn") or ""),
+                    "bn": bn,
+                    "legal_name": legal_name,
                     "total_gov_cad": round(gov, 2),
                     "total_rev_cad": float(rev),
                     "gov_share_pct": ratio,
@@ -530,11 +592,16 @@ def build_audit_flags(
     high_gov_charities.sort(key=lambda x: (-x["total_gov_cad"], -x["gov_share_pct"]))
 
     freshness_flags: list[dict[str, str]] = []
-    current_year = str(datetime.now(timezone.utc).year)
+    ref_dt = _parse_iso_utc(generated_at) or datetime.now(timezone.utc)
     recalls_rows, _ = _load_staged_records(out_dir, "ca-recalls-safety")
     if recalls_rows:
         latest_pub = max(str(r.get("published") or "") for r in recalls_rows)
-        status = "ok" if latest_pub.startswith(current_year) else "stale"
+        pub_dt = _parse_iso_utc(latest_pub[:10] + "T00:00:00Z") if len(latest_pub) >= 10 else None
+        if pub_dt is not None:
+            age_days = (ref_dt - pub_dt).total_seconds() / 86400.0
+            status = "ok" if age_days <= 45 else "stale"
+        else:
+            status = "stale"
         freshness_flags.append(
             {
                 "dataset_id": "ca-recalls-safety",
@@ -542,15 +609,32 @@ def build_audit_flags(
                 "detail": f"Latest recall date: {latest_pub or 'unknown'}",
             }
         )
+
     for cur in catalog_items:
-        if cur.get("status") == "mirrored_live" and int(cur.get("record_count") or 0) < 10:
+        if cur.get("status") != "mirrored_live":
+            continue
+        did = str(cur.get("dataset_id") or "")
+        if int(cur.get("record_count") or 0) < 10:
             freshness_flags.append(
                 {
-                    "dataset_id": str(cur.get("dataset_id") or ""),
+                    "dataset_id": did,
                     "status": "low_rows",
                     "detail": f"Only {cur.get('record_count', 0)} records mirrored.",
                 }
             )
+        cadence = str(cur.get("cadence") or "").lower()
+        sla_hours = CADENCE_SLA_HOURS.get(cadence)
+        mirrored_dt = _parse_iso_utc(cur.get("mirrored_at"))
+        if sla_hours and mirrored_dt is not None:
+            age_hours = (ref_dt - mirrored_dt).total_seconds() / 3600.0
+            if age_hours > sla_hours:
+                freshness_flags.append(
+                    {
+                        "dataset_id": did,
+                        "status": "stale_or_unchanged",
+                        "detail": f"Last content update {age_hours:.0f}h ago (exceeds {sla_hours}h {cadence} SLA; upstream may be unchanged or sync delayed).",
+                    }
+                )
 
     return {
         "schema_version": 1,
@@ -564,7 +648,7 @@ def build_audit_flags(
         "changes": changes[:60],
         "mp_outliers": mp_outliers[:30],
         "high_gov_charities": high_gov_charities[:20],
-        "freshness_flags": freshness_flags[:40],
+        "freshness_flags": freshness_flags[:80],
     }
 
 
@@ -638,7 +722,6 @@ def build_provincial_scorecard(
         cur_d, cur_v = pts[-1]
         cards[code]["population"] = int(round(cur_v))
         cards[code]["pop_date"] = cur_d
-        # Compare roughly 4 quarters earlier (same month prior year)
         prev_yr = str(int(cur_d[:4]) - 1) + cur_d[4:] if len(cur_d) >= 4 and cur_d[:4].isdigit() else ""
         prev_match = next((v for d, v in pts if d == prev_yr), None)
         if prev_match and prev_match > 0:
@@ -665,19 +748,26 @@ def build_provincial_scorecard(
         elif metric == "non-violent crime severity index":
             cards[code]["csi_non_violent"] = round(val, 1)
 
-    # Housing starts (latest month)
-    hs_latest: dict[str, tuple[str, float]] = {}
+    # Housing starts (latest month; idempotent whether harvester already applied SCALAR_FACTOR="thousands" or not)
+    hs_latest: dict[str, tuple[str, float, str, str]] = {}
     for r in hs_rows:
         code = _map_jur_code(str(r.get("geo") or ""))
         if not code or not isinstance(r.get("value"), (int, float)):
             continue
         ref = str(r.get("ref_date") or "")
+        uom = str(r.get("uom") or "").lower()
+        sf = str(r.get("scalar_factor") or "").lower()
         if code not in hs_latest or ref > hs_latest[code][0]:
-            hs_latest[code] = (ref, float(r["value"]))
-    for code, (ref, val) in hs_latest.items():
-        # StatCan Table 34-10-0158-01 reports SAAR housing starts with SCALAR_FACTOR="thousands"
-        cards[code]["housing_starts"] = int(round(val * 1000))
-        cards[code]["housing_starts_date"] = ref
+            hs_latest[code] = (ref, float(r["value"]), uom, sf)
+    if hs_latest:
+        max_hs = max(v for _, v, _, _ in hs_latest.values())
+        for code, (ref, val, uom, sf) in hs_latest.items():
+            if "thousand" in uom or sf == "thousands" or max_hs < 1000.0:
+                scaled_val = val * 1000.0
+            else:
+                scaled_val = val
+            cards[code]["housing_starts"] = int(round(scaled_val))
+            cards[code]["housing_starts_date"] = ref
 
     # NHPI (latest month)
     nhpi_latest: dict[str, tuple[str, float]] = {}
@@ -692,9 +782,10 @@ def build_provincial_scorecard(
         cards[code]["nhpi_index"] = round(val, 1)
         cards[code]["nhpi_date"] = ref
 
-    # Rents (2BR latest year average per province + top cities)
+    # Rents (2BR latest year average per province + population-weighted Canada average + top cities)
     latest_rent_yr = max((str(r.get("ref_date") or "") for r in rent_rows), default="")
     rent_by_prov: dict[str, list[float]] = {}
+    all_city_rents: list[float] = []
     city_rents: list[dict[str, Any]] = []
     seen_city: set[str] = set()
     for r in rent_rows:
@@ -707,14 +798,30 @@ def build_provincial_scorecard(
             continue
         seen_city.add(geo)
         city_rents.append({"city": geo, "rent_cad": int(round(float(val))), "year": ref})
+        all_city_rents.append(float(val))
         pcode = _map_rent_prov(geo)
-        if pcode:
+        if pcode and pcode != "CA":
             rent_by_prov.setdefault(pcode, []).append(float(val))
-        rent_by_prov.setdefault("CA", []).append(float(val))
     for code, vals in rent_by_prov.items():
         if vals:
             cards[code]["avg_rent_2br_cad"] = int(round(sum(vals) / len(vals)))
             cards[code]["rent_year"] = latest_rent_yr
+
+    # Population-weighted national average across provinces/territories with both rent and population
+    weighted_num = 0.0
+    weighted_den = 0.0
+    for code, vals in rent_by_prov.items():
+        pop = cards[code]["population"]
+        if vals and isinstance(pop, int) and pop > 0:
+            prov_avg = sum(vals) / len(vals)
+            weighted_num += prov_avg * pop
+            weighted_den += pop
+    if weighted_den > 0:
+        cards["CA"]["avg_rent_2br_cad"] = int(round(weighted_num / weighted_den))
+        cards["CA"]["rent_year"] = latest_rent_yr
+    elif all_city_rents:
+        cards["CA"]["avg_rent_2br_cad"] = int(round(sum(all_city_rents) / len(all_city_rents)))
+        cards["CA"]["rent_year"] = latest_rent_yr
     city_rents.sort(key=lambda x: -x["rent_cad"])
 
     # PR admissions latest year & per 1,000
@@ -724,7 +831,7 @@ def build_provincial_scorecard(
         if r.get("year") != pr_yr:
             continue
         code = _map_jur_code(str(r.get("province") or ""))
-        if not code:
+        if not code or code == "CA":
             continue
         tot = int(round(float(r.get("total") or 0)))
         pr_totals[code] = pr_totals.get(code, 0) + tot
@@ -738,16 +845,17 @@ def build_provincial_scorecard(
     # LMIA positions from latest extract
     for r in lmia_rows:
         code = _map_jur_code(str(r.get("province") or ""))
+        if not code or code == "CA":
+            continue
         pos = int(round(float(r.get("approved_positions") or 0)))
-        if code:
-            cards[code]["lmia_positions"] += pos
+        cards[code]["lmia_positions"] += pos
         cards["CA"]["lmia_positions"] += pos
 
     # MP seats & average spend from parliament dossiers
     prov_spend: dict[str, list[float]] = {}
     for m in parl.get("members") or []:
         code = _map_jur_code(str(m.get("province") or ""))
-        if not code:
+        if not code or code == "CA":
             continue
         cards[code]["mp_seats"] += 1
         cards["CA"]["mp_seats"] += 1
