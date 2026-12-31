@@ -32,4 +32,4 @@
 - API & SHA-256 Guide: https://govdata.eyeeh.ca/api/
 - Official Portals Directory: https://govdata.eyeeh.ca/portals/
 - Methodology & Open Licences: https://govdata.eyeeh.ca/about/
-- Repository: https://github.com/TitanHold/EyeEh-GovData
+- Repository: https://github.com/EnhancedHeuristics/EyeEh-GovData

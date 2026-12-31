@@ -1,6 +1,6 @@
-Contact: mailto:security@titanhold.ca
-Contact: https://github.com/TitanHold/EyeEh-GovData/security/advisories/new
+Contact: mailto:security@enhancedheuristics.ca
+Contact: https://github.com/EnhancedHeuristics/EyeEh-GovData/security/advisories/new
 Expires: 2027-12-27T00:00:00.000Z
 Preferred-Languages: en, fr
-Policy: https://github.com/TitanHold/EyeEh-GovData/blob/main/SECURITY.md
+Policy: https://github.com/EnhancedHeuristics/EyeEh-GovData/blob/main/SECURITY.md
 Canonical: https://govdata.eyeeh.ca/.well-known/security.txt

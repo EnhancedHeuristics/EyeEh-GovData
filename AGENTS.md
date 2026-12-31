@@ -1,6 +1,6 @@
 # EyeEh GovData Operating Invariants (`G1`–`G12`)
 
-Every contributor, maintainer, and automated agent working on **EyeEh GovData** (`https://github.com/TitanHold/EyeEh-GovData`) MUST uphold these 12 invariants without exception:
+Every contributor, maintainer, and automated agent working on **EyeEh GovData** (`https://github.com/EnhancedHeuristics/EyeEh-GovData`) MUST uphold these 12 invariants without exception:
 
 1. **`G1` — Zero-Worker Hot Read Plane:**
    - `govdata.eyeeh.ca` is served from pure-static Cloudflare Pages project `eyeeh-govdata` (`site/`), with **zero** `_worker.js` and **zero** `functions/` directories.
@@ -52,12 +52,12 @@ Every contributor, maintainer, and automated agent working on **EyeEh GovData** 
    - BOM-free UTF-8 encoding with LF (`\n`) line endings across all text files.
 
 10. **`G10` — Independent Deployment & Ecosystem Cross-Linking:**
-    - Keep `EyeEh-GovData` builds and deployments decoupled from `TitanHold/EyeEh`.
+    - Keep `EyeEh-GovData` builds and deployments decoupled from `EnhancedHeuristics/EyeEh`.
     - `eyeeh.ca` footer and README reference `govdata.eyeeh.ca`; wait until automated CI sync and full hardening are live-verified before promoting `govdata.eyeeh.ca` into `eyeeh.ca` primary top navigation.
 
 11. **`G11` — Non-Affiliation & Public Contact Policy (`E10` Parity):**
     - Display an explicit non-affiliation disclaimer stating that EyeEh GovData is not affiliated with, endorsed by, or sponsored by the Government of Canada or any provincial, territorial, regional, or municipal government.
-    - Public contact: `+1 (437) 332-1211` (Telegram `TitanHoldCA` / Signal) and `security@titanhold.ca` only.
+    - Public contact: `+1 (437) 332-1211` (Telegram `TitanHoldCA` / Signal) and `security@enhancedheuristics.ca` only.
 
 12. **`G12` — Protected Title Restriction (`E12` Parity):**
     - Never refer to Andrew Paolucci (or anyone in repository copy, docs, comments, or metadata) using the legally protected Canadian title or any compound/French variant. Enforced automatically by `scripts/verify_repo.py`.

@@ -53,7 +53,7 @@ def _make_minimal_repo(root: Path) -> Path:
         "# EyeEh GovData\n\n"
         "Cost: \\$0/month.\n"
         "EyeEh GovData is not affiliated with, endorsed by, or sponsored by any government.\n"
-        "Contact: security@titanhold.ca and +1 (437) 332-1211.\n",
+        "Contact: security@enhancedheuristics.ca and +1 (437) 332-1211.\n",
     )
 
     _write_json(
@@ -206,7 +206,7 @@ def _make_minimal_repo(root: Path) -> Path:
         '  <a href="#main-content">Skip</a>\n'
         '  <main id="main-content"><a href="/about/">About</a></main>\n'
         "  <footer>Not affiliated with, endorsed by, or sponsored by any government. "
-        "security@titanhold.ca +1 (437) 332-1211</footer>\n"
+        "security@enhancedheuristics.ca +1 (437) 332-1211</footer>\n"
         "</body>\n</html>\n",
     )
     _write_lf(
@@ -226,7 +226,7 @@ def _make_minimal_repo(root: Path) -> Path:
     _write_lf(root / "site" / "_headers", _VALID_HEADERS)
     _write_lf(
         root / "site" / ".well-known" / "security.txt",
-        "Contact: mailto:security@titanhold.ca\n"
+        "Contact: mailto:security@enhancedheuristics.ca\n"
         "Expires: 2099-12-31T00:00:00.000Z\n"
         "Canonical: https://govdata.eyeeh.ca/.well-known/security.txt\n",
     )
@@ -557,7 +557,7 @@ class VerifyRepoTests(unittest.TestCase):
             root = _make_minimal_repo(Path(tmp))
             _write_lf(
                 root / "site" / ".well-known" / "security.txt",
-                "Contact: mailto:security@titanhold.ca\n"
+                "Contact: mailto:security@enhancedheuristics.ca\n"
                 "Expires: 2020-01-01T00:00:00.000Z\n"
                 "Canonical: https://govdata.eyeeh.ca/.well-known/security.txt\n",
             )
