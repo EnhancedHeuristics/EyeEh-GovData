@@ -176,17 +176,17 @@ def _render_footer() -> str:
         '<span aria-hidden="true">&middot;</span>'
         f'<a href="{API_ORIGIN}/feeds/updates.xml" rel="noopener noreferrer" data-en="Atom Feed" data-fr="Flux Atom">Atom Feed</a>'
         '<span aria-hidden="true">&middot;</span>'
-        '<a href="mailto:security@titanhold.ca">security@titanhold.ca</a>'
+        '<a href="mailto:security@enhancedheuristics.ca">security@enhancedheuristics.ca</a>'
         '<span aria-hidden="true">&middot;</span>'
         '<span>+1 (437) 332-1211 (<a href="https://t.me/TitanHoldCA" rel="noopener noreferrer">Telegram TitanHoldCA</a> / Signal)</span>'
         '<span aria-hidden="true">&middot;</span>'
-        '<a href="https://github.com/TitanHold/EyeEh-GovData" rel="noopener noreferrer">GitHub</a>'
+        '<a href="https://github.com/EnhancedHeuristics/EyeEh-GovData" rel="noopener noreferrer">GitHub</a>'
         '<span aria-hidden="true">&middot;</span>'
         '<a href="https://eyeeh.ca/" rel="noopener noreferrer" data-en="EyeEh Status" data-fr="Statut EyeEh">EyeEh Status</a>'
         '<span aria-hidden="true">&middot;</span>'
         '<a href="https://eyeeh.ca/privacy/" rel="noopener noreferrer" data-en="Privacy Policy" data-fr="Confidentialité">Privacy Policy</a>'
         '<span aria-hidden="true">&middot;</span>'
-        '<a href="https://github.com/TitanHold/EyeEh-GovData/blob/main/SECURITY.md" rel="noopener noreferrer" data-en="Security Policy" data-fr="Politique de sécurité">Security Policy</a>'
+        '<a href="https://github.com/EnhancedHeuristics/EyeEh-GovData/blob/main/SECURITY.md" rel="noopener noreferrer" data-en="Security Policy" data-fr="Politique de sécurité">Security Policy</a>'
         '<span aria-hidden="true">&middot;</span>'
         '<span>Apache-2.0 &copy; 2026 Andrew Paolucci</span>'
         "</p>"
@@ -1551,8 +1551,8 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         "</section>"
         '<section class="card section-block">'
         f'<h2>{_bi("Non-Affiliation & Contact", "Non-affiliation et contact")}</h2>'
-        f'<p>{_bi("EyeEh GovData is an independent public-interest initiative operated by TitanHold (Andrew Paolucci, Canada). It is not affiliated with, endorsed by, or sponsored by any Canadian government body.", "EyeEh GovData est une initiative indépendante d\u2019intérêt public exploitée par TitanHold (Andrew Paolucci, Canada). Elle n\u2019est affiliée à, approuvée par ni commanditée par aucun organisme gouvernemental canadien.")}</p>'
-        '<p><a href="mailto:security@titanhold.ca">security@titanhold.ca</a> &middot; +1 (437) 332-1211 (<a href="https://t.me/TitanHoldCA" rel="noopener noreferrer">Telegram TitanHoldCA</a> / Signal)</p>'
+        f'<p>{_bi("EyeEh GovData is an independent public-interest initiative operated by Enhanced Heuristics (Andrew Paolucci, Canada). It is not affiliated with, endorsed by, or sponsored by any Canadian government body.", "EyeEh GovData est une initiative indépendante d\u2019intérêt public exploitée par Enhanced Heuristics (Andrew Paolucci, Canada). Elle n\u2019est affiliée à, approuvée par ni commanditée par aucun organisme gouvernemental canadien.")}</p>'
+        '<p><a href="mailto:security@enhancedheuristics.ca">security@enhancedheuristics.ca</a> &middot; +1 (437) 332-1211 (<a href="https://t.me/TitanHoldCA" rel="noopener noreferrer">Telegram TitanHoldCA</a> / Signal)</p>'
         "</section>"
     )
     out["about/index.html"] = render_page(
@@ -1579,7 +1579,7 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         '<p lang="fr">EyeEh GovData diffuse des miroirs et catalogues de données ouvertes gouvernementales canadiennes exclusivement aux visiteurs situés au Canada. Si vous êtes au Canada, désactivez tout VPN ou mandataire hors Canada et rechargez la page.</p>'
         '<div class="banner-actions">'
         '<a class="btn btn-primary" href="/">Retry Connection / Réessayer</a>'
-        '<a class="btn btn-secondary" href="https://github.com/TitanHold/EyeEh-GovData" rel="noopener noreferrer">GitHub Repository / Dépôt GitHub</a>'
+        '<a class="btn btn-secondary" href="https://github.com/EnhancedHeuristics/EyeEh-GovData" rel="noopener noreferrer">GitHub Repository / Dépôt GitHub</a>'
         "</div>"
         "</section>"
     )
@@ -1681,14 +1681,14 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         f"- API & SHA-256 Guide: {SITE_ORIGIN}/api/\n"
         f"- Official Portals Directory: {SITE_ORIGIN}/portals/\n"
         f"- Methodology & Open Licences: {SITE_ORIGIN}/about/\n"
-        "- Repository: https://github.com/TitanHold/EyeEh-GovData\n"
+        "- Repository: https://github.com/EnhancedHeuristics/EyeEh-GovData\n"
     )
     out[".well-known/security.txt"] = (
-        "Contact: mailto:security@titanhold.ca\n"
-        "Contact: https://github.com/TitanHold/EyeEh-GovData/security/advisories/new\n"
+        "Contact: mailto:security@enhancedheuristics.ca\n"
+        "Contact: https://github.com/EnhancedHeuristics/EyeEh-GovData/security/advisories/new\n"
         "Expires: 2027-12-27T00:00:00.000Z\n"
         "Preferred-Languages: en, fr\n"
-        "Policy: https://github.com/TitanHold/EyeEh-GovData/blob/main/SECURITY.md\n"
+        "Policy: https://github.com/EnhancedHeuristics/EyeEh-GovData/blob/main/SECURITY.md\n"
         f"Canonical: {SITE_ORIGIN}/.well-known/security.txt\n"
     )
     cache_mut = edge_cfg["cache_control_mutable"]

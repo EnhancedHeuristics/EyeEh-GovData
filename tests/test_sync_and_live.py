@@ -828,7 +828,7 @@ class VerifyLiveTests(unittest.TestCase):
             "/api/schemas/catalog-index.schema.json": (200, json.dumps({"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "Catalog", "properties": {}}).encode(), html_hdrs),
             "/api/schemas/dataset-latest.schema.json": (200, json.dumps({"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "Latest", "properties": {}}).encode(), html_hdrs),
             "/api/schemas/dataset-manifest.schema.json": (200, json.dumps({"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "Manifest", "properties": {}}).encode(), html_hdrs),
-            "/.well-known/security.txt": (200, b"Contact: mailto:security@titanhold.ca\nExpires: 2027-12-27T00:00:00Z\n", html_hdrs),
+            "/.well-known/security.txt": (200, b"Contact: mailto:security@enhancedheuristics.ca\nExpires: 2027-12-27T00:00:00Z\n", html_hdrs),
             "/v1/catalog/index.json": (200, json.dumps({"counts": {"mirrored_live": 71, "total": 71, "total_records": 10792}}).encode(), api_hdrs),
             "/v1/catalog/federated-portals.json": (200, json.dumps({"counts": {"sampled_ok": 16}, "portals": [{} for _ in range(30)]}).encode(), api_hdrs),
             "/v1/catalog/parliament-dossiers.json": (200, json.dumps({"summary": {"mps_with_expenses": 336}, "members": [{} for _ in range(342)]}).encode(), api_hdrs),

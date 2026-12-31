@@ -338,8 +338,8 @@ def _verify_security_txt(sec_txt_path: Path) -> None:
         for line in sec_txt_path.read_text(encoding="utf-8").splitlines()
         if line.strip() and not line.strip().startswith("#")
     ]
-    if "Contact: mailto:security@titanhold.ca" not in lines:
-        raise AssertionError("site/.well-known/security.txt missing Contact: mailto:security@titanhold.ca")
+    if "Contact: mailto:security@enhancedheuristics.ca" not in lines:
+        raise AssertionError("site/.well-known/security.txt missing Contact: mailto:security@enhancedheuristics.ca")
     if "Canonical: https://govdata.eyeeh.ca/.well-known/security.txt" not in lines:
         raise AssertionError("site/.well-known/security.txt missing Canonical URL")
     expires_vals = [line.split(":", 1)[1].strip() for line in lines if line.lower().startswith("expires:")]
@@ -661,8 +661,8 @@ def verify_repo(repo_root: Path) -> str:
         doc_text = (repo_root / doc_rel).read_text(encoding="utf-8")
         if "not affiliated with, endorsed by, or sponsored by" not in doc_text.lower():
             raise AssertionError(f"{doc_rel} missing explicit G11 non-affiliation disclaimer")
-        if "security@titanhold.ca" not in doc_text:
-            raise AssertionError(f"{doc_rel} missing G11 contact security@titanhold.ca")
+        if "security@enhancedheuristics.ca" not in doc_text:
+            raise AssertionError(f"{doc_rel} missing G11 contact security@enhancedheuristics.ca")
         if "+1 (437) 332-1211" not in doc_text:
             raise AssertionError(f"{doc_rel} missing G11 contact +1 (437) 332-1211")
 

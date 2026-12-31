@@ -312,8 +312,8 @@ def build_openapi_31(dataset_ids: list[str] | None = None) -> dict[str, Any]:
                 "url": "https://www.apache.org/licenses/LICENSE-2.0",
             },
             "contact": {
-                "email": "security@titanhold.ca",
-                "url": "https://github.com/TitanHold/EyeEh-GovData",
+                "email": "security@enhancedheuristics.ca",
+                "url": "https://github.com/EnhancedHeuristics/EyeEh-GovData",
             },
         },
         "servers": [

@@ -56,6 +56,6 @@ python3 scripts/verify_live.py --dry-run
 EyeEh GovData is an independent public-interest project and is **not affiliated with, endorsed by, or sponsored by** the Government of Canada or any provincial, territorial, regional, or municipal government.
 
 - **Privacy Policy:** [https://eyeeh.ca/privacy/](https://eyeeh.ca/privacy/) (bilingual EN/FR covering `govdata.eyeeh.ca` and `govdata-api.eyeeh.ca`)
-- **Security Advisories:** [GitHub Private Vulnerability Reporting](https://github.com/TitanHold/EyeEh-GovData/security/advisories/new) or `security@titanhold.ca` (see [SECURITY.md](SECURITY.md) and [`/.well-known/security.txt`](site/.well-known/security.txt))
+- **Security Advisories:** [GitHub Private Vulnerability Reporting](https://github.com/EnhancedHeuristics/EyeEh-GovData/security/advisories/new) or `security@enhancedheuristics.ca` (see [SECURITY.md](SECURITY.md) and [`/.well-known/security.txt`](site/.well-known/security.txt))
 - **Direct Messaging:** `+1 (437) 332-1211` via Telegram ([`TitanHoldCA`](https://t.me/TitanHoldCA)) or Signal
 - **License:** Apache License 2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE))

@@ -11,8 +11,8 @@ EyeEh GovData is an independent public-interest project and is **not affiliated 
 
 ## Reporting a Vulnerability
 
-- **Primary (Preferred):** [GitHub Private Vulnerability Reporting](https://github.com/TitanHold/EyeEh-GovData/security/advisories/new)
-- **Secondary:** `security@titanhold.ca` — please include the 64-character SHA-256 commit hash or release tag, impact assessment, minimal reproduction steps, and any suggested fix.
+- **Primary (Preferred):** [GitHub Private Vulnerability Reporting](https://github.com/EnhancedHeuristics/EyeEh-GovData/security/advisories/new)
+- **Secondary:** `security@enhancedheuristics.ca` — please include the 64-character SHA-256 commit hash or release tag, impact assessment, minimal reproduction steps, and any suggested fix.
 - **Direct Messaging:** `+1 (437) 332-1211` via Telegram ([`TitanHoldCA`](https://t.me/TitanHoldCA)) or Signal.
 - **RFC 9116 Discovery:** `https://govdata.eyeeh.ca/.well-known/security.txt`
 
