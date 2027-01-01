@@ -846,7 +846,7 @@ class VerifyLiveTests(unittest.TestCase):
         }
         payloads.update(overrides)
 
-        def fake_open(req: object, timeout: float = 12.0) -> _FakeHTTPResponse:
+        def fake_open(req: object, timeout: float = 12.0, context: object = None) -> _FakeHTTPResponse:
             url = req.full_url  # type: ignore[attr-defined]
             path = url.split("://", 1)[1].split("/", 1)[1]
             key = "/" + path

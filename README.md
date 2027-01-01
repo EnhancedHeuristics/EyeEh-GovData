@@ -1,6 +1,9 @@
 # EyeEh GovData
 
-**EyeEh GovData** (`https://govdata.eyeeh.ca`) is an open, free, zero-cost (`\$0/month` on Cloudflare Free tier) pure-static explorer and SHA-256-verified mirror for official Canadian government open data across **federal**, **all 13 provincial and territorial**, and **8 major municipal** portals.
+> [!WARNING]
+> **Status: Alpha — Active Development.** `EyeEh-GovData` (`https://govdata.eyeeh.ca`) is in active Alpha development; schemas, mirrors, and interfaces may change without notice. Beta target: Q1 2027.
+
+**EyeEh GovData** (`https://govdata.eyeeh.ca`) is an open, free, zero-cost (`$0/month` on Cloudflare Free tier) pure-static explorer and SHA-256-verified mirror for official Canadian government open data across **federal**, **all 13 provincial and territorial**, and **8 major municipal** portals.
 
 Its static API and mirrored dataset plane lives at `https://govdata-api.eyeeh.ca` (R2 Custom Domain backed by `eyeeh-govdata-snapshots`, zero Cloudflare Workers, zero D1 databases, and zero Cloudflare Crons).
 
@@ -57,5 +60,5 @@ EyeEh GovData is an independent public-interest project and is **not affiliated 
 
 - **Privacy Policy:** [https://eyeeh.ca/privacy/](https://eyeeh.ca/privacy/) (bilingual EN/FR covering `govdata.eyeeh.ca` and `govdata-api.eyeeh.ca`)
 - **Security Advisories:** [GitHub Private Vulnerability Reporting](https://github.com/EnhancedHeuristics/EyeEh-GovData/security/advisories/new) or `security@enhancedheuristics.ca` (see [SECURITY.md](SECURITY.md) and [`/.well-known/security.txt`](site/.well-known/security.txt))
-- **Direct Messaging:** `+1 (437) 332-1211` via Telegram ([`TitanHoldCA`](https://t.me/TitanHoldCA)) or Signal
+- **Direct Messaging:** `+1 (437) 332-1211` (Signal / Telegram)
 - **License:** Apache License 2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE))

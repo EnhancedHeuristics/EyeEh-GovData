@@ -178,7 +178,7 @@ def _render_footer() -> str:
         '<span aria-hidden="true">&middot;</span>'
         '<a href="mailto:security@enhancedheuristics.ca">security@enhancedheuristics.ca</a>'
         '<span aria-hidden="true">&middot;</span>'
-        '<span>+1 (437) 332-1211 (<a href="https://t.me/TitanHoldCA" rel="noopener noreferrer">Telegram TitanHoldCA</a> / Signal)</span>'
+        '<span>+1 (437) 332-1211 (Signal / Telegram)</span>'
         '<span aria-hidden="true">&middot;</span>'
         '<a href="https://github.com/EnhancedHeuristics/EyeEh-GovData" rel="noopener noreferrer">GitHub</a>'
         '<span aria-hidden="true">&middot;</span>'
@@ -1552,7 +1552,7 @@ def build_all_files(repo_root: Path) -> dict[str, str]:
         '<section class="card section-block">'
         f'<h2>{_bi("Non-Affiliation & Contact", "Non-affiliation et contact")}</h2>'
         f'<p>{_bi("EyeEh GovData is an independent public-interest initiative operated by Enhanced Heuristics (Andrew Paolucci, Canada). It is not affiliated with, endorsed by, or sponsored by any Canadian government body.", "EyeEh GovData est une initiative indépendante d\u2019intérêt public exploitée par Enhanced Heuristics (Andrew Paolucci, Canada). Elle n\u2019est affiliée à, approuvée par ni commanditée par aucun organisme gouvernemental canadien.")}</p>'
-        '<p><a href="mailto:security@enhancedheuristics.ca">security@enhancedheuristics.ca</a> &middot; +1 (437) 332-1211 (<a href="https://t.me/TitanHoldCA" rel="noopener noreferrer">Telegram TitanHoldCA</a> / Signal)</p>'
+        '<p><a href="mailto:security@enhancedheuristics.ca">security@enhancedheuristics.ca</a> &middot; +1 (437) 332-1211 (Signal / Telegram)</p>'
         "</section>"
     )
     out["about/index.html"] = render_page(

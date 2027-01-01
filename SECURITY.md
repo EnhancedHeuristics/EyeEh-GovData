@@ -13,7 +13,7 @@ EyeEh GovData is an independent public-interest project and is **not affiliated 
 
 - **Primary (Preferred):** [GitHub Private Vulnerability Reporting](https://github.com/EnhancedHeuristics/EyeEh-GovData/security/advisories/new)
 - **Secondary:** `security@enhancedheuristics.ca` — please include the 64-character SHA-256 commit hash or release tag, impact assessment, minimal reproduction steps, and any suggested fix.
-- **Direct Messaging:** `+1 (437) 332-1211` via Telegram ([`TitanHoldCA`](https://t.me/TitanHoldCA)) or Signal.
+- **Direct Messaging:** `+1 (437) 332-1211` (Signal / Telegram).
 - **RFC 9116 Discovery:** `https://govdata.eyeeh.ca/.well-known/security.txt`
 
 ## Response & Disclosure

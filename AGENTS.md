@@ -10,7 +10,7 @@ Every contributor, maintainer, and automated agent working on **EyeEh GovData** 
 2. **`G2` — Free-Tier Storage & Class A/B Circuit Breakers:**
    - Hard `8.5 GB` decimal (`8,500,000,000` bytes) R2 storage abort ceiling and `8.0 GB` decimal (`8,000,000,000` bytes) soft ceiling, preserving headroom inside Cloudflare's `10 GB` Free R2 tier.
    - SHA-256 delta-gated uploads and cumulative UTC-day PUT counters tracked exclusively in `state/r2-manifest.json`; **zero** `R2.list()` calls.
-   - Daily Class A `PUT` budget capped at `<= 5,000/day` (`\$1` Cloudflare account budget alert serves as the overage backstop).
+   - Daily Class A `PUT` budget capped at `<= 5,000/day` (`$1` Cloudflare account budget alert serves as the overage backstop).
    - Keep Cloudflare Pages deployments strictly below `5,000` files and `5 MiB` (`5,242,880` bytes) per file.
 
 3. **`G3` — Strict Open-Licence & Provenance Mandate:**
@@ -57,7 +57,7 @@ Every contributor, maintainer, and automated agent working on **EyeEh GovData** 
 
 11. **`G11` — Non-Affiliation & Public Contact Policy (`E10` Parity):**
     - Display an explicit non-affiliation disclaimer stating that EyeEh GovData is not affiliated with, endorsed by, or sponsored by the Government of Canada or any provincial, territorial, regional, or municipal government.
-    - Public contact: `+1 (437) 332-1211` (Telegram `TitanHoldCA` / Signal) and `security@enhancedheuristics.ca` only.
+    - Public contact: `+1 (437) 332-1211` (Signal / Telegram) and `security@enhancedheuristics.ca` only.
 
 12. **`G12` — Protected Title Restriction (`E12` Parity):**
     - Never refer to Andrew Paolucci (or anyone in repository copy, docs, comments, or metadata) using the legally protected Canadian title or any compound/French variant. Enforced automatically by `scripts/verify_repo.py`.

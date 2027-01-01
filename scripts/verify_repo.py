@@ -124,6 +124,7 @@ HEX32_RE = re.compile(r"\b[0-9a-f]{32}\b", re.IGNORECASE)
 WORKFLOW_USES_RE = re.compile(r"^\s*(?:-\s*)?uses\s*:\s*(.+?)\s*$")
 WORKFLOW_FULL_SHA_RE = re.compile(r"^[^@\s]+@(?:[0-9a-f]{40}|[0-9a-f]{64})$")
 WORKFLOW_PERMS_RE = re.compile(r"^permissions\s*:", re.MULTILINE)
+FORBIDDEN_CROSS_ORG_RE = re.compile(r"\b(?:" + "titan" + r"hold|" + "titan" + r"holdca)\b", re.IGNORECASE)
 FORBIDDEN_PHONE_1 = "416" + "-" + "276" + "-" + "2021"
 FORBIDDEN_PHONE_2 = "416" + "276" + "2021"
 FORBIDDEN_TITLE_RE = re.compile(
@@ -728,6 +729,8 @@ def verify_repo(repo_root: Path) -> str:
         text = raw.decode("utf-8")
         if FORBIDDEN_TITLE_RE.search(text):
             raise AssertionError(f"Forbidden protected title term found in {rel} (G12)")
+        if FORBIDDEN_CROSS_ORG_RE.search(text):
+            raise AssertionError(f"Forbidden cross-org reference found in {rel}")
         if FORBIDDEN_PHONE_1 in text or FORBIDDEN_PHONE_2 in text:
             raise AssertionError(f"Forbidden stale phone number found in {rel} (G11)")
         if path.suffix.lower() == ".md":

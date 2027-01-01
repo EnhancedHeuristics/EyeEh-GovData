@@ -373,7 +373,11 @@
 
   function fetchJsonStrict(url, signal) {
     var opts = { method: "GET" };
-    if (signal) opts.signal = signal;
+    if (signal) {
+      opts.signal = signal;
+    } else if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
+      opts.signal = AbortSignal.timeout(15000);
+    }
     return window.fetch(url, opts).then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();

@@ -9,6 +9,7 @@ from email.utils import parsedate_to_datetime
 import ipaddress
 import re
 import socket
+import ssl
 import time
 from typing import Callable, Iterable
 import urllib.error
@@ -216,8 +217,11 @@ def _fetch_quarantined_impl(
         headers["If-Modified-Since"] = last_modified
 
     should_check_dns = check_dns if check_dns is not None else (opener is None)
+    tls_ctx = ssl.create_default_context()
+    tls_ctx.minimum_version = ssl.TLSVersion.TLSv1_2
     director = opener or urllib.request.build_opener(
         urllib.request.ProxyHandler({}),
+        urllib.request.HTTPSHandler(context=tls_ctx),
         _NoRedirectHandler(),
     )
     do_sleep = sleep_fn if sleep_fn is not None else (time.sleep if opener is None else (lambda _s: None))

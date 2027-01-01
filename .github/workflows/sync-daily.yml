@@ -67,7 +67,10 @@ jobs:
           git add state/r2-manifest.json
           git commit -m "chore(sync): update r2-manifest.json (daily) [skip ci]"
           auth_header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "${GITHUB_TOKEN}" | base64 | tr -d '\n')"
-          if ! git -c "http.${GITHUB_SERVER_URL}/.extraheader=${auth_header}" push origin HEAD:main; then
-            git -c "http.${GITHUB_SERVER_URL}/.extraheader=${auth_header}" pull --rebase origin main
-            git -c "http.${GITHUB_SERVER_URL}/.extraheader=${auth_header}" push origin HEAD:main
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0="http.${GITHUB_SERVER_URL}/.extraheader"
+          export GIT_CONFIG_VALUE_0="${auth_header}"
+          if ! git push origin HEAD:main; then
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
